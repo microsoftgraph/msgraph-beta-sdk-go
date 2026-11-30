@@ -12,10 +12,11 @@ const (
 	HIDDEN_RISKLEVEL
 	NONE_RISKLEVEL
 	UNKNOWNFUTUREVALUE_RISKLEVEL
+	NOTEVALUATED_RISKLEVEL
 )
 
 func (i RiskLevel) String() string {
-	return []string{"low", "medium", "high", "hidden", "none", "unknownFutureValue"}[i]
+	return []string{"low", "medium", "high", "hidden", "none", "unknownFutureValue", "notEvaluated"}[i]
 }
 
 func ParseRiskLevel(v string) (any, error) {
@@ -33,6 +34,8 @@ func ParseRiskLevel(v string) (any, error) {
 		result = NONE_RISKLEVEL
 	case "unknownFutureValue":
 		result = UNKNOWNFUTUREVALUE_RISKLEVEL
+	case "notEvaluated":
+		result = NOTEVALUATED_RISKLEVEL
 	default:
 		return nil, nil
 	}

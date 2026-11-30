@@ -60,7 +60,7 @@ func (m *PoliciesEvaluationResult) GetBackingStore() ie8677ce2c7e1b4c22e9c3827ec
 	return m.backingStore
 }
 
-// GetDetails gets the details property value. The details property
+// GetDetails gets the details property value. The per-policy evaluation results. Entries with errorDetails can be returned even when detailed successful results weren't requested. Read-only.
 // returns a []PoliciesEvaluationDetailable when successful
 func (m *PoliciesEvaluationResult) GetDetails() []PoliciesEvaluationDetailable {
 	val, err := m.GetBackingStore().Get("details")
@@ -179,7 +179,7 @@ func (m *PoliciesEvaluationResult) GetHttpMethod() *RequestHttpMethod {
 	return nil
 }
 
-// GetIsBlocked gets the isBlocked property value. The isBlocked property
+// GetIsBlocked gets the isBlocked property value. Indicates whether the resource policy service would block the simulated request. Evaluation actions don't perform the simulated request. Read-only.
 // returns a *bool when successful
 func (m *PoliciesEvaluationResult) GetIsBlocked() *bool {
 	val, err := m.GetBackingStore().Get("isBlocked")
@@ -192,7 +192,7 @@ func (m *PoliciesEvaluationResult) GetIsBlocked() *bool {
 	return nil
 }
 
-// GetMessage gets the message property value. The message property
+// GetMessage gets the message property value. A human-readable evaluation outcome or reason evaluation was skipped. A noncompliance message names at most four policy assignments and can append 'and others'. Read-only.
 // returns a *string when successful
 func (m *PoliciesEvaluationResult) GetMessage() *string {
 	val, err := m.GetBackingStore().Get("message")
@@ -205,7 +205,7 @@ func (m *PoliciesEvaluationResult) GetMessage() *string {
 	return nil
 }
 
-// GetNormalizedRequestInput gets the normalizedRequestInput property value. The normalizedRequestInput property
+// GetNormalizedRequestInput gets the normalizedRequestInput property value. The input document passed to the policy engine, including request context and resource data. Populated only when includeNormalizedRequestInput is true and evaluation isn't skipped. Read-only.
 // returns a UntypedNodeable when successful
 func (m *PoliciesEvaluationResult) GetNormalizedRequestInput() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable {
 	val, err := m.GetBackingStore().Get("normalizedRequestInput")
@@ -231,7 +231,7 @@ func (m *PoliciesEvaluationResult) GetOdataType() *string {
 	return nil
 }
 
-// GetResourceUri gets the resourceUri property value. The resourceUri property
+// GetResourceUri gets the resourceUri property value. The URI of the request or resource that was evaluated. Read-only.
 // returns a *string when successful
 func (m *PoliciesEvaluationResult) GetResourceUri() *string {
 	val, err := m.GetBackingStore().Get("resourceUri")
@@ -296,7 +296,7 @@ func (m *PoliciesEvaluationResult) SetBackingStore(value ie8677ce2c7e1b4c22e9c38
 	m.backingStore = value
 }
 
-// SetDetails sets the details property value. The details property
+// SetDetails sets the details property value. The per-policy evaluation results. Entries with errorDetails can be returned even when detailed successful results weren't requested. Read-only.
 func (m *PoliciesEvaluationResult) SetDetails(value []PoliciesEvaluationDetailable) {
 	err := m.GetBackingStore().Set("details", value)
 	if err != nil {
@@ -312,7 +312,7 @@ func (m *PoliciesEvaluationResult) SetHttpMethod(value *RequestHttpMethod) {
 	}
 }
 
-// SetIsBlocked sets the isBlocked property value. The isBlocked property
+// SetIsBlocked sets the isBlocked property value. Indicates whether the resource policy service would block the simulated request. Evaluation actions don't perform the simulated request. Read-only.
 func (m *PoliciesEvaluationResult) SetIsBlocked(value *bool) {
 	err := m.GetBackingStore().Set("isBlocked", value)
 	if err != nil {
@@ -320,7 +320,7 @@ func (m *PoliciesEvaluationResult) SetIsBlocked(value *bool) {
 	}
 }
 
-// SetMessage sets the message property value. The message property
+// SetMessage sets the message property value. A human-readable evaluation outcome or reason evaluation was skipped. A noncompliance message names at most four policy assignments and can append 'and others'. Read-only.
 func (m *PoliciesEvaluationResult) SetMessage(value *string) {
 	err := m.GetBackingStore().Set("message", value)
 	if err != nil {
@@ -328,7 +328,7 @@ func (m *PoliciesEvaluationResult) SetMessage(value *string) {
 	}
 }
 
-// SetNormalizedRequestInput sets the normalizedRequestInput property value. The normalizedRequestInput property
+// SetNormalizedRequestInput sets the normalizedRequestInput property value. The input document passed to the policy engine, including request context and resource data. Populated only when includeNormalizedRequestInput is true and evaluation isn't skipped. Read-only.
 func (m *PoliciesEvaluationResult) SetNormalizedRequestInput(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable) {
 	err := m.GetBackingStore().Set("normalizedRequestInput", value)
 	if err != nil {
@@ -344,7 +344,7 @@ func (m *PoliciesEvaluationResult) SetOdataType(value *string) {
 	}
 }
 
-// SetResourceUri sets the resourceUri property value. The resourceUri property
+// SetResourceUri sets the resourceUri property value. The URI of the request or resource that was evaluated. Read-only.
 func (m *PoliciesEvaluationResult) SetResourceUri(value *string) {
 	err := m.GetBackingStore().Set("resourceUri", value)
 	if err != nil {

@@ -25,7 +25,7 @@ func CreateResourcePolicyRootFromDiscriminatorValue(parseNode i878a80d2330e89d26
 	return NewResourcePolicyRoot(), nil
 }
 
-// GetAssignments gets the assignments property value. The assignments property
+// GetAssignments gets the assignments property value. The policy assignments in the tenant.
 // returns a []ResourcePolicyAssignmentable when successful
 func (m *ResourcePolicyRoot) GetAssignments() []ResourcePolicyAssignmentable {
 	val, err := m.GetBackingStore().Get("assignments")
@@ -38,7 +38,7 @@ func (m *ResourcePolicyRoot) GetAssignments() []ResourcePolicyAssignmentable {
 	return nil
 }
 
-// GetBuiltInDefinitions gets the builtInDefinitions property value. The builtInDefinitions property
+// GetBuiltInDefinitions gets the builtInDefinitions property value. The read-only Microsoft-authored policy definitions available to the tenant. Built-in definitions and their previous versions can't be created, updated, or deleted by callers.
 // returns a []ResourcePolicyDefinitionable when successful
 func (m *ResourcePolicyRoot) GetBuiltInDefinitions() []ResourcePolicyDefinitionable {
 	val, err := m.GetBackingStore().Get("builtInDefinitions")
@@ -51,7 +51,7 @@ func (m *ResourcePolicyRoot) GetBuiltInDefinitions() []ResourcePolicyDefinitiona
 	return nil
 }
 
-// GetConfiguration gets the configuration property value. The configuration property
+// GetConfiguration gets the configuration property value. The tenant-wide resource policy configuration singleton.
 // returns a ResourcePolicyConfigurationable when successful
 func (m *ResourcePolicyRoot) GetConfiguration() ResourcePolicyConfigurationable {
 	val, err := m.GetBackingStore().Get("configuration")
@@ -64,7 +64,7 @@ func (m *ResourcePolicyRoot) GetConfiguration() ResourcePolicyConfigurationable 
 	return nil
 }
 
-// GetDefinitions gets the definitions property value. The definitions property
+// GetDefinitions gets the definitions property value. The customer-authored policy definitions.
 // returns a []ResourcePolicyDefinitionable when successful
 func (m *ResourcePolicyRoot) GetDefinitions() []ResourcePolicyDefinitionable {
 	val, err := m.GetBackingStore().Get("definitions")
@@ -77,7 +77,7 @@ func (m *ResourcePolicyRoot) GetDefinitions() []ResourcePolicyDefinitionable {
 	return nil
 }
 
-// GetDeletedItems gets the deletedItems property value. The deletedItems property
+// GetDeletedItems gets the deletedItems property value. The container for deleted definitions and assignments.
 // returns a ResourcePolicyDeletableRootable when successful
 func (m *ResourcePolicyRoot) GetDeletedItems() ResourcePolicyDeletableRootable {
 	val, err := m.GetBackingStore().Get("deletedItems")
@@ -222,7 +222,7 @@ func (m *ResourcePolicyRoot) Serialize(writer i878a80d2330e89d26896388a3f487eef2
 	return nil
 }
 
-// SetAssignments sets the assignments property value. The assignments property
+// SetAssignments sets the assignments property value. The policy assignments in the tenant.
 func (m *ResourcePolicyRoot) SetAssignments(value []ResourcePolicyAssignmentable) {
 	err := m.GetBackingStore().Set("assignments", value)
 	if err != nil {
@@ -230,7 +230,7 @@ func (m *ResourcePolicyRoot) SetAssignments(value []ResourcePolicyAssignmentable
 	}
 }
 
-// SetBuiltInDefinitions sets the builtInDefinitions property value. The builtInDefinitions property
+// SetBuiltInDefinitions sets the builtInDefinitions property value. The read-only Microsoft-authored policy definitions available to the tenant. Built-in definitions and their previous versions can't be created, updated, or deleted by callers.
 func (m *ResourcePolicyRoot) SetBuiltInDefinitions(value []ResourcePolicyDefinitionable) {
 	err := m.GetBackingStore().Set("builtInDefinitions", value)
 	if err != nil {
@@ -238,7 +238,7 @@ func (m *ResourcePolicyRoot) SetBuiltInDefinitions(value []ResourcePolicyDefinit
 	}
 }
 
-// SetConfiguration sets the configuration property value. The configuration property
+// SetConfiguration sets the configuration property value. The tenant-wide resource policy configuration singleton.
 func (m *ResourcePolicyRoot) SetConfiguration(value ResourcePolicyConfigurationable) {
 	err := m.GetBackingStore().Set("configuration", value)
 	if err != nil {
@@ -246,7 +246,7 @@ func (m *ResourcePolicyRoot) SetConfiguration(value ResourcePolicyConfigurationa
 	}
 }
 
-// SetDefinitions sets the definitions property value. The definitions property
+// SetDefinitions sets the definitions property value. The customer-authored policy definitions.
 func (m *ResourcePolicyRoot) SetDefinitions(value []ResourcePolicyDefinitionable) {
 	err := m.GetBackingStore().Set("definitions", value)
 	if err != nil {
@@ -254,7 +254,7 @@ func (m *ResourcePolicyRoot) SetDefinitions(value []ResourcePolicyDefinitionable
 	}
 }
 
-// SetDeletedItems sets the deletedItems property value. The deletedItems property
+// SetDeletedItems sets the deletedItems property value. The container for deleted definitions and assignments.
 func (m *ResourcePolicyRoot) SetDeletedItems(value ResourcePolicyDeletableRootable) {
 	err := m.GetBackingStore().Set("deletedItems", value)
 	if err != nil {

@@ -78,7 +78,7 @@ func (m *PrintJob) GetCreatedBy() UserIdentityable {
 	return nil
 }
 
-// GetCreatedDateTime gets the createdDateTime property value. The DateTimeOffset when the job was created. Read-only.
+// GetCreatedDateTime gets the createdDateTime property value. The date and time when the job was created. The timestamp type represents date and time information using ISO 8601 format and is always in UTC. For example, midnight UTC on Jan 1, 2024, is 2024-01-01T00:00:00Z. Read-only.
 // returns a *Time when successful
 func (m *PrintJob) GetCreatedDateTime() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time {
 	val, err := m.GetBackingStore().Get("createdDateTime")
@@ -250,6 +250,16 @@ func (m *PrintJob) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896
 		}
 		return nil
 	}
+	res["releasedDateTime"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetTimeValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetReleasedDateTime(val)
+		}
+		return nil
+	}
 	res["status"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetObjectValue(CreatePrintJobStatusFromDiscriminatorValue)
 		if err != nil {
@@ -314,6 +324,19 @@ func (m *PrintJob) GetRedirectedTo() *string {
 	}
 	if val != nil {
 		return val.(*string)
+	}
+	return nil
+}
+
+// GetReleasedDateTime gets the releasedDateTime property value. The date and time when the print job was released for printing. This property can be absent for jobs that aren't released. Read-only. The timestamp type represents date and time information using ISO 8601 format and is always in UTC. For example, midnight UTC on Jan 1, 2024, is 2024-01-01T00:00:00Z.
+// returns a *Time when successful
+func (m *PrintJob) GetReleasedDateTime() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time {
+	val, err := m.GetBackingStore().Get("releasedDateTime")
+	if err != nil {
+		panic(err)
+	}
+	if val != nil {
+		return val.(*i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
 	}
 	return nil
 }
@@ -423,6 +446,12 @@ func (m *PrintJob) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c01
 		}
 	}
 	{
+		err = writer.WriteTimeValue("releasedDateTime", m.GetReleasedDateTime())
+		if err != nil {
+			return err
+		}
+	}
+	{
 		err = writer.WriteObjectValue("status", m.GetStatus())
 		if err != nil {
 			return err
@@ -475,7 +504,7 @@ func (m *PrintJob) SetCreatedBy(value UserIdentityable) {
 	}
 }
 
-// SetCreatedDateTime sets the createdDateTime property value. The DateTimeOffset when the job was created. Read-only.
+// SetCreatedDateTime sets the createdDateTime property value. The date and time when the job was created. The timestamp type represents date and time information using ISO 8601 format and is always in UTC. For example, midnight UTC on Jan 1, 2024, is 2024-01-01T00:00:00Z. Read-only.
 func (m *PrintJob) SetCreatedDateTime(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time) {
 	err := m.GetBackingStore().Set("createdDateTime", value)
 	if err != nil {
@@ -531,6 +560,14 @@ func (m *PrintJob) SetRedirectedTo(value *string) {
 	}
 }
 
+// SetReleasedDateTime sets the releasedDateTime property value. The date and time when the print job was released for printing. This property can be absent for jobs that aren't released. Read-only. The timestamp type represents date and time information using ISO 8601 format and is always in UTC. For example, midnight UTC on Jan 1, 2024, is 2024-01-01T00:00:00Z.
+func (m *PrintJob) SetReleasedDateTime(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time) {
+	err := m.GetBackingStore().Set("releasedDateTime", value)
+	if err != nil {
+		panic(err)
+	}
+}
+
 // SetStatus sets the status property value. The status property
 func (m *PrintJob) SetStatus(value PrintJobStatusable) {
 	err := m.GetBackingStore().Set("status", value)
@@ -561,6 +598,7 @@ type PrintJobable interface {
 	GetIsFetchable() *bool
 	GetRedirectedFrom() *string
 	GetRedirectedTo() *string
+	GetReleasedDateTime() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	GetStatus() PrintJobStatusable
 	GetTasks() []PrintTaskable
 	SetAcknowledgedDateTime(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
@@ -574,6 +612,7 @@ type PrintJobable interface {
 	SetIsFetchable(value *bool)
 	SetRedirectedFrom(value *string)
 	SetRedirectedTo(value *string)
+	SetReleasedDateTime(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
 	SetStatus(value PrintJobStatusable)
 	SetTasks(value []PrintTaskable)
 }

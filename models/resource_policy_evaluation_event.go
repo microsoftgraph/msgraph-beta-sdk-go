@@ -26,7 +26,7 @@ func CreateResourcePolicyEvaluationEventFromDiscriminatorValue(parseNode i878a80
 	return NewResourcePolicyEvaluationEvent(), nil
 }
 
-// GetApiVersion gets the apiVersion property value. The apiVersion property
+// GetApiVersion gets the apiVersion property value. The Microsoft Graph API version of the request: v1.0 or beta. Supports $filter (eq).
 // returns a *string when successful
 func (m *ResourcePolicyEvaluationEvent) GetApiVersion() *string {
 	val, err := m.GetBackingStore().Get("apiVersion")
@@ -39,7 +39,7 @@ func (m *ResourcePolicyEvaluationEvent) GetApiVersion() *string {
 	return nil
 }
 
-// GetAppDisplayName gets the appDisplayName property value. The appDisplayName property
+// GetAppDisplayName gets the appDisplayName property value. The display name of the calling application, resolved when the event is read rather than stored in the raw event.
 // returns a *string when successful
 func (m *ResourcePolicyEvaluationEvent) GetAppDisplayName() *string {
 	val, err := m.GetBackingStore().Get("appDisplayName")
@@ -52,7 +52,7 @@ func (m *ResourcePolicyEvaluationEvent) GetAppDisplayName() *string {
 	return nil
 }
 
-// GetAppId gets the appId property value. The appId property
+// GetAppId gets the appId property value. The application (client) ID of the caller. Supports $filter (eq).
 // returns a *string when successful
 func (m *ResourcePolicyEvaluationEvent) GetAppId() *string {
 	val, err := m.GetBackingStore().Get("appId")
@@ -65,7 +65,7 @@ func (m *ResourcePolicyEvaluationEvent) GetAppId() *string {
 	return nil
 }
 
-// GetApplicablePoliciesCount gets the applicablePoliciesCount property value. The applicablePoliciesCount property
+// GetApplicablePoliciesCount gets the applicablePoliciesCount property value. The number of policies that applied to the request.
 // returns a *int32 when successful
 func (m *ResourcePolicyEvaluationEvent) GetApplicablePoliciesCount() *int32 {
 	val, err := m.GetBackingStore().Get("applicablePoliciesCount")
@@ -78,7 +78,7 @@ func (m *ResourcePolicyEvaluationEvent) GetApplicablePoliciesCount() *int32 {
 	return nil
 }
 
-// GetAuditPoliciesCount gets the auditPoliciesCount property value. The auditPoliciesCount property
+// GetAuditPoliciesCount gets the auditPoliciesCount property value. The number of policies that triggered an audit.
 // returns a *int32 when successful
 func (m *ResourcePolicyEvaluationEvent) GetAuditPoliciesCount() *int32 {
 	val, err := m.GetBackingStore().Get("auditPoliciesCount")
@@ -91,7 +91,7 @@ func (m *ResourcePolicyEvaluationEvent) GetAuditPoliciesCount() *int32 {
 	return nil
 }
 
-// GetClientRequestId gets the clientRequestId property value. The clientRequestId property
+// GetClientRequestId gets the clientRequestId property value. The optional client-provided correlation ID from the client-request-id header, expressed as a GUID. Supports $filter (eq).
 // returns a *string when successful
 func (m *ResourcePolicyEvaluationEvent) GetClientRequestId() *string {
 	val, err := m.GetBackingStore().Get("clientRequestId")
@@ -104,7 +104,7 @@ func (m *ResourcePolicyEvaluationEvent) GetClientRequestId() *string {
 	return nil
 }
 
-// GetDenyPoliciesCount gets the denyPoliciesCount property value. The denyPoliciesCount property
+// GetDenyPoliciesCount gets the denyPoliciesCount property value. The number of policies that triggered a deny decision.
 // returns a *int32 when successful
 func (m *ResourcePolicyEvaluationEvent) GetDenyPoliciesCount() *int32 {
 	val, err := m.GetBackingStore().Get("denyPoliciesCount")
@@ -117,7 +117,7 @@ func (m *ResourcePolicyEvaluationEvent) GetDenyPoliciesCount() *int32 {
 	return nil
 }
 
-// GetDurationMs gets the durationMs property value. The durationMs property
+// GetDurationMs gets the durationMs property value. The total request duration, in milliseconds.
 // returns a *int32 when successful
 func (m *ResourcePolicyEvaluationEvent) GetDurationMs() *int32 {
 	val, err := m.GetBackingStore().Get("durationMs")
@@ -130,7 +130,7 @@ func (m *ResourcePolicyEvaluationEvent) GetDurationMs() *int32 {
 	return nil
 }
 
-// GetErrorPoliciesCount gets the errorPoliciesCount property value. The errorPoliciesCount property
+// GetErrorPoliciesCount gets the errorPoliciesCount property value. The number of policies with evaluation, applicability, or loading errors.
 // returns a *int32 when successful
 func (m *ResourcePolicyEvaluationEvent) GetErrorPoliciesCount() *int32 {
 	val, err := m.GetBackingStore().Get("errorPoliciesCount")
@@ -143,7 +143,7 @@ func (m *ResourcePolicyEvaluationEvent) GetErrorPoliciesCount() *int32 {
 	return nil
 }
 
-// GetEvaluatedDateTime gets the evaluatedDateTime property value. The evaluatedDateTime property
+// GetEvaluatedDateTime gets the evaluatedDateTime property value. The date and time of policy evaluation, in UTC. Supports $filter (eq, ge, le) and $orderby. The default sort order is descending.
 // returns a *Time when successful
 func (m *ResourcePolicyEvaluationEvent) GetEvaluatedDateTime() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time {
 	val, err := m.GetBackingStore().Get("evaluatedDateTime")
@@ -156,7 +156,7 @@ func (m *ResourcePolicyEvaluationEvent) GetEvaluatedDateTime() *i336074805fc8539
 	return nil
 }
 
-// GetEvaluatedPoliciesCount gets the evaluatedPoliciesCount property value. The evaluatedPoliciesCount property
+// GetEvaluatedPoliciesCount gets the evaluatedPoliciesCount property value. The number of policies evaluated.
 // returns a *int32 when successful
 func (m *ResourcePolicyEvaluationEvent) GetEvaluatedPoliciesCount() *int32 {
 	val, err := m.GetBackingStore().Get("evaluatedPoliciesCount")
@@ -432,7 +432,7 @@ func (m *ResourcePolicyEvaluationEvent) GetFieldDeserializers() map[string]func(
 	return res
 }
 
-// GetLocation gets the location property value. The location property
+// GetLocation gets the location property value. The Azure region or datacenter of the Microsoft Graph instance that served the request.
 // returns a *string when successful
 func (m *ResourcePolicyEvaluationEvent) GetLocation() *string {
 	val, err := m.GetBackingStore().Get("location")
@@ -445,7 +445,7 @@ func (m *ResourcePolicyEvaluationEvent) GetLocation() *string {
 	return nil
 }
 
-// GetOperationId gets the operationId property value. The operationId property
+// GetOperationId gets the operationId property value. The parent operation ID for request correlation, expressed as a GUID. Shared across all child operations of a $batch request. Supports $filter (eq).
 // returns a *string when successful
 func (m *ResourcePolicyEvaluationEvent) GetOperationId() *string {
 	val, err := m.GetBackingStore().Get("operationId")
@@ -471,7 +471,7 @@ func (m *ResourcePolicyEvaluationEvent) GetPolicyDecision() *ResourcePolicyDecis
 	return nil
 }
 
-// GetPolicyDetails gets the policyDetails property value. The policyDetails property
+// GetPolicyDetails gets the policyDetails property value. The per-policy evaluation results. Not returned by default; request with $select=policyDetails or include policyDetails with other selected properties.
 // returns a []PolicyEvaluationDetailable when successful
 func (m *ResourcePolicyEvaluationEvent) GetPolicyDetails() []PolicyEvaluationDetailable {
 	val, err := m.GetBackingStore().Get("policyDetails")
@@ -484,7 +484,7 @@ func (m *ResourcePolicyEvaluationEvent) GetPolicyDetails() []PolicyEvaluationDet
 	return nil
 }
 
-// GetRequestId gets the requestId property value. The requestId property
+// GetRequestId gets the requestId property value. The server-generated Microsoft Graph request ID, expressed as a GUID, for correlation with directory audit logs and support logs. Supports $filter (eq).
 // returns a *string when successful
 func (m *ResourcePolicyEvaluationEvent) GetRequestId() *string {
 	val, err := m.GetBackingStore().Get("requestId")
@@ -497,7 +497,7 @@ func (m *ResourcePolicyEvaluationEvent) GetRequestId() *string {
 	return nil
 }
 
-// GetRequestMethod gets the requestMethod property value. The requestMethod property
+// GetRequestMethod gets the requestMethod property value. The HTTP method of the request, such as GET, POST, PATCH, or DELETE. Supports $filter (eq).
 // returns a *string when successful
 func (m *ResourcePolicyEvaluationEvent) GetRequestMethod() *string {
 	val, err := m.GetBackingStore().Get("requestMethod")
@@ -510,7 +510,7 @@ func (m *ResourcePolicyEvaluationEvent) GetRequestMethod() *string {
 	return nil
 }
 
-// GetRequestUri gets the requestUri property value. The requestUri property
+// GetRequestUri gets the requestUri property value. The Microsoft Graph request URI with personal data redacted. User identifiers, email addresses, and query parameter values are replaced with {redacted}.
 // returns a *string when successful
 func (m *ResourcePolicyEvaluationEvent) GetRequestUri() *string {
 	val, err := m.GetBackingStore().Get("requestUri")
@@ -523,7 +523,7 @@ func (m *ResourcePolicyEvaluationEvent) GetRequestUri() *string {
 	return nil
 }
 
-// GetServicePrincipalId gets the servicePrincipalId property value. The servicePrincipalId property
+// GetServicePrincipalId gets the servicePrincipalId property value. The service principal object ID for an app-only request. Supports $filter (eq).
 // returns a *string when successful
 func (m *ResourcePolicyEvaluationEvent) GetServicePrincipalId() *string {
 	val, err := m.GetBackingStore().Get("servicePrincipalId")
@@ -536,7 +536,7 @@ func (m *ResourcePolicyEvaluationEvent) GetServicePrincipalId() *string {
 	return nil
 }
 
-// GetTargetResourceId gets the targetResourceId property value. The targetResourceId property
+// GetTargetResourceId gets the targetResourceId property value. The target resource identifier from the request URI key segment, expressed as a GUID or key=value for an alternate key. Not set when targetResourceName identifies an OData action. Supports $filter (eq).
 // returns a *string when successful
 func (m *ResourcePolicyEvaluationEvent) GetTargetResourceId() *string {
 	val, err := m.GetBackingStore().Get("targetResourceId")
@@ -549,7 +549,7 @@ func (m *ResourcePolicyEvaluationEvent) GetTargetResourceId() *string {
 	return nil
 }
 
-// GetTargetResourceName gets the targetResourceName property value. The targetResourceName property
+// GetTargetResourceName gets the targetResourceName property value. The resource type short name for a CRUD operation, such as user or application, or the binding type and action name for a bound action, such as application/addKey. Supports $filter (eq).
 // returns a *string when successful
 func (m *ResourcePolicyEvaluationEvent) GetTargetResourceName() *string {
 	val, err := m.GetBackingStore().Get("targetResourceName")
@@ -562,7 +562,7 @@ func (m *ResourcePolicyEvaluationEvent) GetTargetResourceName() *string {
 	return nil
 }
 
-// GetTenantId gets the tenantId property value. The tenantId property
+// GetTenantId gets the tenantId property value. The Microsoft Entra tenant ID of the organization that owns the resource, expressed as a GUID.
 // returns a *string when successful
 func (m *ResourcePolicyEvaluationEvent) GetTenantId() *string {
 	val, err := m.GetBackingStore().Get("tenantId")
@@ -575,7 +575,7 @@ func (m *ResourcePolicyEvaluationEvent) GetTenantId() *string {
 	return nil
 }
 
-// GetTotalFetchDurationMs gets the totalFetchDurationMs property value. The totalFetchDurationMs property
+// GetTotalFetchDurationMs gets the totalFetchDurationMs property value. The time spent on side-channel Microsoft Graph reads during evaluation, in milliseconds. This metric isn't currently populated.
 // returns a *int32 when successful
 func (m *ResourcePolicyEvaluationEvent) GetTotalFetchDurationMs() *int32 {
 	val, err := m.GetBackingStore().Get("totalFetchDurationMs")
@@ -588,7 +588,7 @@ func (m *ResourcePolicyEvaluationEvent) GetTotalFetchDurationMs() *int32 {
 	return nil
 }
 
-// GetTotalPolicyEvaluationDurationMs gets the totalPolicyEvaluationDurationMs property value. The totalPolicyEvaluationDurationMs property
+// GetTotalPolicyEvaluationDurationMs gets the totalPolicyEvaluationDurationMs property value. The end-to-end policy evaluation time, including side-channel reads, in milliseconds.
 // returns a *int32 when successful
 func (m *ResourcePolicyEvaluationEvent) GetTotalPolicyEvaluationDurationMs() *int32 {
 	val, err := m.GetBackingStore().Get("totalPolicyEvaluationDurationMs")
@@ -601,7 +601,7 @@ func (m *ResourcePolicyEvaluationEvent) GetTotalPolicyEvaluationDurationMs() *in
 	return nil
 }
 
-// GetUserId gets the userId property value. The userId property
+// GetUserId gets the userId property value. The user object ID for a delegated request. Supports $filter (eq).
 // returns a *string when successful
 func (m *ResourcePolicyEvaluationEvent) GetUserId() *string {
 	val, err := m.GetBackingStore().Get("userId")
@@ -780,7 +780,7 @@ func (m *ResourcePolicyEvaluationEvent) Serialize(writer i878a80d2330e89d2689638
 	return nil
 }
 
-// SetApiVersion sets the apiVersion property value. The apiVersion property
+// SetApiVersion sets the apiVersion property value. The Microsoft Graph API version of the request: v1.0 or beta. Supports $filter (eq).
 func (m *ResourcePolicyEvaluationEvent) SetApiVersion(value *string) {
 	err := m.GetBackingStore().Set("apiVersion", value)
 	if err != nil {
@@ -788,7 +788,7 @@ func (m *ResourcePolicyEvaluationEvent) SetApiVersion(value *string) {
 	}
 }
 
-// SetAppDisplayName sets the appDisplayName property value. The appDisplayName property
+// SetAppDisplayName sets the appDisplayName property value. The display name of the calling application, resolved when the event is read rather than stored in the raw event.
 func (m *ResourcePolicyEvaluationEvent) SetAppDisplayName(value *string) {
 	err := m.GetBackingStore().Set("appDisplayName", value)
 	if err != nil {
@@ -796,7 +796,7 @@ func (m *ResourcePolicyEvaluationEvent) SetAppDisplayName(value *string) {
 	}
 }
 
-// SetAppId sets the appId property value. The appId property
+// SetAppId sets the appId property value. The application (client) ID of the caller. Supports $filter (eq).
 func (m *ResourcePolicyEvaluationEvent) SetAppId(value *string) {
 	err := m.GetBackingStore().Set("appId", value)
 	if err != nil {
@@ -804,7 +804,7 @@ func (m *ResourcePolicyEvaluationEvent) SetAppId(value *string) {
 	}
 }
 
-// SetApplicablePoliciesCount sets the applicablePoliciesCount property value. The applicablePoliciesCount property
+// SetApplicablePoliciesCount sets the applicablePoliciesCount property value. The number of policies that applied to the request.
 func (m *ResourcePolicyEvaluationEvent) SetApplicablePoliciesCount(value *int32) {
 	err := m.GetBackingStore().Set("applicablePoliciesCount", value)
 	if err != nil {
@@ -812,7 +812,7 @@ func (m *ResourcePolicyEvaluationEvent) SetApplicablePoliciesCount(value *int32)
 	}
 }
 
-// SetAuditPoliciesCount sets the auditPoliciesCount property value. The auditPoliciesCount property
+// SetAuditPoliciesCount sets the auditPoliciesCount property value. The number of policies that triggered an audit.
 func (m *ResourcePolicyEvaluationEvent) SetAuditPoliciesCount(value *int32) {
 	err := m.GetBackingStore().Set("auditPoliciesCount", value)
 	if err != nil {
@@ -820,7 +820,7 @@ func (m *ResourcePolicyEvaluationEvent) SetAuditPoliciesCount(value *int32) {
 	}
 }
 
-// SetClientRequestId sets the clientRequestId property value. The clientRequestId property
+// SetClientRequestId sets the clientRequestId property value. The optional client-provided correlation ID from the client-request-id header, expressed as a GUID. Supports $filter (eq).
 func (m *ResourcePolicyEvaluationEvent) SetClientRequestId(value *string) {
 	err := m.GetBackingStore().Set("clientRequestId", value)
 	if err != nil {
@@ -828,7 +828,7 @@ func (m *ResourcePolicyEvaluationEvent) SetClientRequestId(value *string) {
 	}
 }
 
-// SetDenyPoliciesCount sets the denyPoliciesCount property value. The denyPoliciesCount property
+// SetDenyPoliciesCount sets the denyPoliciesCount property value. The number of policies that triggered a deny decision.
 func (m *ResourcePolicyEvaluationEvent) SetDenyPoliciesCount(value *int32) {
 	err := m.GetBackingStore().Set("denyPoliciesCount", value)
 	if err != nil {
@@ -836,7 +836,7 @@ func (m *ResourcePolicyEvaluationEvent) SetDenyPoliciesCount(value *int32) {
 	}
 }
 
-// SetDurationMs sets the durationMs property value. The durationMs property
+// SetDurationMs sets the durationMs property value. The total request duration, in milliseconds.
 func (m *ResourcePolicyEvaluationEvent) SetDurationMs(value *int32) {
 	err := m.GetBackingStore().Set("durationMs", value)
 	if err != nil {
@@ -844,7 +844,7 @@ func (m *ResourcePolicyEvaluationEvent) SetDurationMs(value *int32) {
 	}
 }
 
-// SetErrorPoliciesCount sets the errorPoliciesCount property value. The errorPoliciesCount property
+// SetErrorPoliciesCount sets the errorPoliciesCount property value. The number of policies with evaluation, applicability, or loading errors.
 func (m *ResourcePolicyEvaluationEvent) SetErrorPoliciesCount(value *int32) {
 	err := m.GetBackingStore().Set("errorPoliciesCount", value)
 	if err != nil {
@@ -852,7 +852,7 @@ func (m *ResourcePolicyEvaluationEvent) SetErrorPoliciesCount(value *int32) {
 	}
 }
 
-// SetEvaluatedDateTime sets the evaluatedDateTime property value. The evaluatedDateTime property
+// SetEvaluatedDateTime sets the evaluatedDateTime property value. The date and time of policy evaluation, in UTC. Supports $filter (eq, ge, le) and $orderby. The default sort order is descending.
 func (m *ResourcePolicyEvaluationEvent) SetEvaluatedDateTime(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time) {
 	err := m.GetBackingStore().Set("evaluatedDateTime", value)
 	if err != nil {
@@ -860,7 +860,7 @@ func (m *ResourcePolicyEvaluationEvent) SetEvaluatedDateTime(value *i336074805fc
 	}
 }
 
-// SetEvaluatedPoliciesCount sets the evaluatedPoliciesCount property value. The evaluatedPoliciesCount property
+// SetEvaluatedPoliciesCount sets the evaluatedPoliciesCount property value. The number of policies evaluated.
 func (m *ResourcePolicyEvaluationEvent) SetEvaluatedPoliciesCount(value *int32) {
 	err := m.GetBackingStore().Set("evaluatedPoliciesCount", value)
 	if err != nil {
@@ -868,7 +868,7 @@ func (m *ResourcePolicyEvaluationEvent) SetEvaluatedPoliciesCount(value *int32) 
 	}
 }
 
-// SetLocation sets the location property value. The location property
+// SetLocation sets the location property value. The Azure region or datacenter of the Microsoft Graph instance that served the request.
 func (m *ResourcePolicyEvaluationEvent) SetLocation(value *string) {
 	err := m.GetBackingStore().Set("location", value)
 	if err != nil {
@@ -876,7 +876,7 @@ func (m *ResourcePolicyEvaluationEvent) SetLocation(value *string) {
 	}
 }
 
-// SetOperationId sets the operationId property value. The operationId property
+// SetOperationId sets the operationId property value. The parent operation ID for request correlation, expressed as a GUID. Shared across all child operations of a $batch request. Supports $filter (eq).
 func (m *ResourcePolicyEvaluationEvent) SetOperationId(value *string) {
 	err := m.GetBackingStore().Set("operationId", value)
 	if err != nil {
@@ -892,7 +892,7 @@ func (m *ResourcePolicyEvaluationEvent) SetPolicyDecision(value *ResourcePolicyD
 	}
 }
 
-// SetPolicyDetails sets the policyDetails property value. The policyDetails property
+// SetPolicyDetails sets the policyDetails property value. The per-policy evaluation results. Not returned by default; request with $select=policyDetails or include policyDetails with other selected properties.
 func (m *ResourcePolicyEvaluationEvent) SetPolicyDetails(value []PolicyEvaluationDetailable) {
 	err := m.GetBackingStore().Set("policyDetails", value)
 	if err != nil {
@@ -900,7 +900,7 @@ func (m *ResourcePolicyEvaluationEvent) SetPolicyDetails(value []PolicyEvaluatio
 	}
 }
 
-// SetRequestId sets the requestId property value. The requestId property
+// SetRequestId sets the requestId property value. The server-generated Microsoft Graph request ID, expressed as a GUID, for correlation with directory audit logs and support logs. Supports $filter (eq).
 func (m *ResourcePolicyEvaluationEvent) SetRequestId(value *string) {
 	err := m.GetBackingStore().Set("requestId", value)
 	if err != nil {
@@ -908,7 +908,7 @@ func (m *ResourcePolicyEvaluationEvent) SetRequestId(value *string) {
 	}
 }
 
-// SetRequestMethod sets the requestMethod property value. The requestMethod property
+// SetRequestMethod sets the requestMethod property value. The HTTP method of the request, such as GET, POST, PATCH, or DELETE. Supports $filter (eq).
 func (m *ResourcePolicyEvaluationEvent) SetRequestMethod(value *string) {
 	err := m.GetBackingStore().Set("requestMethod", value)
 	if err != nil {
@@ -916,7 +916,7 @@ func (m *ResourcePolicyEvaluationEvent) SetRequestMethod(value *string) {
 	}
 }
 
-// SetRequestUri sets the requestUri property value. The requestUri property
+// SetRequestUri sets the requestUri property value. The Microsoft Graph request URI with personal data redacted. User identifiers, email addresses, and query parameter values are replaced with {redacted}.
 func (m *ResourcePolicyEvaluationEvent) SetRequestUri(value *string) {
 	err := m.GetBackingStore().Set("requestUri", value)
 	if err != nil {
@@ -924,7 +924,7 @@ func (m *ResourcePolicyEvaluationEvent) SetRequestUri(value *string) {
 	}
 }
 
-// SetServicePrincipalId sets the servicePrincipalId property value. The servicePrincipalId property
+// SetServicePrincipalId sets the servicePrincipalId property value. The service principal object ID for an app-only request. Supports $filter (eq).
 func (m *ResourcePolicyEvaluationEvent) SetServicePrincipalId(value *string) {
 	err := m.GetBackingStore().Set("servicePrincipalId", value)
 	if err != nil {
@@ -932,7 +932,7 @@ func (m *ResourcePolicyEvaluationEvent) SetServicePrincipalId(value *string) {
 	}
 }
 
-// SetTargetResourceId sets the targetResourceId property value. The targetResourceId property
+// SetTargetResourceId sets the targetResourceId property value. The target resource identifier from the request URI key segment, expressed as a GUID or key=value for an alternate key. Not set when targetResourceName identifies an OData action. Supports $filter (eq).
 func (m *ResourcePolicyEvaluationEvent) SetTargetResourceId(value *string) {
 	err := m.GetBackingStore().Set("targetResourceId", value)
 	if err != nil {
@@ -940,7 +940,7 @@ func (m *ResourcePolicyEvaluationEvent) SetTargetResourceId(value *string) {
 	}
 }
 
-// SetTargetResourceName sets the targetResourceName property value. The targetResourceName property
+// SetTargetResourceName sets the targetResourceName property value. The resource type short name for a CRUD operation, such as user or application, or the binding type and action name for a bound action, such as application/addKey. Supports $filter (eq).
 func (m *ResourcePolicyEvaluationEvent) SetTargetResourceName(value *string) {
 	err := m.GetBackingStore().Set("targetResourceName", value)
 	if err != nil {
@@ -948,7 +948,7 @@ func (m *ResourcePolicyEvaluationEvent) SetTargetResourceName(value *string) {
 	}
 }
 
-// SetTenantId sets the tenantId property value. The tenantId property
+// SetTenantId sets the tenantId property value. The Microsoft Entra tenant ID of the organization that owns the resource, expressed as a GUID.
 func (m *ResourcePolicyEvaluationEvent) SetTenantId(value *string) {
 	err := m.GetBackingStore().Set("tenantId", value)
 	if err != nil {
@@ -956,7 +956,7 @@ func (m *ResourcePolicyEvaluationEvent) SetTenantId(value *string) {
 	}
 }
 
-// SetTotalFetchDurationMs sets the totalFetchDurationMs property value. The totalFetchDurationMs property
+// SetTotalFetchDurationMs sets the totalFetchDurationMs property value. The time spent on side-channel Microsoft Graph reads during evaluation, in milliseconds. This metric isn't currently populated.
 func (m *ResourcePolicyEvaluationEvent) SetTotalFetchDurationMs(value *int32) {
 	err := m.GetBackingStore().Set("totalFetchDurationMs", value)
 	if err != nil {
@@ -964,7 +964,7 @@ func (m *ResourcePolicyEvaluationEvent) SetTotalFetchDurationMs(value *int32) {
 	}
 }
 
-// SetTotalPolicyEvaluationDurationMs sets the totalPolicyEvaluationDurationMs property value. The totalPolicyEvaluationDurationMs property
+// SetTotalPolicyEvaluationDurationMs sets the totalPolicyEvaluationDurationMs property value. The end-to-end policy evaluation time, including side-channel reads, in milliseconds.
 func (m *ResourcePolicyEvaluationEvent) SetTotalPolicyEvaluationDurationMs(value *int32) {
 	err := m.GetBackingStore().Set("totalPolicyEvaluationDurationMs", value)
 	if err != nil {
@@ -972,7 +972,7 @@ func (m *ResourcePolicyEvaluationEvent) SetTotalPolicyEvaluationDurationMs(value
 	}
 }
 
-// SetUserId sets the userId property value. The userId property
+// SetUserId sets the userId property value. The user object ID for a delegated request. Supports $filter (eq).
 func (m *ResourcePolicyEvaluationEvent) SetUserId(value *string) {
 	err := m.GetBackingStore().Set("userId", value)
 	if err != nil {

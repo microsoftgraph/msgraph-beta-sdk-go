@@ -77,7 +77,7 @@ func (m *PolicyDefinitionReference) GetPolicyDefinition() ResourcePolicyDefiniti
 	return nil
 }
 
-// GetPolicyUniqueName gets the policyUniqueName property value. The policyUniqueName property
+// GetPolicyUniqueName gets the policyUniqueName property value. The unique name of the referenced policy definition.
 // returns a *string when successful
 func (m *PolicyDefinitionReference) GetPolicyUniqueName() *string {
 	val, err := m.GetBackingStore().Get("policyUniqueName")
@@ -90,7 +90,7 @@ func (m *PolicyDefinitionReference) GetPolicyUniqueName() *string {
 	return nil
 }
 
-// GetVersion gets the version property value. The version property
+// GetVersion gets the version property value. The semantic version of the policy definition to assign.
 // returns a *string when successful
 func (m *PolicyDefinitionReference) GetVersion() *string {
 	val, err := m.GetBackingStore().Get("version")
@@ -138,7 +138,7 @@ func (m *PolicyDefinitionReference) SetPolicyDefinition(value ResourcePolicyDefi
 	}
 }
 
-// SetPolicyUniqueName sets the policyUniqueName property value. The policyUniqueName property
+// SetPolicyUniqueName sets the policyUniqueName property value. The unique name of the referenced policy definition.
 func (m *PolicyDefinitionReference) SetPolicyUniqueName(value *string) {
 	err := m.GetBackingStore().Set("policyUniqueName", value)
 	if err != nil {
@@ -146,7 +146,7 @@ func (m *PolicyDefinitionReference) SetPolicyUniqueName(value *string) {
 	}
 }
 
-// SetVersion sets the version property value. The version property
+// SetVersion sets the version property value. The semantic version of the policy definition to assign.
 func (m *PolicyDefinitionReference) SetVersion(value *string) {
 	err := m.GetBackingStore().Set("version", value)
 	if err != nil {

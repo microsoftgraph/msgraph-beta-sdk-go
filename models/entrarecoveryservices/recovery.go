@@ -26,10 +26,33 @@ func CreateRecoveryFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f4
 	return NewRecovery(), nil
 }
 
+// GetConfiguration gets the configuration property value. The configuration property
+// returns a RecoveryConfigurationable when successful
+func (m *Recovery) GetConfiguration() RecoveryConfigurationable {
+	val, err := m.GetBackingStore().Get("configuration")
+	if err != nil {
+		panic(err)
+	}
+	if val != nil {
+		return val.(RecoveryConfigurationable)
+	}
+	return nil
+}
+
 // GetFieldDeserializers the deserialization information for the current model
 // returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error when successful
 func (m *Recovery) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 	res := m.Entity.GetFieldDeserializers()
+	res["configuration"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetObjectValue(CreateRecoveryConfigurationFromDiscriminatorValue)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetConfiguration(val.(RecoveryConfigurationable))
+		}
+		return nil
+	}
 	res["jobs"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetCollectionOfObjectValues(CreateRecoveryJobBaseFromDiscriminatorValue)
 		if err != nil {
@@ -97,6 +120,12 @@ func (m *Recovery) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c01
 	if err != nil {
 		return err
 	}
+	{
+		err = writer.WriteObjectValue("configuration", m.GetConfiguration())
+		if err != nil {
+			return err
+		}
+	}
 	if m.GetJobs() != nil {
 		cast := make([]i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, len(m.GetJobs()))
 		for i, v := range m.GetJobs() {
@@ -124,6 +153,14 @@ func (m *Recovery) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c01
 	return nil
 }
 
+// SetConfiguration sets the configuration property value. The configuration property
+func (m *Recovery) SetConfiguration(value RecoveryConfigurationable) {
+	err := m.GetBackingStore().Set("configuration", value)
+	if err != nil {
+		panic(err)
+	}
+}
+
 // SetJobs sets the jobs property value. Collection of all recovery jobs (both preview and recovery) for the tenant.
 func (m *Recovery) SetJobs(value []RecoveryJobBaseable) {
 	err := m.GetBackingStore().Set("jobs", value)
@@ -143,8 +180,10 @@ func (m *Recovery) SetSnapshots(value []Snapshotable) {
 type Recoveryable interface {
 	ie233ee762e29b4ba6970aa2a2efce4b7fde11697ca9ea81099d0f8269309c1be.Entityable
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
+	GetConfiguration() RecoveryConfigurationable
 	GetJobs() []RecoveryJobBaseable
 	GetSnapshots() []Snapshotable
+	SetConfiguration(value RecoveryConfigurationable)
 	SetJobs(value []RecoveryJobBaseable)
 	SetSnapshots(value []Snapshotable)
 }

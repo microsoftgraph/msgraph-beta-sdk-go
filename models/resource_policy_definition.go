@@ -42,7 +42,7 @@ func (m *ResourcePolicyDefinition) GetAdditionalData() map[string]any {
 	return val.(map[string]any)
 }
 
-// GetAssignments gets the assignments property value. The assignments property
+// GetAssignments gets the assignments property value. The assignments for this definition. Read-only. Supports $expand.
 // returns a []ResourcePolicyAssignmentable when successful
 func (m *ResourcePolicyDefinition) GetAssignments() []ResourcePolicyAssignmentable {
 	val, err := m.GetBackingStore().Get("assignments")
@@ -74,7 +74,7 @@ func (m *ResourcePolicyDefinition) GetCategory() *PolicyCategory {
 	return nil
 }
 
-// GetCreatedDateTime gets the createdDateTime property value. The createdDateTime property
+// GetCreatedDateTime gets the createdDateTime property value. The date and time the object was created, in ISO 8601 format and UTC. Read-only. Supports $filter (le, gt).
 // returns a *Time when successful
 func (m *ResourcePolicyDefinition) GetCreatedDateTime() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time {
 	val, err := m.GetBackingStore().Get("createdDateTime")
@@ -87,7 +87,7 @@ func (m *ResourcePolicyDefinition) GetCreatedDateTime() *i336074805fc853987abe6f
 	return nil
 }
 
-// GetDeletedDateTime gets the deletedDateTime property value. The deletedDateTime property
+// GetDeletedDateTime gets the deletedDateTime property value. The date and time the object was deleted, in ISO 8601 format and UTC. Null for an active object. Read-only.
 // returns a *Time when successful
 func (m *ResourcePolicyDefinition) GetDeletedDateTime() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time {
 	val, err := m.GetBackingStore().Get("deletedDateTime")
@@ -100,7 +100,7 @@ func (m *ResourcePolicyDefinition) GetDeletedDateTime() *i336074805fc853987abe6f
 	return nil
 }
 
-// GetDescription gets the description property value. The description property
+// GetDescription gets the description property value. The description extracted from the Rego policy metadata. Maximum length is 1,024 characters. Read-only.
 // returns a *string when successful
 func (m *ResourcePolicyDefinition) GetDescription() *string {
 	val, err := m.GetBackingStore().Get("description")
@@ -113,7 +113,7 @@ func (m *ResourcePolicyDefinition) GetDescription() *string {
 	return nil
 }
 
-// GetDisplayName gets the displayName property value. The displayName property
+// GetDisplayName gets the displayName property value. The display name extracted from the Rego policy's metadata.title. Maximum length is 128 characters. Read-only.
 // returns a *string when successful
 func (m *ResourcePolicyDefinition) GetDisplayName() *string {
 	val, err := m.GetBackingStore().Get("displayName")
@@ -275,7 +275,7 @@ func (m *ResourcePolicyDefinition) GetFieldDeserializers() map[string]func(i878a
 	return res
 }
 
-// GetLastModifiedDateTime gets the lastModifiedDateTime property value. The lastModifiedDateTime property
+// GetLastModifiedDateTime gets the lastModifiedDateTime property value. The date and time the object was last modified, in ISO 8601 format and UTC. Read-only. Supports $filter (le, gt).
 // returns a *Time when successful
 func (m *ResourcePolicyDefinition) GetLastModifiedDateTime() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time {
 	val, err := m.GetBackingStore().Get("lastModifiedDateTime")
@@ -301,7 +301,7 @@ func (m *ResourcePolicyDefinition) GetOdataType() *string {
 	return nil
 }
 
-// GetParamsSchema gets the paramsSchema property value. The paramsSchema property
+// GetParamsSchema gets the paramsSchema property value. The JSON parameter schema extracted from the Rego policy's metadata. Assignment parameter values are validated against this schema. Supports $select. Read-only.
 // returns a UntypedNodeable when successful
 func (m *ResourcePolicyDefinition) GetParamsSchema() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable {
 	val, err := m.GetBackingStore().Get("paramsSchema")
@@ -314,7 +314,7 @@ func (m *ResourcePolicyDefinition) GetParamsSchema() i878a80d2330e89d26896388a3f
 	return nil
 }
 
-// GetPreviousVersions gets the previousVersions property value. The previousVersions property
+// GetPreviousVersions gets the previousVersions property value. The previous versions of an active customer-authored or built-in definition. Read-only. Supports $expand.
 // returns a []ResourcePolicyDefinitionVersionable when successful
 func (m *ResourcePolicyDefinition) GetPreviousVersions() []ResourcePolicyDefinitionVersionable {
 	val, err := m.GetBackingStore().Get("previousVersions")
@@ -327,7 +327,7 @@ func (m *ResourcePolicyDefinition) GetPreviousVersions() []ResourcePolicyDefinit
 	return nil
 }
 
-// GetRule gets the rule property value. The rule property
+// GetRule gets the rule property value. The Rego policy and its computed applicability information.
 // returns a ResourcePolicyRuleable when successful
 func (m *ResourcePolicyDefinition) GetRule() ResourcePolicyRuleable {
 	val, err := m.GetBackingStore().Get("rule")
@@ -340,7 +340,7 @@ func (m *ResourcePolicyDefinition) GetRule() ResourcePolicyRuleable {
 	return nil
 }
 
-// GetUniqueName gets the uniqueName property value. The uniqueName property
+// GetUniqueName gets the uniqueName property value. The immutable unique name and primary key, matching the name in the Rego package. Required in a JSON create request; derived from the package name in a plain-text create request. Must start with an ASCII letter, contain only ASCII letters, digits, or underscores, and have at most 128 characters. The prefixes microsoft and ms (including msft) and the exact names utils and input are reserved, regardless of case. Hyphens and non-ASCII characters aren't allowed.
 // returns a *string when successful
 func (m *ResourcePolicyDefinition) GetUniqueName() *string {
 	val, err := m.GetBackingStore().Get("uniqueName")
@@ -353,7 +353,7 @@ func (m *ResourcePolicyDefinition) GetUniqueName() *string {
 	return nil
 }
 
-// GetVersion gets the version property value. The version property
+// GetVersion gets the version property value. The three-part semantic version extracted from the Rego package name, such as 1.0.0 in package graph.requireapplicationname['1.0.0']. Read-only.
 // returns a *string when successful
 func (m *ResourcePolicyDefinition) GetVersion() *string {
 	val, err := m.GetBackingStore().Get("version")
@@ -434,7 +434,7 @@ func (m *ResourcePolicyDefinition) SetAdditionalData(value map[string]any) {
 	}
 }
 
-// SetAssignments sets the assignments property value. The assignments property
+// SetAssignments sets the assignments property value. The assignments for this definition. Read-only. Supports $expand.
 func (m *ResourcePolicyDefinition) SetAssignments(value []ResourcePolicyAssignmentable) {
 	err := m.GetBackingStore().Set("assignments", value)
 	if err != nil {
@@ -455,7 +455,7 @@ func (m *ResourcePolicyDefinition) SetCategory(value *PolicyCategory) {
 	}
 }
 
-// SetCreatedDateTime sets the createdDateTime property value. The createdDateTime property
+// SetCreatedDateTime sets the createdDateTime property value. The date and time the object was created, in ISO 8601 format and UTC. Read-only. Supports $filter (le, gt).
 func (m *ResourcePolicyDefinition) SetCreatedDateTime(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time) {
 	err := m.GetBackingStore().Set("createdDateTime", value)
 	if err != nil {
@@ -463,7 +463,7 @@ func (m *ResourcePolicyDefinition) SetCreatedDateTime(value *i336074805fc853987a
 	}
 }
 
-// SetDeletedDateTime sets the deletedDateTime property value. The deletedDateTime property
+// SetDeletedDateTime sets the deletedDateTime property value. The date and time the object was deleted, in ISO 8601 format and UTC. Null for an active object. Read-only.
 func (m *ResourcePolicyDefinition) SetDeletedDateTime(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time) {
 	err := m.GetBackingStore().Set("deletedDateTime", value)
 	if err != nil {
@@ -471,7 +471,7 @@ func (m *ResourcePolicyDefinition) SetDeletedDateTime(value *i336074805fc853987a
 	}
 }
 
-// SetDescription sets the description property value. The description property
+// SetDescription sets the description property value. The description extracted from the Rego policy metadata. Maximum length is 1,024 characters. Read-only.
 func (m *ResourcePolicyDefinition) SetDescription(value *string) {
 	err := m.GetBackingStore().Set("description", value)
 	if err != nil {
@@ -479,7 +479,7 @@ func (m *ResourcePolicyDefinition) SetDescription(value *string) {
 	}
 }
 
-// SetDisplayName sets the displayName property value. The displayName property
+// SetDisplayName sets the displayName property value. The display name extracted from the Rego policy's metadata.title. Maximum length is 128 characters. Read-only.
 func (m *ResourcePolicyDefinition) SetDisplayName(value *string) {
 	err := m.GetBackingStore().Set("displayName", value)
 	if err != nil {
@@ -487,7 +487,7 @@ func (m *ResourcePolicyDefinition) SetDisplayName(value *string) {
 	}
 }
 
-// SetLastModifiedDateTime sets the lastModifiedDateTime property value. The lastModifiedDateTime property
+// SetLastModifiedDateTime sets the lastModifiedDateTime property value. The date and time the object was last modified, in ISO 8601 format and UTC. Read-only. Supports $filter (le, gt).
 func (m *ResourcePolicyDefinition) SetLastModifiedDateTime(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time) {
 	err := m.GetBackingStore().Set("lastModifiedDateTime", value)
 	if err != nil {
@@ -503,7 +503,7 @@ func (m *ResourcePolicyDefinition) SetOdataType(value *string) {
 	}
 }
 
-// SetParamsSchema sets the paramsSchema property value. The paramsSchema property
+// SetParamsSchema sets the paramsSchema property value. The JSON parameter schema extracted from the Rego policy's metadata. Assignment parameter values are validated against this schema. Supports $select. Read-only.
 func (m *ResourcePolicyDefinition) SetParamsSchema(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable) {
 	err := m.GetBackingStore().Set("paramsSchema", value)
 	if err != nil {
@@ -511,7 +511,7 @@ func (m *ResourcePolicyDefinition) SetParamsSchema(value i878a80d2330e89d2689638
 	}
 }
 
-// SetPreviousVersions sets the previousVersions property value. The previousVersions property
+// SetPreviousVersions sets the previousVersions property value. The previous versions of an active customer-authored or built-in definition. Read-only. Supports $expand.
 func (m *ResourcePolicyDefinition) SetPreviousVersions(value []ResourcePolicyDefinitionVersionable) {
 	err := m.GetBackingStore().Set("previousVersions", value)
 	if err != nil {
@@ -519,7 +519,7 @@ func (m *ResourcePolicyDefinition) SetPreviousVersions(value []ResourcePolicyDef
 	}
 }
 
-// SetRule sets the rule property value. The rule property
+// SetRule sets the rule property value. The Rego policy and its computed applicability information.
 func (m *ResourcePolicyDefinition) SetRule(value ResourcePolicyRuleable) {
 	err := m.GetBackingStore().Set("rule", value)
 	if err != nil {
@@ -527,7 +527,7 @@ func (m *ResourcePolicyDefinition) SetRule(value ResourcePolicyRuleable) {
 	}
 }
 
-// SetUniqueName sets the uniqueName property value. The uniqueName property
+// SetUniqueName sets the uniqueName property value. The immutable unique name and primary key, matching the name in the Rego package. Required in a JSON create request; derived from the package name in a plain-text create request. Must start with an ASCII letter, contain only ASCII letters, digits, or underscores, and have at most 128 characters. The prefixes microsoft and ms (including msft) and the exact names utils and input are reserved, regardless of case. Hyphens and non-ASCII characters aren't allowed.
 func (m *ResourcePolicyDefinition) SetUniqueName(value *string) {
 	err := m.GetBackingStore().Set("uniqueName", value)
 	if err != nil {
@@ -535,7 +535,7 @@ func (m *ResourcePolicyDefinition) SetUniqueName(value *string) {
 	}
 }
 
-// SetVersion sets the version property value. The version property
+// SetVersion sets the version property value. The three-part semantic version extracted from the Rego package name, such as 1.0.0 in package graph.requireapplicationname['1.0.0']. Read-only.
 func (m *ResourcePolicyDefinition) SetVersion(value *string) {
 	err := m.GetBackingStore().Set("version", value)
 	if err != nil {

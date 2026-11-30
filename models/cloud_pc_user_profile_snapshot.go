@@ -26,7 +26,7 @@ func CreateCloudPcUserProfileSnapshotFromDiscriminatorValue(parseNode i878a80d23
 	return NewCloudPcUserProfileSnapshot(), nil
 }
 
-// GetCloudProfileId gets the cloudProfileId property value. The cloudProfileId property
+// GetCloudProfileId gets the cloudProfileId property value. Indicates the unique identifier of the user settings persistence profile that this snapshot belongs to. Used to associate a snapshot with its parent profile. Read-only. Not nullable.
 // returns a *string when successful
 func (m *CloudPcUserProfileSnapshot) GetCloudProfileId() *string {
 	val, err := m.GetBackingStore().Get("cloudProfileId")
@@ -39,7 +39,7 @@ func (m *CloudPcUserProfileSnapshot) GetCloudProfileId() *string {
 	return nil
 }
 
-// GetCreatedDateTime gets the createdDateTime property value. The createdDateTime property
+// GetCreatedDateTime gets the createdDateTime property value. Indicates the date and time at which the snapshot was taken. The value can't be modified and is automatically populated when the snapshot is created. The timestamp type represents date and time information using ISO 8601 format and is always in UTC. For example, midnight UTC on Jan 1, 2014 looks like this: 2014-01-01T00:00:00Z. Read-only. Not nullable.
 // returns a *Time when successful
 func (m *CloudPcUserProfileSnapshot) GetCreatedDateTime() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time {
 	val, err := m.GetBackingStore().Get("createdDateTime")
@@ -52,7 +52,7 @@ func (m *CloudPcUserProfileSnapshot) GetCreatedDateTime() *i336074805fc853987abe
 	return nil
 }
 
-// GetExpirationDateTime gets the expirationDateTime property value. The expirationDateTime property
+// GetExpirationDateTime gets the expirationDateTime property value. Indicates the date and time when the snapshot expires and is no longer available for restore or export. The value is automatically calculated by the system. The timestamp type represents date and time information using ISO 8601 format and is always in UTC. For example, midnight UTC on Jan 1, 2014 looks like this: 2014-01-01T00:00:00Z. Read-only. Nullable.
 // returns a *Time when successful
 func (m *CloudPcUserProfileSnapshot) GetExpirationDateTime() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time {
 	val, err := m.GetBackingStore().Get("expirationDateTime")
@@ -142,7 +142,7 @@ func (m *CloudPcUserProfileSnapshot) GetFieldDeserializers() map[string]func(i87
 	return res
 }
 
-// GetLastRestoredDateTime gets the lastRestoredDateTime property value. The lastRestoredDateTime property
+// GetLastRestoredDateTime gets the lastRestoredDateTime property value. Indicates the date and time when this snapshot was last used for a restore operation. The value is null if the snapshot was never restored. The timestamp type represents date and time information using ISO 8601 format and is always in UTC time. For example, midnight UTC on Jan 1, 2014 looks like this: 2014-01-01T00:00:00Z. Read-only. Nullable.
 // returns a *Time when successful
 func (m *CloudPcUserProfileSnapshot) GetLastRestoredDateTime() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time {
 	val, err := m.GetBackingStore().Get("lastRestoredDateTime")
@@ -155,7 +155,7 @@ func (m *CloudPcUserProfileSnapshot) GetLastRestoredDateTime() *i336074805fc8539
 	return nil
 }
 
-// GetSnapshotSizeInGB gets the snapshotSizeInGB property value. The snapshotSizeInGB property
+// GetSnapshotSizeInGB gets the snapshotSizeInGB property value. Indicates the size of the snapshot in gigabytes (GB). Read-only. Nullable.
 // returns a *int32 when successful
 func (m *CloudPcUserProfileSnapshot) GetSnapshotSizeInGB() *int32 {
 	val, err := m.GetBackingStore().Get("snapshotSizeInGB")
@@ -181,7 +181,7 @@ func (m *CloudPcUserProfileSnapshot) GetSnapshotType() *CloudPcUserSettingsPersi
 	return nil
 }
 
-// GetUserPrincipalName gets the userPrincipalName property value. The userPrincipalName property
+// GetUserPrincipalName gets the userPrincipalName property value. Indicates the user principal name (UPN) of the user who owns the profile. Example: json@contoso.com. Read-only. Not nullable.
 // returns a *string when successful
 func (m *CloudPcUserProfileSnapshot) GetUserPrincipalName() *string {
 	val, err := m.GetBackingStore().Get("userPrincipalName")
@@ -246,7 +246,7 @@ func (m *CloudPcUserProfileSnapshot) Serialize(writer i878a80d2330e89d26896388a3
 	return nil
 }
 
-// SetCloudProfileId sets the cloudProfileId property value. The cloudProfileId property
+// SetCloudProfileId sets the cloudProfileId property value. Indicates the unique identifier of the user settings persistence profile that this snapshot belongs to. Used to associate a snapshot with its parent profile. Read-only. Not nullable.
 func (m *CloudPcUserProfileSnapshot) SetCloudProfileId(value *string) {
 	err := m.GetBackingStore().Set("cloudProfileId", value)
 	if err != nil {
@@ -254,7 +254,7 @@ func (m *CloudPcUserProfileSnapshot) SetCloudProfileId(value *string) {
 	}
 }
 
-// SetCreatedDateTime sets the createdDateTime property value. The createdDateTime property
+// SetCreatedDateTime sets the createdDateTime property value. Indicates the date and time at which the snapshot was taken. The value can't be modified and is automatically populated when the snapshot is created. The timestamp type represents date and time information using ISO 8601 format and is always in UTC. For example, midnight UTC on Jan 1, 2014 looks like this: 2014-01-01T00:00:00Z. Read-only. Not nullable.
 func (m *CloudPcUserProfileSnapshot) SetCreatedDateTime(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time) {
 	err := m.GetBackingStore().Set("createdDateTime", value)
 	if err != nil {
@@ -262,7 +262,7 @@ func (m *CloudPcUserProfileSnapshot) SetCreatedDateTime(value *i336074805fc85398
 	}
 }
 
-// SetExpirationDateTime sets the expirationDateTime property value. The expirationDateTime property
+// SetExpirationDateTime sets the expirationDateTime property value. Indicates the date and time when the snapshot expires and is no longer available for restore or export. The value is automatically calculated by the system. The timestamp type represents date and time information using ISO 8601 format and is always in UTC. For example, midnight UTC on Jan 1, 2014 looks like this: 2014-01-01T00:00:00Z. Read-only. Nullable.
 func (m *CloudPcUserProfileSnapshot) SetExpirationDateTime(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time) {
 	err := m.GetBackingStore().Set("expirationDateTime", value)
 	if err != nil {
@@ -270,7 +270,7 @@ func (m *CloudPcUserProfileSnapshot) SetExpirationDateTime(value *i336074805fc85
 	}
 }
 
-// SetLastRestoredDateTime sets the lastRestoredDateTime property value. The lastRestoredDateTime property
+// SetLastRestoredDateTime sets the lastRestoredDateTime property value. Indicates the date and time when this snapshot was last used for a restore operation. The value is null if the snapshot was never restored. The timestamp type represents date and time information using ISO 8601 format and is always in UTC time. For example, midnight UTC on Jan 1, 2014 looks like this: 2014-01-01T00:00:00Z. Read-only. Nullable.
 func (m *CloudPcUserProfileSnapshot) SetLastRestoredDateTime(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time) {
 	err := m.GetBackingStore().Set("lastRestoredDateTime", value)
 	if err != nil {
@@ -278,7 +278,7 @@ func (m *CloudPcUserProfileSnapshot) SetLastRestoredDateTime(value *i336074805fc
 	}
 }
 
-// SetSnapshotSizeInGB sets the snapshotSizeInGB property value. The snapshotSizeInGB property
+// SetSnapshotSizeInGB sets the snapshotSizeInGB property value. Indicates the size of the snapshot in gigabytes (GB). Read-only. Nullable.
 func (m *CloudPcUserProfileSnapshot) SetSnapshotSizeInGB(value *int32) {
 	err := m.GetBackingStore().Set("snapshotSizeInGB", value)
 	if err != nil {
@@ -294,7 +294,7 @@ func (m *CloudPcUserProfileSnapshot) SetSnapshotType(value *CloudPcUserSettingsP
 	}
 }
 
-// SetUserPrincipalName sets the userPrincipalName property value. The userPrincipalName property
+// SetUserPrincipalName sets the userPrincipalName property value. Indicates the user principal name (UPN) of the user who owns the profile. Example: json@contoso.com. Read-only. Not nullable.
 func (m *CloudPcUserProfileSnapshot) SetUserPrincipalName(value *string) {
 	err := m.GetBackingStore().Set("userPrincipalName", value)
 	if err != nil {

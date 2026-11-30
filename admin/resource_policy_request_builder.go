@@ -23,7 +23,7 @@ type ResourcePolicyRequestBuilderDeleteRequestConfiguration struct {
 	Options []i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestOption
 }
 
-// ResourcePolicyRequestBuilderGetQueryParameters get resourcePolicy from admin
+// ResourcePolicyRequestBuilderGetQueryParameters the resource policy definitions, assignments, configuration, and evaluation functionality.
 type ResourcePolicyRequestBuilderGetQueryParameters struct {
 	// Expand related entities
 	Expand []string "uriparametername:\"%24expand\""
@@ -123,7 +123,7 @@ func (m *ResourcePolicyRequestBuilder) EvaluatePolicy() *ResourcePolicyEvaluateP
 	return NewResourcePolicyEvaluatePolicyRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
 }
 
-// Get get resourcePolicy from admin
+// Get the resource policy definitions, assignments, configuration, and evaluation functionality.
 // returns a ResourcePolicyRootable when successful
 // returns a ODataError error when the service returns a 4XX or 5XX status code
 func (m *ResourcePolicyRequestBuilder) Get(ctx context.Context, requestConfiguration *ResourcePolicyRequestBuilderGetRequestConfiguration) (ie233ee762e29b4ba6970aa2a2efce4b7fde11697ca9ea81099d0f8269309c1be.ResourcePolicyRootable, error) {
@@ -177,7 +177,7 @@ func (m *ResourcePolicyRequestBuilder) ToDeleteRequestInformation(ctx context.Co
 	return requestInfo, nil
 }
 
-// ToGetRequestInformation get resourcePolicy from admin
+// ToGetRequestInformation the resource policy definitions, assignments, configuration, and evaluation functionality.
 // returns a *RequestInformation when successful
 func (m *ResourcePolicyRequestBuilder) ToGetRequestInformation(ctx context.Context, requestConfiguration *ResourcePolicyRequestBuilderGetRequestConfiguration) (*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
 	requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.GET, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)

@@ -41,7 +41,7 @@ func (m *CloudPCUserSettingsPersistenceAutoCleanupDetail) GetAdditionalData() ma
 	return val.(map[string]any)
 }
 
-// GetAutoCleanupMode gets the autoCleanupMode property value. The autoCleanupMode property
+// GetAutoCleanupMode gets the autoCleanupMode property value. Specifies the cleanup mode for detached cloud profiles. This property is a flags enum that supports bitwise combination. Possible values are: none (no automatic cleanup), scheduled (cleanup inactive profiles on a regular schedule), onQuotaExceeded (cleanup only when storage quota is exceeded), unknownFutureValue. The default value is none.
 // returns a *CloudPcAutoCleanupMode when successful
 func (m *CloudPCUserSettingsPersistenceAutoCleanupDetail) GetAutoCleanupMode() *CloudPcAutoCleanupMode {
 	val, err := m.GetBackingStore().Get("autoCleanupMode")
@@ -97,7 +97,7 @@ func (m *CloudPCUserSettingsPersistenceAutoCleanupDetail) GetFieldDeserializers(
 	return res
 }
 
-// GetInactiveProfileRetentionDays gets the inactiveProfileRetentionDays property value. The inactiveProfileRetentionDays property
+// GetInactiveProfileRetentionDays gets the inactiveProfileRetentionDays property value. Specifies the number of inactivity days before a detached cloud profile becomes eligible for cleanup. Only applies when autoCleanupMode includes scheduled or onQuotaExceeded. Valid values range from 5 to 365 days. Default value is null. For example, when set to 45, detached profiles inactive for more than 45 days are eligible for cleanup based on the configured mode.
 // returns a *int32 when successful
 func (m *CloudPCUserSettingsPersistenceAutoCleanupDetail) GetInactiveProfileRetentionDays() *int32 {
 	val, err := m.GetBackingStore().Get("inactiveProfileRetentionDays")
@@ -161,7 +161,7 @@ func (m *CloudPCUserSettingsPersistenceAutoCleanupDetail) SetAdditionalData(valu
 	}
 }
 
-// SetAutoCleanupMode sets the autoCleanupMode property value. The autoCleanupMode property
+// SetAutoCleanupMode sets the autoCleanupMode property value. Specifies the cleanup mode for detached cloud profiles. This property is a flags enum that supports bitwise combination. Possible values are: none (no automatic cleanup), scheduled (cleanup inactive profiles on a regular schedule), onQuotaExceeded (cleanup only when storage quota is exceeded), unknownFutureValue. The default value is none.
 func (m *CloudPCUserSettingsPersistenceAutoCleanupDetail) SetAutoCleanupMode(value *CloudPcAutoCleanupMode) {
 	err := m.GetBackingStore().Set("autoCleanupMode", value)
 	if err != nil {
@@ -174,7 +174,7 @@ func (m *CloudPCUserSettingsPersistenceAutoCleanupDetail) SetBackingStore(value 
 	m.backingStore = value
 }
 
-// SetInactiveProfileRetentionDays sets the inactiveProfileRetentionDays property value. The inactiveProfileRetentionDays property
+// SetInactiveProfileRetentionDays sets the inactiveProfileRetentionDays property value. Specifies the number of inactivity days before a detached cloud profile becomes eligible for cleanup. Only applies when autoCleanupMode includes scheduled or onQuotaExceeded. Valid values range from 5 to 365 days. Default value is null. For example, when set to 45, detached profiles inactive for more than 45 days are eligible for cleanup based on the configured mode.
 func (m *CloudPCUserSettingsPersistenceAutoCleanupDetail) SetInactiveProfileRetentionDays(value *int32) {
 	err := m.GetBackingStore().Set("inactiveProfileRetentionDays", value)
 	if err != nil {

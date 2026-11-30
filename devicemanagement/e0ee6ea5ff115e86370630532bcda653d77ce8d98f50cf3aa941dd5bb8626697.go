@@ -38,9 +38,12 @@ func NewVirtualEndpointProvisioningPoliciesItemAssignmentsItemUserSettingsPersis
 	return NewVirtualEndpointProvisioningPoliciesItemAssignmentsItemUserSettingsPersistenceDetailBulkCreateUserProfileSnapshotRequestBuilderInternal(urlParams, requestAdapter)
 }
 
-// Post invoke action bulkCreateUserProfileSnapshot
+// Post trigger a manual snapshot for selected user settings persistence profiles as a long-running operation. This action is bound to the cloudPCUserSettingsPersistenceDetail entity. The created snapshots have snapshotType set to manual.
 // returns a CloudPcUserProfileBulkActionResultable when successful
 // returns a ODataError error when the service returns a 4XX or 5XX status code
+// [Find more info here]
+//
+// [Find more info here]: https://learn.microsoft.com/graph/api/cloudpcusersettingspersistencedetail-bulkcreateuserprofilesnapshot?view=graph-rest-beta
 func (m *VirtualEndpointProvisioningPoliciesItemAssignmentsItemUserSettingsPersistenceDetailBulkCreateUserProfileSnapshotRequestBuilder) Post(ctx context.Context, body VirtualEndpointProvisioningPoliciesItemAssignmentsItemUserSettingsPersistenceDetailBulkCreateUserProfileSnapshotPostRequestBodyable, requestConfiguration *VirtualEndpointProvisioningPoliciesItemAssignmentsItemUserSettingsPersistenceDetailBulkCreateUserProfileSnapshotRequestBuilderPostRequestConfiguration) (ie233ee762e29b4ba6970aa2a2efce4b7fde11697ca9ea81099d0f8269309c1be.CloudPcUserProfileBulkActionResultable, error) {
 	requestInfo, err := m.ToPostRequestInformation(ctx, body, requestConfiguration)
 	if err != nil {
@@ -59,7 +62,7 @@ func (m *VirtualEndpointProvisioningPoliciesItemAssignmentsItemUserSettingsPersi
 	return res.(ie233ee762e29b4ba6970aa2a2efce4b7fde11697ca9ea81099d0f8269309c1be.CloudPcUserProfileBulkActionResultable), nil
 }
 
-// ToPostRequestInformation invoke action bulkCreateUserProfileSnapshot
+// ToPostRequestInformation trigger a manual snapshot for selected user settings persistence profiles as a long-running operation. This action is bound to the cloudPCUserSettingsPersistenceDetail entity. The created snapshots have snapshotType set to manual.
 // returns a *RequestInformation when successful
 func (m *VirtualEndpointProvisioningPoliciesItemAssignmentsItemUserSettingsPersistenceDetailBulkCreateUserProfileSnapshotRequestBuilder) ToPostRequestInformation(ctx context.Context, body VirtualEndpointProvisioningPoliciesItemAssignmentsItemUserSettingsPersistenceDetailBulkCreateUserProfileSnapshotPostRequestBodyable, requestConfiguration *VirtualEndpointProvisioningPoliciesItemAssignmentsItemUserSettingsPersistenceDetailBulkCreateUserProfileSnapshotRequestBuilderPostRequestConfiguration) (*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
 	requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.POST, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)

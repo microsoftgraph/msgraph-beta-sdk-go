@@ -72,12 +72,6 @@ func (m *AgenticSecuritySessionsItemAgentRunsAgentRunItemRequestBuilder) Get(ctx
 	return res.(ie233ee762e29b4ba6970aa2a2efce4b7fde11697ca9ea81099d0f8269309c1be.AgentRunable), nil
 }
 
-// Messages provides operations to manage the messages property of the microsoft.graph.agentRun entity.
-// returns a *AgenticSecuritySessionsItemAgentRunsItemMessagesRequestBuilder when successful
-func (m *AgenticSecuritySessionsItemAgentRunsAgentRunItemRequestBuilder) Messages() *AgenticSecuritySessionsItemAgentRunsItemMessagesRequestBuilder {
-	return NewAgenticSecuritySessionsItemAgentRunsItemMessagesRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
-}
-
 // ToGetRequestInformation get an agent run and its processing status. This operation uses the agentRun resource. List the session's agent runs to find the run id. Use that value unchanged with the same parent session identifier; the embedded agent object's key isn't the run identifier. Use this method to inspect one agent's execution. For the overall playbook state, get the parent session rather than inferring it from an individual run.
 // returns a *RequestInformation when successful
 func (m *AgenticSecuritySessionsItemAgentRunsAgentRunItemRequestBuilder) ToGetRequestInformation(ctx context.Context, requestConfiguration *AgenticSecuritySessionsItemAgentRunsAgentRunItemRequestBuilderGetRequestConfiguration) (*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {

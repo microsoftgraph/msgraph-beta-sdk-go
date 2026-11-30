@@ -257,6 +257,22 @@ func (m *NetworkAccessRoot) GetFieldDeserializers() map[string]func(i878a80d2330
 		}
 		return nil
 	}
+	res["webFilteringPolicies"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetCollectionOfObjectValues(CreateWebFilteringPolicyFromDiscriminatorValue)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			res := make([]WebFilteringPolicyable, len(val))
+			for i, v := range val {
+				if v != nil {
+					res[i] = v.(WebFilteringPolicyable)
+				}
+			}
+			m.SetWebFilteringPolicies(res)
+		}
+		return nil
+	}
 	return res
 }
 
@@ -403,6 +419,19 @@ func (m *NetworkAccessRoot) GetTlsInspectionPolicies() []TlsInspectionPolicyable
 	return nil
 }
 
+// GetWebFilteringPolicies gets the webFilteringPolicies property value. The web filtering policies that define how Global Secure Access allows or blocks web traffic.
+// returns a []WebFilteringPolicyable when successful
+func (m *NetworkAccessRoot) GetWebFilteringPolicies() []WebFilteringPolicyable {
+	val, err := m.GetBackingStore().Get("webFilteringPolicies")
+	if err != nil {
+		panic(err)
+	}
+	if val != nil {
+		return val.([]WebFilteringPolicyable)
+	}
+	return nil
+}
+
 // Serialize serializes information the current object
 func (m *NetworkAccessRoot) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
 	err := m.Entity.Serialize(writer)
@@ -541,6 +570,18 @@ func (m *NetworkAccessRoot) Serialize(writer i878a80d2330e89d26896388a3f487eef27
 			return err
 		}
 	}
+	if m.GetWebFilteringPolicies() != nil {
+		cast := make([]i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, len(m.GetWebFilteringPolicies()))
+		for i, v := range m.GetWebFilteringPolicies() {
+			if v != nil {
+				cast[i] = v.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable)
+			}
+		}
+		err = writer.WriteCollectionOfObjectValues("webFilteringPolicies", cast)
+		if err != nil {
+			return err
+		}
+	}
 	return nil
 }
 
@@ -656,6 +697,14 @@ func (m *NetworkAccessRoot) SetTlsInspectionPolicies(value []TlsInspectionPolicy
 	}
 }
 
+// SetWebFilteringPolicies sets the webFilteringPolicies property value. The web filtering policies that define how Global Secure Access allows or blocks web traffic.
+func (m *NetworkAccessRoot) SetWebFilteringPolicies(value []WebFilteringPolicyable) {
+	err := m.GetBackingStore().Set("webFilteringPolicies", value)
+	if err != nil {
+		panic(err)
+	}
+}
+
 type NetworkAccessRootable interface {
 	ie233ee762e29b4ba6970aa2a2efce4b7fde11697ca9ea81099d0f8269309c1be.Entityable
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
@@ -673,6 +722,7 @@ type NetworkAccessRootable interface {
 	GetThreatIntelligencePolicies() []ThreatIntelligencePolicyable
 	GetTls() TlsTerminationable
 	GetTlsInspectionPolicies() []TlsInspectionPolicyable
+	GetWebFilteringPolicies() []WebFilteringPolicyable
 	SetAlerts(value []Alertable)
 	SetCloudFirewallPolicies(value []CloudFirewallPolicyable)
 	SetConnectivity(value Connectivityable)
@@ -687,4 +737,5 @@ type NetworkAccessRootable interface {
 	SetThreatIntelligencePolicies(value []ThreatIntelligencePolicyable)
 	SetTls(value TlsTerminationable)
 	SetTlsInspectionPolicies(value []TlsInspectionPolicyable)
+	SetWebFilteringPolicies(value []WebFilteringPolicyable)
 }

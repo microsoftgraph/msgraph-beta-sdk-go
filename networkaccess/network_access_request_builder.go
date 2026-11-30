@@ -219,6 +219,12 @@ func (m *NetworkAccessRequestBuilder) ToPatchRequestInformation(ctx context.Cont
 	return requestInfo, nil
 }
 
+// WebFilteringPolicies provides operations to manage the webFilteringPolicies property of the microsoft.graph.networkaccess.networkAccessRoot entity.
+// returns a *WebFilteringPoliciesRequestBuilder when successful
+func (m *NetworkAccessRequestBuilder) WebFilteringPolicies() *WebFilteringPoliciesRequestBuilder {
+	return NewWebFilteringPoliciesRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+}
+
 // WithUrl returns a request builder with the provided arbitrary URL. Using this method means any other path or query parameters are ignored.
 // returns a *NetworkAccessRequestBuilder when successful
 func (m *NetworkAccessRequestBuilder) WithUrl(rawUrl string) *NetworkAccessRequestBuilder {

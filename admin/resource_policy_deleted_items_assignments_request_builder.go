@@ -15,7 +15,7 @@ type ResourcePolicyDeletedItemsAssignmentsRequestBuilder struct {
 	i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.BaseRequestBuilder
 }
 
-// ResourcePolicyDeletedItemsAssignmentsRequestBuilderGetQueryParameters get assignments from admin
+// ResourcePolicyDeletedItemsAssignmentsRequestBuilderGetQueryParameters get the deleted resourcePolicyAssignment objects retained in the tenant.
 type ResourcePolicyDeletedItemsAssignmentsRequestBuilderGetQueryParameters struct {
 	// Include count of items
 	Count *bool "uriparametername:\"%24count\""
@@ -87,9 +87,12 @@ func (m *ResourcePolicyDeletedItemsAssignmentsRequestBuilder) Count() *ResourceP
 	return NewResourcePolicyDeletedItemsAssignmentsCountRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
 }
 
-// Get get assignments from admin
+// Get get the deleted resourcePolicyAssignment objects retained in the tenant.
 // returns a ResourcePolicyAssignmentCollectionResponseable when successful
 // returns a ODataError error when the service returns a 4XX or 5XX status code
+// [Find more info here]
+//
+// [Find more info here]: https://learn.microsoft.com/graph/api/resourcepolicydeletableroot-list-assignments?view=graph-rest-beta
 func (m *ResourcePolicyDeletedItemsAssignmentsRequestBuilder) Get(ctx context.Context, requestConfiguration *ResourcePolicyDeletedItemsAssignmentsRequestBuilderGetRequestConfiguration) (ie233ee762e29b4ba6970aa2a2efce4b7fde11697ca9ea81099d0f8269309c1be.ResourcePolicyAssignmentCollectionResponseable, error) {
 	requestInfo, err := m.ToGetRequestInformation(ctx, requestConfiguration)
 	if err != nil {
@@ -129,7 +132,7 @@ func (m *ResourcePolicyDeletedItemsAssignmentsRequestBuilder) Post(ctx context.C
 	return res.(ie233ee762e29b4ba6970aa2a2efce4b7fde11697ca9ea81099d0f8269309c1be.ResourcePolicyAssignmentable), nil
 }
 
-// ToGetRequestInformation get assignments from admin
+// ToGetRequestInformation get the deleted resourcePolicyAssignment objects retained in the tenant.
 // returns a *RequestInformation when successful
 func (m *ResourcePolicyDeletedItemsAssignmentsRequestBuilder) ToGetRequestInformation(ctx context.Context, requestConfiguration *ResourcePolicyDeletedItemsAssignmentsRequestBuilderGetRequestConfiguration) (*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
 	requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.GET, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)

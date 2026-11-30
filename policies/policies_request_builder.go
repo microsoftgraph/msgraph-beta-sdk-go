@@ -65,6 +65,12 @@ func (m *PoliciesRequestBuilder) AppManagementPolicies() *AppManagementPoliciesR
 	return NewAppManagementPoliciesRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
 }
 
+// AuthenticationFeatureTogglePolicy provides operations to manage the authenticationFeatureTogglePolicy property of the microsoft.graph.policyRoot entity.
+// returns a *AuthenticationFeatureTogglePolicyRequestBuilder when successful
+func (m *PoliciesRequestBuilder) AuthenticationFeatureTogglePolicy() *AuthenticationFeatureTogglePolicyRequestBuilder {
+	return NewAuthenticationFeatureTogglePolicyRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+}
+
 // AuthenticationFlowsPolicy provides operations to manage the authenticationFlowsPolicy property of the microsoft.graph.policyRoot entity.
 // returns a *AuthenticationFlowsPolicyRequestBuilder when successful
 func (m *PoliciesRequestBuilder) AuthenticationFlowsPolicy() *AuthenticationFlowsPolicyRequestBuilder {

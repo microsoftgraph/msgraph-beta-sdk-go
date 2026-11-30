@@ -105,7 +105,7 @@ func (m *ResourcePolicyDefinitionVersion) GetFieldDeserializers() map[string]fun
 	return res
 }
 
-// GetLastModifiedDateTime gets the lastModifiedDateTime property value. The lastModifiedDateTime property
+// GetLastModifiedDateTime gets the lastModifiedDateTime property value. The date and time the object was last modified, in ISO 8601 format and UTC. Read-only.
 // returns a *Time when successful
 func (m *ResourcePolicyDefinitionVersion) GetLastModifiedDateTime() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time {
 	val, err := m.GetBackingStore().Get("lastModifiedDateTime")
@@ -131,7 +131,7 @@ func (m *ResourcePolicyDefinitionVersion) GetOdataType() *string {
 	return nil
 }
 
-// GetParamsSchema gets the paramsSchema property value. The paramsSchema property
+// GetParamsSchema gets the paramsSchema property value. The JSON parameter schema extracted from this version's Rego metadata, or null if none was declared. Supports $select. Read-only.
 // returns a UntypedNodeable when successful
 func (m *ResourcePolicyDefinitionVersion) GetParamsSchema() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable {
 	val, err := m.GetBackingStore().Get("paramsSchema")
@@ -144,7 +144,7 @@ func (m *ResourcePolicyDefinitionVersion) GetParamsSchema() i878a80d2330e89d2689
 	return nil
 }
 
-// GetPolicy gets the policy property value. The policy property
+// GetPolicy gets the policy property value. The Rego policy for this version, represented as a JSON-escaped string in JSON responses. Read-only.
 // returns a *string when successful
 func (m *ResourcePolicyDefinitionVersion) GetPolicy() *string {
 	val, err := m.GetBackingStore().Get("policy")
@@ -157,7 +157,7 @@ func (m *ResourcePolicyDefinitionVersion) GetPolicy() *string {
 	return nil
 }
 
-// GetVersion gets the version property value. The version property
+// GetVersion gets the version property value. The three-part semantic version extracted from this version's Rego package name and its primary key. Read-only.
 // returns a *string when successful
 func (m *ResourcePolicyDefinitionVersion) GetVersion() *string {
 	val, err := m.GetBackingStore().Get("version")
@@ -200,7 +200,7 @@ func (m *ResourcePolicyDefinitionVersion) SetBackingStore(value ie8677ce2c7e1b4c
 	m.backingStore = value
 }
 
-// SetLastModifiedDateTime sets the lastModifiedDateTime property value. The lastModifiedDateTime property
+// SetLastModifiedDateTime sets the lastModifiedDateTime property value. The date and time the object was last modified, in ISO 8601 format and UTC. Read-only.
 func (m *ResourcePolicyDefinitionVersion) SetLastModifiedDateTime(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time) {
 	err := m.GetBackingStore().Set("lastModifiedDateTime", value)
 	if err != nil {
@@ -216,7 +216,7 @@ func (m *ResourcePolicyDefinitionVersion) SetOdataType(value *string) {
 	}
 }
 
-// SetParamsSchema sets the paramsSchema property value. The paramsSchema property
+// SetParamsSchema sets the paramsSchema property value. The JSON parameter schema extracted from this version's Rego metadata, or null if none was declared. Supports $select. Read-only.
 func (m *ResourcePolicyDefinitionVersion) SetParamsSchema(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable) {
 	err := m.GetBackingStore().Set("paramsSchema", value)
 	if err != nil {
@@ -224,7 +224,7 @@ func (m *ResourcePolicyDefinitionVersion) SetParamsSchema(value i878a80d2330e89d
 	}
 }
 
-// SetPolicy sets the policy property value. The policy property
+// SetPolicy sets the policy property value. The Rego policy for this version, represented as a JSON-escaped string in JSON responses. Read-only.
 func (m *ResourcePolicyDefinitionVersion) SetPolicy(value *string) {
 	err := m.GetBackingStore().Set("policy", value)
 	if err != nil {
@@ -232,7 +232,7 @@ func (m *ResourcePolicyDefinitionVersion) SetPolicy(value *string) {
 	}
 }
 
-// SetVersion sets the version property value. The version property
+// SetVersion sets the version property value. The three-part semantic version extracted from this version's Rego package name and its primary key. Read-only.
 func (m *ResourcePolicyDefinitionVersion) SetVersion(value *string) {
 	err := m.GetBackingStore().Set("version", value)
 	if err != nil {

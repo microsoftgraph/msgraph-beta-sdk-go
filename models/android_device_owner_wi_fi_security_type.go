@@ -15,10 +15,12 @@ const (
 	WPAPERSONAL_ANDROIDDEVICEOWNERWIFISECURITYTYPE
 	// WPA-Enterprise/WPA2-Enterprise. Must use AndroidDeviceOwnerEnterpriseWifiConfiguration type to configure enterprise options.
 	WPAENTERPRISE_ANDROIDDEVICEOWNERWIFISECURITYTYPE
+	// Indicates the Wi-Fi Security Type is set to WPA3-Enterprise 192-bit mode. Must use AndroidDeviceOwnerEnterpriseWifiConfiguration type to configure enterprise options.
+	WPA3ENTERPRISE192BIT_ANDROIDDEVICEOWNERWIFISECURITYTYPE
 )
 
 func (i AndroidDeviceOwnerWiFiSecurityType) String() string {
-	return []string{"open", "wep", "wpaPersonal", "wpaEnterprise"}[i]
+	return []string{"open", "wep", "wpaPersonal", "wpaEnterprise", "wpa3Enterprise192Bit"}[i]
 }
 
 func ParseAndroidDeviceOwnerWiFiSecurityType(v string) (any, error) {
@@ -32,6 +34,8 @@ func ParseAndroidDeviceOwnerWiFiSecurityType(v string) (any, error) {
 		result = WPAPERSONAL_ANDROIDDEVICEOWNERWIFISECURITYTYPE
 	case "wpaEnterprise":
 		result = WPAENTERPRISE_ANDROIDDEVICEOWNERWIFISECURITYTYPE
+	case "wpa3Enterprise192Bit":
+		result = WPA3ENTERPRISE192BIT_ANDROIDDEVICEOWNERWIFISECURITYTYPE
 	default:
 		return nil, nil
 	}

@@ -19,10 +19,12 @@ const (
 	WPAPERSONAL_ANDROIDWIFISECURITYTYPE
 	// Evolvable enumeration sentinel value. Do not use.
 	UNKNOWNFUTUREVALUE_ANDROIDWIFISECURITYTYPE
+	// Indicates Android Wi-Fi Security Type is set to WPA3-Enterprise 192-bit mode. Must use AndroidWorkProfileEnterpriseWifiConfiguration type to configure enterprise options.
+	WPA3ENTERPRISE192BIT_ANDROIDWIFISECURITYTYPE
 )
 
 func (i AndroidWiFiSecurityType) String() string {
-	return []string{"open", "wpaEnterprise", "wpa2Enterprise", "wep", "wpaPersonal", "unknownFutureValue"}[i]
+	return []string{"open", "wpaEnterprise", "wpa2Enterprise", "wep", "wpaPersonal", "unknownFutureValue", "wpa3Enterprise192Bit"}[i]
 }
 
 func ParseAndroidWiFiSecurityType(v string) (any, error) {
@@ -40,6 +42,8 @@ func ParseAndroidWiFiSecurityType(v string) (any, error) {
 		result = WPAPERSONAL_ANDROIDWIFISECURITYTYPE
 	case "unknownFutureValue":
 		result = UNKNOWNFUTUREVALUE_ANDROIDWIFISECURITYTYPE
+	case "wpa3Enterprise192Bit":
+		result = WPA3ENTERPRISE192BIT_ANDROIDWIFISECURITYTYPE
 	default:
 		return nil, nil
 	}

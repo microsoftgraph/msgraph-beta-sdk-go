@@ -39,6 +39,19 @@ func (m *ConfigurationMonitoringResult) GetDriftsCount() *int32 {
 	return nil
 }
 
+// GetDriftsFixed gets the driftsFixed property value. The number of drifts fixed during a monitor run. Read-only.
+// returns a *int32 when successful
+func (m *ConfigurationMonitoringResult) GetDriftsFixed() *int32 {
+	val, err := m.GetBackingStore().Get("driftsFixed")
+	if err != nil {
+		panic(err)
+	}
+	if val != nil {
+		return val.(*int32)
+	}
+	return nil
+}
+
 // GetErrorDetails gets the errorDetails property value. All the error details that prevent the monitor from running successfully. The error details are a contained entity. Requires $select to retrieve.
 // returns a []ErrorDetailable when successful
 func (m *ConfigurationMonitoringResult) GetErrorDetails() []ErrorDetailable {
@@ -63,6 +76,16 @@ func (m *ConfigurationMonitoringResult) GetFieldDeserializers() map[string]func(
 		}
 		if val != nil {
 			m.SetDriftsCount(val)
+		}
+		return nil
+	}
+	res["driftsFixed"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetInt32Value()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetDriftsFixed(val)
 		}
 		return nil
 	}
@@ -224,6 +247,14 @@ func (m *ConfigurationMonitoringResult) SetDriftsCount(value *int32) {
 	}
 }
 
+// SetDriftsFixed sets the driftsFixed property value. The number of drifts fixed during a monitor run. Read-only.
+func (m *ConfigurationMonitoringResult) SetDriftsFixed(value *int32) {
+	err := m.GetBackingStore().Set("driftsFixed", value)
+	if err != nil {
+		panic(err)
+	}
+}
+
 // SetErrorDetails sets the errorDetails property value. All the error details that prevent the monitor from running successfully. The error details are a contained entity. Requires $select to retrieve.
 func (m *ConfigurationMonitoringResult) SetErrorDetails(value []ErrorDetailable) {
 	err := m.GetBackingStore().Set("errorDetails", value)
@@ -276,6 +307,7 @@ type ConfigurationMonitoringResultable interface {
 	Entityable
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
 	GetDriftsCount() *int32
+	GetDriftsFixed() *int32
 	GetErrorDetails() []ErrorDetailable
 	GetMonitorId() *string
 	GetRunCompletionDateTime() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
@@ -283,6 +315,7 @@ type ConfigurationMonitoringResultable interface {
 	GetRunStatus() *MonitorRunStatus
 	GetTenantId() *string
 	SetDriftsCount(value *int32)
+	SetDriftsFixed(value *int32)
 	SetErrorDetails(value []ErrorDetailable)
 	SetMonitorId(value *string)
 	SetRunCompletionDateTime(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)

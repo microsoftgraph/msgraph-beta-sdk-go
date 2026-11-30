@@ -40,10 +40,13 @@ func NewResourcePolicyConfigurationGetFederatedIdentityCredentialSubjectWithAppI
 	return NewResourcePolicyConfigurationGetFederatedIdentityCredentialSubjectWithAppIdRequestBuilderInternal(urlParams, requestAdapter, nil)
 }
 
-// Get invoke function getFederatedIdentityCredentialSubject
+// Get compute the federated identity credential subject for a candidate application. This function is side-effect-free. It doesn't set the configured application ID, activate privileged reads, or persist or enumerate applications. Configure the application's federated identity credential with the returned subject, then update privilegedReadSetting.appId separately to activate it.
 // Deprecated: This method is obsolete. Use GetAsGetFederatedIdentityCredentialSubjectWithAppIdGetResponse instead.
 // returns a ResourcePolicyConfigurationGetFederatedIdentityCredentialSubjectWithAppIdResponseable when successful
 // returns a ODataError error when the service returns a 4XX or 5XX status code
+// [Find more info here]
+//
+// [Find more info here]: https://learn.microsoft.com/graph/api/resourcepolicyconfiguration-getfederatedidentitycredentialsubject?view=graph-rest-beta
 func (m *ResourcePolicyConfigurationGetFederatedIdentityCredentialSubjectWithAppIdRequestBuilder) Get(ctx context.Context, requestConfiguration *ResourcePolicyConfigurationGetFederatedIdentityCredentialSubjectWithAppIdRequestBuilderGetRequestConfiguration) (ResourcePolicyConfigurationGetFederatedIdentityCredentialSubjectWithAppIdResponseable, error) {
 	requestInfo, err := m.ToGetRequestInformation(ctx, requestConfiguration)
 	if err != nil {
@@ -62,9 +65,12 @@ func (m *ResourcePolicyConfigurationGetFederatedIdentityCredentialSubjectWithApp
 	return res.(ResourcePolicyConfigurationGetFederatedIdentityCredentialSubjectWithAppIdResponseable), nil
 }
 
-// GetAsGetFederatedIdentityCredentialSubjectWithAppIdGetResponse invoke function getFederatedIdentityCredentialSubject
+// GetAsGetFederatedIdentityCredentialSubjectWithAppIdGetResponse compute the federated identity credential subject for a candidate application. This function is side-effect-free. It doesn't set the configured application ID, activate privileged reads, or persist or enumerate applications. Configure the application's federated identity credential with the returned subject, then update privilegedReadSetting.appId separately to activate it.
 // returns a ResourcePolicyConfigurationGetFederatedIdentityCredentialSubjectWithAppIdGetResponseable when successful
 // returns a ODataError error when the service returns a 4XX or 5XX status code
+// [Find more info here]
+//
+// [Find more info here]: https://learn.microsoft.com/graph/api/resourcepolicyconfiguration-getfederatedidentitycredentialsubject?view=graph-rest-beta
 func (m *ResourcePolicyConfigurationGetFederatedIdentityCredentialSubjectWithAppIdRequestBuilder) GetAsGetFederatedIdentityCredentialSubjectWithAppIdGetResponse(ctx context.Context, requestConfiguration *ResourcePolicyConfigurationGetFederatedIdentityCredentialSubjectWithAppIdRequestBuilderGetRequestConfiguration) (ResourcePolicyConfigurationGetFederatedIdentityCredentialSubjectWithAppIdGetResponseable, error) {
 	requestInfo, err := m.ToGetRequestInformation(ctx, requestConfiguration)
 	if err != nil {
@@ -83,7 +89,7 @@ func (m *ResourcePolicyConfigurationGetFederatedIdentityCredentialSubjectWithApp
 	return res.(ResourcePolicyConfigurationGetFederatedIdentityCredentialSubjectWithAppIdGetResponseable), nil
 }
 
-// ToGetRequestInformation invoke function getFederatedIdentityCredentialSubject
+// ToGetRequestInformation compute the federated identity credential subject for a candidate application. This function is side-effect-free. It doesn't set the configured application ID, activate privileged reads, or persist or enumerate applications. Configure the application's federated identity credential with the returned subject, then update privilegedReadSetting.appId separately to activate it.
 // returns a *RequestInformation when successful
 func (m *ResourcePolicyConfigurationGetFederatedIdentityCredentialSubjectWithAppIdRequestBuilder) ToGetRequestInformation(ctx context.Context, requestConfiguration *ResourcePolicyConfigurationGetFederatedIdentityCredentialSubjectWithAppIdRequestBuilderGetRequestConfiguration) (*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
 	requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.GET, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)

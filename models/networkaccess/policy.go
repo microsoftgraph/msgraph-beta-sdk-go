@@ -45,6 +45,8 @@ func CreatePolicyFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487
 					return NewThreatIntelligencePolicy(), nil
 				case "#microsoft.graph.networkaccess.tlsInspectionPolicy":
 					return NewTlsInspectionPolicy(), nil
+				case "#microsoft.graph.networkaccess.webFilteringPolicy":
+					return NewWebFilteringPolicy(), nil
 				}
 			}
 		}

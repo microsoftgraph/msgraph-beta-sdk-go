@@ -15,7 +15,7 @@ type ResourcePolicyBuiltInDefinitionsRequestBuilder struct {
 	i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.BaseRequestBuilder
 }
 
-// ResourcePolicyBuiltInDefinitionsRequestBuilderGetQueryParameters get builtInDefinitions from admin
+// ResourcePolicyBuiltInDefinitionsRequestBuilderGetQueryParameters get the read-only, Microsoft-authored built-in resourcePolicyDefinition objects available to the tenant.
 type ResourcePolicyBuiltInDefinitionsRequestBuilderGetQueryParameters struct {
 	// Include count of items
 	Count *bool "uriparametername:\"%24count\""
@@ -79,9 +79,12 @@ func (m *ResourcePolicyBuiltInDefinitionsRequestBuilder) Count() *ResourcePolicy
 	return NewResourcePolicyBuiltInDefinitionsCountRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
 }
 
-// Get get builtInDefinitions from admin
+// Get get the read-only, Microsoft-authored built-in resourcePolicyDefinition objects available to the tenant.
 // returns a ResourcePolicyDefinitionCollectionResponseable when successful
 // returns a ODataError error when the service returns a 4XX or 5XX status code
+// [Find more info here]
+//
+// [Find more info here]: https://learn.microsoft.com/graph/api/resourcepolicyroot-list-builtindefinitions?view=graph-rest-beta
 func (m *ResourcePolicyBuiltInDefinitionsRequestBuilder) Get(ctx context.Context, requestConfiguration *ResourcePolicyBuiltInDefinitionsRequestBuilderGetRequestConfiguration) (ie233ee762e29b4ba6970aa2a2efce4b7fde11697ca9ea81099d0f8269309c1be.ResourcePolicyDefinitionCollectionResponseable, error) {
 	requestInfo, err := m.ToGetRequestInformation(ctx, requestConfiguration)
 	if err != nil {
@@ -100,7 +103,7 @@ func (m *ResourcePolicyBuiltInDefinitionsRequestBuilder) Get(ctx context.Context
 	return res.(ie233ee762e29b4ba6970aa2a2efce4b7fde11697ca9ea81099d0f8269309c1be.ResourcePolicyDefinitionCollectionResponseable), nil
 }
 
-// ToGetRequestInformation get builtInDefinitions from admin
+// ToGetRequestInformation get the read-only, Microsoft-authored built-in resourcePolicyDefinition objects available to the tenant.
 // returns a *RequestInformation when successful
 func (m *ResourcePolicyBuiltInDefinitionsRequestBuilder) ToGetRequestInformation(ctx context.Context, requestConfiguration *ResourcePolicyBuiltInDefinitionsRequestBuilderGetRequestConfiguration) (*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
 	requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.GET, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)

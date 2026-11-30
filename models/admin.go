@@ -357,7 +357,7 @@ func (m *Admin) GetReportSettings() AdminReportSettingsable {
 	return nil
 }
 
-// GetResourcePolicy gets the resourcePolicy property value. The resourcePolicy property
+// GetResourcePolicy gets the resourcePolicy property value. The resource policy definitions, assignments, configuration, and evaluation functionality.
 // returns a ResourcePolicyRootable when successful
 func (m *Admin) GetResourcePolicy() ResourcePolicyRootable {
 	val, err := m.GetBackingStore().Get("resourcePolicy")
@@ -630,7 +630,7 @@ func (m *Admin) SetReportSettings(value AdminReportSettingsable) {
 	}
 }
 
-// SetResourcePolicy sets the resourcePolicy property value. The resourcePolicy property
+// SetResourcePolicy sets the resourcePolicy property value. The resource policy definitions, assignments, configuration, and evaluation functionality.
 func (m *Admin) SetResourcePolicy(value ResourcePolicyRootable) {
 	err := m.GetBackingStore().Set("resourcePolicy", value)
 	if err != nil {

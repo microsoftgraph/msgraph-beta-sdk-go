@@ -110,6 +110,16 @@ func (m *DeviceEnrollmentPlatformRestriction) GetFieldDeserializers() map[string
 		}
 		return nil
 	}
+	res["isServerEnrollmentBlocked"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetBoolValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetIsServerEnrollmentBlocked(val)
+		}
+		return nil
+	}
 	res["@odata.type"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetStringValue()
 		if err != nil {
@@ -161,6 +171,19 @@ func (m *DeviceEnrollmentPlatformRestriction) GetFieldDeserializers() map[string
 		return nil
 	}
 	return res
+}
+
+// GetIsServerEnrollmentBlocked gets the isServerEnrollmentBlocked property value. Block servers from enrolling
+// returns a *bool when successful
+func (m *DeviceEnrollmentPlatformRestriction) GetIsServerEnrollmentBlocked() *bool {
+	val, err := m.GetBackingStore().Get("isServerEnrollmentBlocked")
+	if err != nil {
+		panic(err)
+	}
+	if val != nil {
+		return val.(*bool)
+	}
+	return nil
 }
 
 // GetOdataType gets the @odata.type property value. The OdataType property
@@ -243,6 +266,12 @@ func (m *DeviceEnrollmentPlatformRestriction) Serialize(writer i878a80d2330e89d2
 		}
 	}
 	{
+		err := writer.WriteBoolValue("isServerEnrollmentBlocked", m.GetIsServerEnrollmentBlocked())
+		if err != nil {
+			return err
+		}
+	}
+	{
 		err := writer.WriteStringValue("@odata.type", m.GetOdataType())
 		if err != nil {
 			return err
@@ -310,6 +339,14 @@ func (m *DeviceEnrollmentPlatformRestriction) SetBlockedSkus(value []string) {
 	}
 }
 
+// SetIsServerEnrollmentBlocked sets the isServerEnrollmentBlocked property value. Block servers from enrolling
+func (m *DeviceEnrollmentPlatformRestriction) SetIsServerEnrollmentBlocked(value *bool) {
+	err := m.GetBackingStore().Set("isServerEnrollmentBlocked", value)
+	if err != nil {
+		panic(err)
+	}
+}
+
 // SetOdataType sets the @odata.type property value. The OdataType property
 func (m *DeviceEnrollmentPlatformRestriction) SetOdataType(value *string) {
 	err := m.GetBackingStore().Set("odataType", value)
@@ -357,6 +394,7 @@ type DeviceEnrollmentPlatformRestrictionable interface {
 	GetBackingStore() ie8677ce2c7e1b4c22e9c3827ecd078d41185424dd9eeb92b7d971ed2d49a392e.BackingStore
 	GetBlockedManufacturers() []string
 	GetBlockedSkus() []string
+	GetIsServerEnrollmentBlocked() *bool
 	GetOdataType() *string
 	GetOsMaximumVersion() *string
 	GetOsMinimumVersion() *string
@@ -365,6 +403,7 @@ type DeviceEnrollmentPlatformRestrictionable interface {
 	SetBackingStore(value ie8677ce2c7e1b4c22e9c3827ecd078d41185424dd9eeb92b7d971ed2d49a392e.BackingStore)
 	SetBlockedManufacturers(value []string)
 	SetBlockedSkus(value []string)
+	SetIsServerEnrollmentBlocked(value *bool)
 	SetOdataType(value *string)
 	SetOsMaximumVersion(value *string)
 	SetOsMinimumVersion(value *string)

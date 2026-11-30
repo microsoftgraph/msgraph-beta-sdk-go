@@ -12,10 +12,12 @@ const (
 	SCOPE_APPLICATIONPERMISSIONTYPE
 	// This will help in making this enum evolable and adding more values in the future-
 	UNKNOWNFUTUREVALUE_APPLICATIONPERMISSIONTYPE
+	// Represents a Microsoft Entra directory role that is assigned to the application's service principal in the governed tenant. The permission id is the Entra role template id.
+	ENTRAROLE_APPLICATIONPERMISSIONTYPE
 )
 
 func (i ApplicationPermissionType) String() string {
-	return []string{"role", "scope", "unknownFutureValue"}[i]
+	return []string{"role", "scope", "unknownFutureValue", "entraRole"}[i]
 }
 
 func ParseApplicationPermissionType(v string) (any, error) {
@@ -27,6 +29,8 @@ func ParseApplicationPermissionType(v string) (any, error) {
 		result = SCOPE_APPLICATIONPERMISSIONTYPE
 	case "unknownFutureValue":
 		result = UNKNOWNFUTUREVALUE_APPLICATIONPERMISSIONTYPE
+	case "entraRole":
+		result = ENTRAROLE_APPLICATIONPERMISSIONTYPE
 	default:
 		return nil, nil
 	}

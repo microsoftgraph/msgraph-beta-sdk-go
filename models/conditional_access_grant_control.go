@@ -15,10 +15,11 @@ const (
 	PASSWORDCHANGE_CONDITIONALACCESSGRANTCONTROL
 	UNKNOWNFUTUREVALUE_CONDITIONALACCESSGRANTCONTROL
 	RISKREMEDIATION_CONDITIONALACCESSGRANTCONTROL
+	VERIFIEDID_CONDITIONALACCESSGRANTCONTROL
 )
 
 func (i ConditionalAccessGrantControl) String() string {
-	return []string{"block", "mfa", "compliantDevice", "domainJoinedDevice", "approvedApplication", "compliantApplication", "passwordChange", "unknownFutureValue", "riskRemediation"}[i]
+	return []string{"block", "mfa", "compliantDevice", "domainJoinedDevice", "approvedApplication", "compliantApplication", "passwordChange", "unknownFutureValue", "riskRemediation", "verifiedID"}[i]
 }
 
 func ParseConditionalAccessGrantControl(v string) (any, error) {
@@ -42,6 +43,8 @@ func ParseConditionalAccessGrantControl(v string) (any, error) {
 		result = UNKNOWNFUTUREVALUE_CONDITIONALACCESSGRANTCONTROL
 	case "riskRemediation":
 		result = RISKREMEDIATION_CONDITIONALACCESSGRANTCONTROL
+	case "verifiedID":
+		result = VERIFIEDID_CONDITIONALACCESSGRANTCONTROL
 	default:
 		return nil, nil
 	}

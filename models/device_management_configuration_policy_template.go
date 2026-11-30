@@ -234,6 +234,16 @@ func (m *DeviceManagementConfigurationPolicyTemplate) GetFieldDeserializers() ma
 		}
 		return nil
 	}
+	res["templatePublisher"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetStringValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetTemplatePublisher(val)
+		}
+		return nil
+	}
 	res["version"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetInt32Value()
 		if err != nil {
@@ -321,6 +331,19 @@ func (m *DeviceManagementConfigurationPolicyTemplate) GetTemplateFamily() *Devic
 	}
 	if val != nil {
 		return val.(*DeviceManagementConfigurationTemplateFamily)
+	}
+	return nil
+}
+
+// GetTemplatePublisher gets the templatePublisher property value. Indicates the publisher of the template.
+// returns a *string when successful
+func (m *DeviceManagementConfigurationPolicyTemplate) GetTemplatePublisher() *string {
+	val, err := m.GetBackingStore().Get("templatePublisher")
+	if err != nil {
+		panic(err)
+	}
+	if val != nil {
+		return val.(*string)
 	}
 	return nil
 }
@@ -416,6 +439,12 @@ func (m *DeviceManagementConfigurationPolicyTemplate) Serialize(writer i878a80d2
 	if m.GetTemplateFamily() != nil {
 		cast := (*m.GetTemplateFamily()).String()
 		err = writer.WriteStringValue("templateFamily", &cast)
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err = writer.WriteStringValue("templatePublisher", m.GetTemplatePublisher())
 		if err != nil {
 			return err
 		}
@@ -519,6 +548,14 @@ func (m *DeviceManagementConfigurationPolicyTemplate) SetTemplateFamily(value *D
 	}
 }
 
+// SetTemplatePublisher sets the templatePublisher property value. Indicates the publisher of the template.
+func (m *DeviceManagementConfigurationPolicyTemplate) SetTemplatePublisher(value *string) {
+	err := m.GetBackingStore().Set("templatePublisher", value)
+	if err != nil {
+		panic(err)
+	}
+}
+
 // SetVersion sets the version property value. Template version. Valid values 1 to 2147483647. This property is read-only.
 func (m *DeviceManagementConfigurationPolicyTemplate) SetVersion(value *int32) {
 	err := m.GetBackingStore().Set("version", value)
@@ -542,6 +579,7 @@ type DeviceManagementConfigurationPolicyTemplateable interface {
 	GetSettingTemplates() []DeviceManagementConfigurationSettingTemplateable
 	GetTechnologies() *DeviceManagementConfigurationTechnologies
 	GetTemplateFamily() *DeviceManagementConfigurationTemplateFamily
+	GetTemplatePublisher() *string
 	GetVersion() *int32
 	SetAllowUnmanagedSettings(value *bool)
 	SetBaseId(value *string)
@@ -555,5 +593,6 @@ type DeviceManagementConfigurationPolicyTemplateable interface {
 	SetSettingTemplates(value []DeviceManagementConfigurationSettingTemplateable)
 	SetTechnologies(value *DeviceManagementConfigurationTechnologies)
 	SetTemplateFamily(value *DeviceManagementConfigurationTemplateFamily)
+	SetTemplatePublisher(value *string)
 	SetVersion(value *int32)
 }

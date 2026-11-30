@@ -49,6 +49,12 @@ type RecoveryRequestBuilderPatchRequestConfiguration struct {
 	Options []i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestOption
 }
 
+// Configuration provides operations to manage the configuration property of the microsoft.graph.entraRecoveryServices.recovery entity.
+// returns a *RecoveryConfigurationRequestBuilder when successful
+func (m *RecoveryRequestBuilder) Configuration() *RecoveryConfigurationRequestBuilder {
+	return NewRecoveryConfigurationRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+}
+
 // NewRecoveryRequestBuilderInternal instantiates a new RecoveryRequestBuilder and sets the default values.
 func NewRecoveryRequestBuilderInternal(pathParameters map[string]string, requestAdapter i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestAdapter) *RecoveryRequestBuilder {
 	m := &RecoveryRequestBuilder{

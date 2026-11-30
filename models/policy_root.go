@@ -77,6 +77,19 @@ func (m *PolicyRoot) GetAppManagementPolicies() []AppManagementPolicyable {
 	return nil
 }
 
+// GetAuthenticationFeatureTogglePolicy gets the authenticationFeatureTogglePolicy property value. The authenticationFeatureTogglePolicy property
+// returns a AuthenticationFeatureTogglePolicyable when successful
+func (m *PolicyRoot) GetAuthenticationFeatureTogglePolicy() AuthenticationFeatureTogglePolicyable {
+	val, err := m.GetBackingStore().Get("authenticationFeatureTogglePolicy")
+	if err != nil {
+		panic(err)
+	}
+	if val != nil {
+		return val.(AuthenticationFeatureTogglePolicyable)
+	}
+	return nil
+}
+
 // GetAuthenticationFlowsPolicy gets the authenticationFlowsPolicy property value. The policy configuration of the self-service sign-up experience of guests.
 // returns a AuthenticationFlowsPolicyable when successful
 func (m *PolicyRoot) GetAuthenticationFlowsPolicy() AuthenticationFlowsPolicyable {
@@ -338,6 +351,16 @@ func (m *PolicyRoot) GetFieldDeserializers() map[string]func(i878a80d2330e89d268
 				}
 			}
 			m.SetAppManagementPolicies(res)
+		}
+		return nil
+	}
+	res["authenticationFeatureTogglePolicy"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetObjectValue(CreateAuthenticationFeatureTogglePolicyFromDiscriminatorValue)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetAuthenticationFeatureTogglePolicy(val.(AuthenticationFeatureTogglePolicyable))
 		}
 		return nil
 	}
@@ -948,6 +971,12 @@ func (m *PolicyRoot) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c
 		}
 	}
 	{
+		err = writer.WriteObjectValue("authenticationFeatureTogglePolicy", m.GetAuthenticationFeatureTogglePolicy())
+		if err != nil {
+			return err
+		}
+	}
+	{
 		err = writer.WriteObjectValue("authenticationFlowsPolicy", m.GetAuthenticationFlowsPolicy())
 		if err != nil {
 			return err
@@ -1258,6 +1287,14 @@ func (m *PolicyRoot) SetAppManagementPolicies(value []AppManagementPolicyable) {
 	}
 }
 
+// SetAuthenticationFeatureTogglePolicy sets the authenticationFeatureTogglePolicy property value. The authenticationFeatureTogglePolicy property
+func (m *PolicyRoot) SetAuthenticationFeatureTogglePolicy(value AuthenticationFeatureTogglePolicyable) {
+	err := m.GetBackingStore().Set("authenticationFeatureTogglePolicy", value)
+	if err != nil {
+		panic(err)
+	}
+}
+
 // SetAuthenticationFlowsPolicy sets the authenticationFlowsPolicy property value. The policy configuration of the self-service sign-up experience of guests.
 func (m *PolicyRoot) SetAuthenticationFlowsPolicy(value AuthenticationFlowsPolicyable) {
 	err := m.GetBackingStore().Set("authenticationFlowsPolicy", value)
@@ -1497,6 +1534,7 @@ type PolicyRootable interface {
 	GetActivityBasedTimeoutPolicies() []ActivityBasedTimeoutPolicyable
 	GetAdminConsentRequestPolicy() AdminConsentRequestPolicyable
 	GetAppManagementPolicies() []AppManagementPolicyable
+	GetAuthenticationFeatureTogglePolicy() AuthenticationFeatureTogglePolicyable
 	GetAuthenticationFlowsPolicy() AuthenticationFlowsPolicyable
 	GetAuthenticationMethodsPolicy() AuthenticationMethodsPolicyable
 	GetAuthenticationStrengthPolicies() []AuthenticationStrengthPolicyable
@@ -1530,6 +1568,7 @@ type PolicyRootable interface {
 	SetActivityBasedTimeoutPolicies(value []ActivityBasedTimeoutPolicyable)
 	SetAdminConsentRequestPolicy(value AdminConsentRequestPolicyable)
 	SetAppManagementPolicies(value []AppManagementPolicyable)
+	SetAuthenticationFeatureTogglePolicy(value AuthenticationFeatureTogglePolicyable)
 	SetAuthenticationFlowsPolicy(value AuthenticationFlowsPolicyable)
 	SetAuthenticationMethodsPolicy(value AuthenticationMethodsPolicyable)
 	SetAuthenticationStrengthPolicies(value []AuthenticationStrengthPolicyable)
