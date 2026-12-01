@@ -23,7 +23,7 @@ type ResourcePolicyDeletedItemsRequestBuilderDeleteRequestConfiguration struct {
 	Options []i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestOption
 }
 
-// ResourcePolicyDeletedItemsRequestBuilderGetQueryParameters get deletedItems from admin
+// ResourcePolicyDeletedItemsRequestBuilderGetQueryParameters the container for deleted definitions and assignments.
 type ResourcePolicyDeletedItemsRequestBuilderGetQueryParameters struct {
 	// Expand related entities
 	Expand []string "uriparametername:\"%24expand\""
@@ -93,7 +93,7 @@ func (m *ResourcePolicyDeletedItemsRequestBuilder) Delete(ctx context.Context, r
 	return nil
 }
 
-// Get get deletedItems from admin
+// Get the container for deleted definitions and assignments.
 // returns a ResourcePolicyDeletableRootable when successful
 // returns a ODataError error when the service returns a 4XX or 5XX status code
 func (m *ResourcePolicyDeletedItemsRequestBuilder) Get(ctx context.Context, requestConfiguration *ResourcePolicyDeletedItemsRequestBuilderGetRequestConfiguration) (ie233ee762e29b4ba6970aa2a2efce4b7fde11697ca9ea81099d0f8269309c1be.ResourcePolicyDeletableRootable, error) {
@@ -147,7 +147,7 @@ func (m *ResourcePolicyDeletedItemsRequestBuilder) ToDeleteRequestInformation(ct
 	return requestInfo, nil
 }
 
-// ToGetRequestInformation get deletedItems from admin
+// ToGetRequestInformation the container for deleted definitions and assignments.
 // returns a *RequestInformation when successful
 func (m *ResourcePolicyDeletedItemsRequestBuilder) ToGetRequestInformation(ctx context.Context, requestConfiguration *ResourcePolicyDeletedItemsRequestBuilderGetRequestConfiguration) (*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
 	requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.GET, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)

@@ -60,6 +60,8 @@ func CreateEventMessageDetailFromDiscriminatorValue(parseNode i878a80d2330e89d26
 					return NewChannelUnsetAsFavoriteByDefaultEventMessageDetail(), nil
 				case "#microsoft.graph.chatRenamedEventMessageDetail":
 					return NewChatRenamedEventMessageDetail(), nil
+				case "#microsoft.graph.chatToChannelMigrationEventMessageDetail":
+					return NewChatToChannelMigrationEventMessageDetail(), nil
 				case "#microsoft.graph.conversationMemberRoleUpdatedEventMessageDetail":
 					return NewConversationMemberRoleUpdatedEventMessageDetail(), nil
 				case "#microsoft.graph.meetingPolicyUpdatedEventMessageDetail":

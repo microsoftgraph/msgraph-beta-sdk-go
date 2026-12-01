@@ -47,6 +47,19 @@ func CreateSpendingPolicyFromDiscriminatorValue(parseNode i878a80d2330e89d268963
 	return NewSpendingPolicy(), nil
 }
 
+// GetBillingInstrument gets the billingInstrument property value. The complete provisioning target for pay-as-you-go billing. Optional at creation; omissionpreserves the existing billing behavior. A supplied object must contain all three billingcoordinates. Null, empty, and partial objects do not select defaults or clear the instrument.Applies only when the resulting billingMethods includes payAsYouGo; otherwise the coordinatesare ignored after schema validation. Required when PATCH changes stored funding fromnon-pay-as-you-go to pay-as-you-go, including combined prepaid and pay-as-you-go funding.Supplying this object does not define a partial-update or already-pay-as-you-go replacement API.
+// returns a CostManagementBillingInstrumentable when successful
+func (m *SpendingPolicy) GetBillingInstrument() CostManagementBillingInstrumentable {
+	val, err := m.GetBackingStore().Get("billingInstrument")
+	if err != nil {
+		panic(err)
+	}
+	if val != nil {
+		return val.(CostManagementBillingInstrumentable)
+	}
+	return nil
+}
+
 // GetBillingMethods gets the billingMethods property value. How Copilot consumption is billed when more than one method may apply. This is a flags enum,so combined values such as prepaidCredits,payAsYouGo are valid.
 // returns a *CostManagementBillingMethods when successful
 func (m *SpendingPolicy) GetBillingMethods() *CostManagementBillingMethods {
@@ -116,6 +129,16 @@ func (m *SpendingPolicy) GetEmailThresholdSettings() CostManagementAlertSettinga
 // returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error when successful
 func (m *SpendingPolicy) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 	res := m.Entity.GetFieldDeserializers()
+	res["billingInstrument"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetObjectValue(CreateCostManagementBillingInstrumentFromDiscriminatorValue)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetBillingInstrument(val.(CostManagementBillingInstrumentable))
+		}
+		return nil
+	}
 	res["billingMethods"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetEnumValue(ParseCostManagementBillingMethods)
 		if err != nil {
@@ -319,6 +342,12 @@ func (m *SpendingPolicy) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a
 	if err != nil {
 		return err
 	}
+	{
+		err = writer.WriteObjectValue("billingInstrument", m.GetBillingInstrument())
+		if err != nil {
+			return err
+		}
+	}
 	if m.GetBillingMethods() != nil {
 		cast := (*m.GetBillingMethods()).String()
 		err = writer.WriteStringValue("billingMethods", &cast)
@@ -382,6 +411,14 @@ func (m *SpendingPolicy) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a
 		}
 	}
 	return nil
+}
+
+// SetBillingInstrument sets the billingInstrument property value. The complete provisioning target for pay-as-you-go billing. Optional at creation; omissionpreserves the existing billing behavior. A supplied object must contain all three billingcoordinates. Null, empty, and partial objects do not select defaults or clear the instrument.Applies only when the resulting billingMethods includes payAsYouGo; otherwise the coordinatesare ignored after schema validation. Required when PATCH changes stored funding fromnon-pay-as-you-go to pay-as-you-go, including combined prepaid and pay-as-you-go funding.Supplying this object does not define a partial-update or already-pay-as-you-go replacement API.
+func (m *SpendingPolicy) SetBillingInstrument(value CostManagementBillingInstrumentable) {
+	err := m.GetBackingStore().Set("billingInstrument", value)
+	if err != nil {
+		panic(err)
+	}
 }
 
 // SetBillingMethods sets the billingMethods property value. How Copilot consumption is billed when more than one method may apply. This is a flags enum,so combined values such as prepaidCredits,payAsYouGo are valid.
@@ -475,6 +512,7 @@ func (m *SpendingPolicy) SetStatus(value *SpendingPolicyStatus) {
 type SpendingPolicyable interface {
 	Entityable
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
+	GetBillingInstrument() CostManagementBillingInstrumentable
 	GetBillingMethods() *CostManagementBillingMethods
 	GetCreatedBy() IdentitySetable
 	GetCreatedDateTime() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
@@ -486,6 +524,7 @@ type SpendingPolicyable interface {
 	GetPerUserLimit() CostManagementQuantityable
 	GetServiceSettings() []SpendingPolicyServiceSettingable
 	GetStatus() *SpendingPolicyStatus
+	SetBillingInstrument(value CostManagementBillingInstrumentable)
 	SetBillingMethods(value *CostManagementBillingMethods)
 	SetCreatedBy(value IdentitySetable)
 	SetCreatedDateTime(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)

@@ -14,10 +14,20 @@ const (
 	AZUREIDENTITYID_INVESTIGATIONINPUTTYPE
 	KEYWORD_INVESTIGATIONINPUTTYPE
 	UNKNOWNFUTUREVALUE_INVESTIGATIONINPUTTYPE
+	DEFENDERTRIAGEALERTID_INVESTIGATIONINPUTTYPE
+	ENTRAUSERID_INVESTIGATIONINPUTTYPE
+	TARGET_INVESTIGATIONINPUTTYPE
+	TARGETEXCLUSIONS_INVESTIGATIONINPUTTYPE
+	BREAKGLASSEXCLUSIONS_INVESTIGATIONINPUTTYPE
+	ATTACKCATEGORY_INVESTIGATIONINPUTTYPE
+	ACTIONAPPROVAL_INVESTIGATIONINPUTTYPE
+	CODEANALYSIS_INVESTIGATIONINPUTTYPE
+	AUTHENTICATION_INVESTIGATIONINPUTTYPE
+	CUSTOMHEADER_INVESTIGATIONINPUTTYPE
 )
 
 func (i InvestigationInputType) String() string {
-	return []string{"defenderIncidentId", "defenderAlertId", "defenderThreatIntelligenceId", "azureSubscriptionId", "azureIdentityId", "keyword", "unknownFutureValue"}[i]
+	return []string{"defenderIncidentId", "defenderAlertId", "defenderThreatIntelligenceId", "azureSubscriptionId", "azureIdentityId", "keyword", "unknownFutureValue", "defenderTriageAlertId", "entraUserId", "target", "targetExclusions", "breakGlassExclusions", "attackCategory", "actionApproval", "codeAnalysis", "authentication", "customHeader"}[i]
 }
 
 func ParseInvestigationInputType(v string) (any, error) {
@@ -37,6 +47,26 @@ func ParseInvestigationInputType(v string) (any, error) {
 		result = KEYWORD_INVESTIGATIONINPUTTYPE
 	case "unknownFutureValue":
 		result = UNKNOWNFUTUREVALUE_INVESTIGATIONINPUTTYPE
+	case "defenderTriageAlertId":
+		result = DEFENDERTRIAGEALERTID_INVESTIGATIONINPUTTYPE
+	case "entraUserId":
+		result = ENTRAUSERID_INVESTIGATIONINPUTTYPE
+	case "target":
+		result = TARGET_INVESTIGATIONINPUTTYPE
+	case "targetExclusions":
+		result = TARGETEXCLUSIONS_INVESTIGATIONINPUTTYPE
+	case "breakGlassExclusions":
+		result = BREAKGLASSEXCLUSIONS_INVESTIGATIONINPUTTYPE
+	case "attackCategory":
+		result = ATTACKCATEGORY_INVESTIGATIONINPUTTYPE
+	case "actionApproval":
+		result = ACTIONAPPROVAL_INVESTIGATIONINPUTTYPE
+	case "codeAnalysis":
+		result = CODEANALYSIS_INVESTIGATIONINPUTTYPE
+	case "authentication":
+		result = AUTHENTICATION_INVESTIGATIONINPUTTYPE
+	case "customHeader":
+		result = CUSTOMHEADER_INVESTIGATIONINPUTTYPE
 	default:
 		return nil, nil
 	}

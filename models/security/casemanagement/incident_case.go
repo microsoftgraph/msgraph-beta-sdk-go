@@ -158,6 +158,19 @@ func (m *IncidentCase) GetDataStreams() []string {
 	return nil
 }
 
+// GetDescription gets the description property value. The description of the incident case. Nullable. Separate from summary.
+// returns a *string when successful
+func (m *IncidentCase) GetDescription() *string {
+	val, err := m.GetBackingStore().Get("description")
+	if err != nil {
+		panic(err)
+	}
+	if val != nil {
+		return val.(*string)
+	}
+	return nil
+}
+
 // GetDetectionSources gets the detectionSources property value. The detection sources that identified the incident. Supports $filter.
 // returns a []string when successful
 func (m *IncidentCase) GetDetectionSources() []string {
@@ -353,6 +366,16 @@ func (m *IncidentCase) GetFieldDeserializers() map[string]func(i878a80d2330e89d2
 				}
 			}
 			m.SetDataStreams(res)
+		}
+		return nil
+	}
+	res["description"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetStringValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetDescription(val)
 		}
 		return nil
 	}
@@ -1015,6 +1038,12 @@ func (m *IncidentCase) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e
 			return err
 		}
 	}
+	{
+		err = writer.WriteStringValue("description", m.GetDescription())
+		if err != nil {
+			return err
+		}
+	}
 	if m.GetDetectionSources() != nil {
 		err = writer.WriteCollectionOfStringValues("detectionSources", m.GetDetectionSources())
 		if err != nil {
@@ -1250,6 +1279,14 @@ func (m *IncidentCase) SetDataStreams(value []string) {
 	}
 }
 
+// SetDescription sets the description property value. The description of the incident case. Nullable. Separate from summary.
+func (m *IncidentCase) SetDescription(value *string) {
+	err := m.GetBackingStore().Set("description", value)
+	if err != nil {
+		panic(err)
+	}
+}
+
 // SetDetectionSources sets the detectionSources property value. The detection sources that identified the incident. Supports $filter.
 func (m *IncidentCase) SetDetectionSources(value []string) {
 	err := m.GetBackingStore().Set("detectionSources", value)
@@ -1463,6 +1500,7 @@ type IncidentCaseable interface {
 	GetCloudScopes() []string
 	GetDataSensitivityLabels() []string
 	GetDataStreams() []string
+	GetDescription() *string
 	GetDetectionSources() []string
 	GetDetermination() *IncidentDetermination
 	GetDueDateTime() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
@@ -1498,6 +1536,7 @@ type IncidentCaseable interface {
 	SetCloudScopes(value []string)
 	SetDataSensitivityLabels(value []string)
 	SetDataStreams(value []string)
+	SetDescription(value *string)
 	SetDetectionSources(value []string)
 	SetDetermination(value *IncidentDetermination)
 	SetDueDateTime(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)

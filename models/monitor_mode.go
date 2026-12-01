@@ -7,12 +7,13 @@ type MonitorMode int
 
 const (
 	MONITORONLY_MONITORMODE MonitorMode = iota
+	APPLYONCE_MONITORMODE
 	// A marker value for members added after the release of this API.
 	UNKNOWNFUTUREVALUE_MONITORMODE
 )
 
 func (i MonitorMode) String() string {
-	return []string{"monitorOnly", "unknownFutureValue"}[i]
+	return []string{"monitorOnly", "applyOnce", "unknownFutureValue"}[i]
 }
 
 func ParseMonitorMode(v string) (any, error) {
@@ -20,6 +21,8 @@ func ParseMonitorMode(v string) (any, error) {
 	switch v {
 	case "monitorOnly":
 		result = MONITORONLY_MONITORMODE
+	case "applyOnce":
+		result = APPLYONCE_MONITORMODE
 	case "unknownFutureValue":
 		result = UNKNOWNFUTUREVALUE_MONITORMODE
 	default:

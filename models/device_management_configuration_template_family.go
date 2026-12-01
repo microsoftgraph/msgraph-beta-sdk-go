@@ -45,10 +45,12 @@ const (
 	WINDOWSRECOVERYANDREMEDIATIONCONFIGURATION_DEVICEMANAGEMENTCONFIGURATIONTEMPLATEFAMILY
 	// Indicates Template Family for Maintenance Windows templates
 	MAINTENANCEWINDOWS_DEVICEMANAGEMENTCONFIGURATIONTEMPLATEFAMILY
+	// Identifies policy templates that let Intune administrators exclude targeted devices from Defender Shielding mitigation recommendations and enforcement
+	ENDPOINTSECURITYSHIELDINGEXCLUSIONS_DEVICEMANAGEMENTCONFIGURATIONTEMPLATEFAMILY
 )
 
 func (i DeviceManagementConfigurationTemplateFamily) String() string {
-	return []string{"none", "endpointSecurityAntivirus", "endpointSecurityDiskEncryption", "endpointSecurityFirewall", "endpointSecurityEndpointDetectionAndResponse", "endpointSecurityAttackSurfaceReduction", "endpointSecurityAccountProtection", "endpointSecurityApplicationControl", "endpointSecurityEndpointPrivilegeManagement", "enrollmentConfiguration", "appQuietTime", "baseline", "unknownFutureValue", "deviceConfigurationScripts", "deviceConfigurationPolicies", "windowsOsRecoveryPolicies", "companyPortal", "windowsRecoveryAndRemediationConfiguration", "maintenanceWindows"}[i]
+	return []string{"none", "endpointSecurityAntivirus", "endpointSecurityDiskEncryption", "endpointSecurityFirewall", "endpointSecurityEndpointDetectionAndResponse", "endpointSecurityAttackSurfaceReduction", "endpointSecurityAccountProtection", "endpointSecurityApplicationControl", "endpointSecurityEndpointPrivilegeManagement", "enrollmentConfiguration", "appQuietTime", "baseline", "unknownFutureValue", "deviceConfigurationScripts", "deviceConfigurationPolicies", "windowsOsRecoveryPolicies", "companyPortal", "windowsRecoveryAndRemediationConfiguration", "maintenanceWindows", "endpointSecurityShieldingExclusions"}[i]
 }
 
 func ParseDeviceManagementConfigurationTemplateFamily(v string) (any, error) {
@@ -92,6 +94,8 @@ func ParseDeviceManagementConfigurationTemplateFamily(v string) (any, error) {
 		result = WINDOWSRECOVERYANDREMEDIATIONCONFIGURATION_DEVICEMANAGEMENTCONFIGURATIONTEMPLATEFAMILY
 	case "maintenanceWindows":
 		result = MAINTENANCEWINDOWS_DEVICEMANAGEMENTCONFIGURATIONTEMPLATEFAMILY
+	case "endpointSecurityShieldingExclusions":
+		result = ENDPOINTSECURITYSHIELDINGEXCLUSIONS_DEVICEMANAGEMENTCONFIGURATIONTEMPLATEFAMILY
 	default:
 		return nil, nil
 	}

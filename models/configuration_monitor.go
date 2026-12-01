@@ -205,6 +205,16 @@ func (m *ConfigurationMonitor) GetFieldDeserializers() map[string]func(i878a80d2
 		}
 		return nil
 	}
+	res["runningOnBehalfOf"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetObjectValue(CreateIdentitySetFromDiscriminatorValue)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetRunningOnBehalfOf(val.(IdentitySetable))
+		}
+		return nil
+	}
 	res["status"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetEnumValue(ParseMonitorStatus)
 		if err != nil {
@@ -212,6 +222,26 @@ func (m *ConfigurationMonitor) GetFieldDeserializers() map[string]func(i878a80d2
 		}
 		if val != nil {
 			m.SetStatus(val.(*MonitorStatus))
+		}
+		return nil
+	}
+	res["template"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetObjectValue(CreateConfigurationTemplateVersionFromDiscriminatorValue)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetTemplate(val.(ConfigurationTemplateVersionable))
+		}
+		return nil
+	}
+	res["templateOwnerTenantId"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetStringValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetTemplateOwnerTenantId(val)
 		}
 		return nil
 	}
@@ -306,6 +336,19 @@ func (m *ConfigurationMonitor) GetParameters() OpenComplexDictionaryTypeable {
 	return nil
 }
 
+// GetRunningOnBehalfOf gets the runningOnBehalfOf property value. The runningOnBehalfOf property
+// returns a IdentitySetable when successful
+func (m *ConfigurationMonitor) GetRunningOnBehalfOf() IdentitySetable {
+	val, err := m.GetBackingStore().Get("runningOnBehalfOf")
+	if err != nil {
+		panic(err)
+	}
+	if val != nil {
+		return val.(IdentitySetable)
+	}
+	return nil
+}
+
 // GetStatus gets the status property value. The status property
 // returns a *MonitorStatus when successful
 func (m *ConfigurationMonitor) GetStatus() *MonitorStatus {
@@ -315,6 +358,32 @@ func (m *ConfigurationMonitor) GetStatus() *MonitorStatus {
 	}
 	if val != nil {
 		return val.(*MonitorStatus)
+	}
+	return nil
+}
+
+// GetTemplate gets the template property value. The template version referenced by the monitor. Supply templateId and version inline when creating a template-linked monitor. Supports $expand; cross-tenant expansion requires $select=version,templateId. Direct writes to the /template navigation endpoint aren't supported.
+// returns a ConfigurationTemplateVersionable when successful
+func (m *ConfigurationMonitor) GetTemplate() ConfigurationTemplateVersionable {
+	val, err := m.GetBackingStore().Get("template")
+	if err != nil {
+		panic(err)
+	}
+	if val != nil {
+		return val.(ConfigurationTemplateVersionable)
+	}
+	return nil
+}
+
+// GetTemplateOwnerTenantId gets the templateOwnerTenantId property value. The identifier of the tenant that owns the referenced template. For a template in the same tenant, the service populates this property automatically. Supports $filter.
+// returns a *string when successful
+func (m *ConfigurationMonitor) GetTemplateOwnerTenantId() *string {
+	val, err := m.GetBackingStore().Get("templateOwnerTenantId")
+	if err != nil {
+		panic(err)
+	}
+	if val != nil {
+		return val.(*string)
 	}
 	return nil
 }
@@ -381,9 +450,27 @@ func (m *ConfigurationMonitor) Serialize(writer i878a80d2330e89d26896388a3f487ee
 			return err
 		}
 	}
+	{
+		err = writer.WriteObjectValue("runningOnBehalfOf", m.GetRunningOnBehalfOf())
+		if err != nil {
+			return err
+		}
+	}
 	if m.GetStatus() != nil {
 		cast := (*m.GetStatus()).String()
 		err = writer.WriteStringValue("status", &cast)
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err = writer.WriteObjectValue("template", m.GetTemplate())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err = writer.WriteStringValue("templateOwnerTenantId", m.GetTemplateOwnerTenantId())
 		if err != nil {
 			return err
 		}
@@ -479,9 +566,33 @@ func (m *ConfigurationMonitor) SetParameters(value OpenComplexDictionaryTypeable
 	}
 }
 
+// SetRunningOnBehalfOf sets the runningOnBehalfOf property value. The runningOnBehalfOf property
+func (m *ConfigurationMonitor) SetRunningOnBehalfOf(value IdentitySetable) {
+	err := m.GetBackingStore().Set("runningOnBehalfOf", value)
+	if err != nil {
+		panic(err)
+	}
+}
+
 // SetStatus sets the status property value. The status property
 func (m *ConfigurationMonitor) SetStatus(value *MonitorStatus) {
 	err := m.GetBackingStore().Set("status", value)
+	if err != nil {
+		panic(err)
+	}
+}
+
+// SetTemplate sets the template property value. The template version referenced by the monitor. Supply templateId and version inline when creating a template-linked monitor. Supports $expand; cross-tenant expansion requires $select=version,templateId. Direct writes to the /template navigation endpoint aren't supported.
+func (m *ConfigurationMonitor) SetTemplate(value ConfigurationTemplateVersionable) {
+	err := m.GetBackingStore().Set("template", value)
+	if err != nil {
+		panic(err)
+	}
+}
+
+// SetTemplateOwnerTenantId sets the templateOwnerTenantId property value. The identifier of the tenant that owns the referenced template. For a template in the same tenant, the service populates this property automatically. Supports $filter.
+func (m *ConfigurationMonitor) SetTemplateOwnerTenantId(value *string) {
+	err := m.GetBackingStore().Set("templateOwnerTenantId", value)
 	if err != nil {
 		panic(err)
 	}
@@ -509,7 +620,10 @@ type ConfigurationMonitorable interface {
 	GetMode() *MonitorMode
 	GetMonitorRunFrequencyInHours() *int32
 	GetParameters() OpenComplexDictionaryTypeable
+	GetRunningOnBehalfOf() IdentitySetable
 	GetStatus() *MonitorStatus
+	GetTemplate() ConfigurationTemplateVersionable
+	GetTemplateOwnerTenantId() *string
 	GetTenantId() *string
 	SetBaseline(value ConfigurationBaselineable)
 	SetCreatedBy(value IdentitySetable)
@@ -522,6 +636,9 @@ type ConfigurationMonitorable interface {
 	SetMode(value *MonitorMode)
 	SetMonitorRunFrequencyInHours(value *int32)
 	SetParameters(value OpenComplexDictionaryTypeable)
+	SetRunningOnBehalfOf(value IdentitySetable)
 	SetStatus(value *MonitorStatus)
+	SetTemplate(value ConfigurationTemplateVersionable)
+	SetTemplateOwnerTenantId(value *string)
 	SetTenantId(value *string)
 }

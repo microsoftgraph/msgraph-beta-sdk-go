@@ -41,6 +41,19 @@ func (m *Windows81SCEPCertificateProfile) GetCertificateStore() *CertificateStor
 	return nil
 }
 
+// GetEccCurve gets the eccCurve property value. Elliptic curve requested when keyAlgorithm is ecc. The property must be null for RSA certificates.
+// returns a *EccCurve when successful
+func (m *Windows81SCEPCertificateProfile) GetEccCurve() *EccCurve {
+	val, err := m.GetBackingStore().Get("eccCurve")
+	if err != nil {
+		panic(err)
+	}
+	if val != nil {
+		return val.(*EccCurve)
+	}
+	return nil
+}
+
 // GetFieldDeserializers the deserialization information for the current model
 // returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error when successful
 func (m *Windows81SCEPCertificateProfile) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
@@ -55,6 +68,16 @@ func (m *Windows81SCEPCertificateProfile) GetFieldDeserializers() map[string]fun
 		}
 		return nil
 	}
+	res["eccCurve"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetEnumValue(ParseEccCurve)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetEccCurve(val.(*EccCurve))
+		}
+		return nil
+	}
 	res["hashAlgorithm"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetEnumValue(ParseHashAlgorithms)
 		if err != nil {
@@ -62,6 +85,16 @@ func (m *Windows81SCEPCertificateProfile) GetFieldDeserializers() map[string]fun
 		}
 		if val != nil {
 			m.SetHashAlgorithm(val.(*HashAlgorithms))
+		}
+		return nil
+	}
+	res["keyAlgorithm"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetEnumValue(ParseCertificateProfileKeyAlgorithm)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetKeyAlgorithm(val.(*CertificateProfileKeyAlgorithm))
 		}
 		return nil
 	}
@@ -163,7 +196,20 @@ func (m *Windows81SCEPCertificateProfile) GetHashAlgorithm() *HashAlgorithms {
 	return nil
 }
 
-// GetKeySize gets the keySize property value. Key Size Options.
+// GetKeyAlgorithm gets the keyAlgorithm property value. Key algorithm requested for the certificate. If omitted, the service uses RSA for backward compatibility. The value cannot be changed after creation.
+// returns a *CertificateProfileKeyAlgorithm when successful
+func (m *Windows81SCEPCertificateProfile) GetKeyAlgorithm() *CertificateProfileKeyAlgorithm {
+	val, err := m.GetBackingStore().Get("keyAlgorithm")
+	if err != nil {
+		panic(err)
+	}
+	if val != nil {
+		return val.(*CertificateProfileKeyAlgorithm)
+	}
+	return nil
+}
+
+// GetKeySize gets the keySize property value. SCEP Key Size. Possible values are: size1024, size2048, size4096.
 // returns a *KeySize when successful
 func (m *Windows81SCEPCertificateProfile) GetKeySize() *KeySize {
 	val, err := m.GetBackingStore().Get("keySize")
@@ -267,9 +313,23 @@ func (m *Windows81SCEPCertificateProfile) Serialize(writer i878a80d2330e89d26896
 			return err
 		}
 	}
+	if m.GetEccCurve() != nil {
+		cast := (*m.GetEccCurve()).String()
+		err = writer.WriteStringValue("eccCurve", &cast)
+		if err != nil {
+			return err
+		}
+	}
 	if m.GetHashAlgorithm() != nil {
 		cast := (*m.GetHashAlgorithm()).String()
 		err = writer.WriteStringValue("hashAlgorithm", &cast)
+		if err != nil {
+			return err
+		}
+	}
+	if m.GetKeyAlgorithm() != nil {
+		cast := (*m.GetKeyAlgorithm()).String()
+		err = writer.WriteStringValue("keyAlgorithm", &cast)
 		if err != nil {
 			return err
 		}
@@ -335,6 +395,14 @@ func (m *Windows81SCEPCertificateProfile) SetCertificateStore(value *Certificate
 	}
 }
 
+// SetEccCurve sets the eccCurve property value. Elliptic curve requested when keyAlgorithm is ecc. The property must be null for RSA certificates.
+func (m *Windows81SCEPCertificateProfile) SetEccCurve(value *EccCurve) {
+	err := m.GetBackingStore().Set("eccCurve", value)
+	if err != nil {
+		panic(err)
+	}
+}
+
 // SetHashAlgorithm sets the hashAlgorithm property value. Hash Algorithm Options.
 func (m *Windows81SCEPCertificateProfile) SetHashAlgorithm(value *HashAlgorithms) {
 	err := m.GetBackingStore().Set("hashAlgorithm", value)
@@ -343,7 +411,15 @@ func (m *Windows81SCEPCertificateProfile) SetHashAlgorithm(value *HashAlgorithms
 	}
 }
 
-// SetKeySize sets the keySize property value. Key Size Options.
+// SetKeyAlgorithm sets the keyAlgorithm property value. Key algorithm requested for the certificate. If omitted, the service uses RSA for backward compatibility. The value cannot be changed after creation.
+func (m *Windows81SCEPCertificateProfile) SetKeyAlgorithm(value *CertificateProfileKeyAlgorithm) {
+	err := m.GetBackingStore().Set("keyAlgorithm", value)
+	if err != nil {
+		panic(err)
+	}
+}
+
+// SetKeySize sets the keySize property value. SCEP Key Size. Possible values are: size1024, size2048, size4096.
 func (m *Windows81SCEPCertificateProfile) SetKeySize(value *KeySize) {
 	err := m.GetBackingStore().Set("keySize", value)
 	if err != nil {
@@ -403,7 +479,9 @@ type Windows81SCEPCertificateProfileable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
 	Windows81CertificateProfileBaseable
 	GetCertificateStore() *CertificateStore
+	GetEccCurve() *EccCurve
 	GetHashAlgorithm() *HashAlgorithms
+	GetKeyAlgorithm() *CertificateProfileKeyAlgorithm
 	GetKeySize() *KeySize
 	GetKeyUsage() *KeyUsages
 	GetManagedDeviceCertificateStates() []ManagedDeviceCertificateStateable
@@ -412,7 +490,9 @@ type Windows81SCEPCertificateProfileable interface {
 	GetSubjectAlternativeNameFormatString() *string
 	GetSubjectNameFormatString() *string
 	SetCertificateStore(value *CertificateStore)
+	SetEccCurve(value *EccCurve)
 	SetHashAlgorithm(value *HashAlgorithms)
+	SetKeyAlgorithm(value *CertificateProfileKeyAlgorithm)
 	SetKeySize(value *KeySize)
 	SetKeyUsage(value *KeyUsages)
 	SetManagedDeviceCertificateStates(value []ManagedDeviceCertificateStateable)

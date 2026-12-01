@@ -41,7 +41,7 @@ func (m *CloudPcUserSettingsPersistenceSnapshotConfiguration) GetAdditionalData(
 	return val.(map[string]any)
 }
 
-// GetAutoSnapshotFrequencyInDays gets the autoSnapshotFrequencyInDays property value. The autoSnapshotFrequencyInDays property
+// GetAutoSnapshotFrequencyInDays gets the autoSnapshotFrequencyInDays property value. Indicates how often automatic snapshots are taken, in days. Allowed range is 7 to 30. Default value is 30. Nullable.
 // returns a *int32 when successful
 func (m *CloudPcUserSettingsPersistenceSnapshotConfiguration) GetAutoSnapshotFrequencyInDays() *int32 {
 	val, err := m.GetBackingStore().Get("autoSnapshotFrequencyInDays")
@@ -131,7 +131,7 @@ func (m *CloudPcUserSettingsPersistenceSnapshotConfiguration) SetAdditionalData(
 	}
 }
 
-// SetAutoSnapshotFrequencyInDays sets the autoSnapshotFrequencyInDays property value. The autoSnapshotFrequencyInDays property
+// SetAutoSnapshotFrequencyInDays sets the autoSnapshotFrequencyInDays property value. Indicates how often automatic snapshots are taken, in days. Allowed range is 7 to 30. Default value is 30. Nullable.
 func (m *CloudPcUserSettingsPersistenceSnapshotConfiguration) SetAutoSnapshotFrequencyInDays(value *int32) {
 	err := m.GetBackingStore().Set("autoSnapshotFrequencyInDays", value)
 	if err != nil {

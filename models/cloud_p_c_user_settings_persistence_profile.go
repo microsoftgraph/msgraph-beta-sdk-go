@@ -161,7 +161,7 @@ func (m *CloudPCUserSettingsPersistenceProfile) GetOdataType() *string {
 	return nil
 }
 
-// GetProfileDiskEncryptionType gets the profileDiskEncryptionType property value. The profileDiskEncryptionType property
+// GetProfileDiskEncryptionType gets the profileDiskEncryptionType property value. The cloud profile disk encryption type of this cloud profile. Possible values: platformManagedKey, customerManagedKey. Default: platformManagedKey. Read-Only.
 // returns a *CloudPcDiskEncryptionType when successful
 func (m *CloudPCUserSettingsPersistenceProfile) GetProfileDiskEncryptionType() *CloudPcDiskEncryptionType {
 	val, err := m.GetBackingStore().Get("profileDiskEncryptionType")
@@ -213,7 +213,7 @@ func (m *CloudPCUserSettingsPersistenceProfile) GetStatus() *CloudPCUserSettings
 	return nil
 }
 
-// GetUsageDetail gets the usageDetail property value. The usageDetail property
+// GetUsageDetail gets the usageDetail property value. The usage detail of the cloud profile for a specific user, including the current used size and the last sync time. Read-Only.
 // returns a CloudPCUserSettingsPersistenceProfileUsageDetailable when successful
 func (m *CloudPCUserSettingsPersistenceProfile) GetUsageDetail() CloudPCUserSettingsPersistenceProfileUsageDetailable {
 	val, err := m.GetBackingStore().Get("usageDetail")
@@ -329,7 +329,7 @@ func (m *CloudPCUserSettingsPersistenceProfile) SetOdataType(value *string) {
 	}
 }
 
-// SetProfileDiskEncryptionType sets the profileDiskEncryptionType property value. The profileDiskEncryptionType property
+// SetProfileDiskEncryptionType sets the profileDiskEncryptionType property value. The cloud profile disk encryption type of this cloud profile. Possible values: platformManagedKey, customerManagedKey. Default: platformManagedKey. Read-Only.
 func (m *CloudPCUserSettingsPersistenceProfile) SetProfileDiskEncryptionType(value *CloudPcDiskEncryptionType) {
 	err := m.GetBackingStore().Set("profileDiskEncryptionType", value)
 	if err != nil {
@@ -361,7 +361,7 @@ func (m *CloudPCUserSettingsPersistenceProfile) SetStatus(value *CloudPCUserSett
 	}
 }
 
-// SetUsageDetail sets the usageDetail property value. The usageDetail property
+// SetUsageDetail sets the usageDetail property value. The usage detail of the cloud profile for a specific user, including the current used size and the last sync time. Read-Only.
 func (m *CloudPCUserSettingsPersistenceProfile) SetUsageDetail(value CloudPCUserSettingsPersistenceProfileUsageDetailable) {
 	err := m.GetBackingStore().Set("usageDetail", value)
 	if err != nil {

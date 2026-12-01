@@ -555,6 +555,16 @@ func (m *Application) GetFieldDeserializers() map[string]func(i878a80d2330e89d26
 		}
 		return nil
 	}
+	res["isSingleInstance"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetBoolValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetIsSingleInstance(val)
+		}
+		return nil
+	}
 	res["keyCredentials"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetCollectionOfObjectValues(CreateKeyCredentialFromDiscriminatorValue)
 		if err != nil {
@@ -1026,6 +1036,19 @@ func (m *Application) GetIsHardDeleteProtectionEnabled() *bool {
 	return nil
 }
 
+// GetIsSingleInstance gets the isSingleInstance property value. Specifies whether an agentIdentityBlueprint supports a single agent identity per tenant without an agent identity blueprint principal. Defaults to false. Immutable after creation, whether set to true or false. Not nullable. Supports $filter (eq) with the ConsistencyLevel: eventual header and $count=true.
+// returns a *bool when successful
+func (m *Application) GetIsSingleInstance() *bool {
+	val, err := m.GetBackingStore().Get("isSingleInstance")
+	if err != nil {
+		panic(err)
+	}
+	if val != nil {
+		return val.(*bool)
+	}
+	return nil
+}
+
 // GetKeyCredentials gets the keyCredentials property value. The collection of key credentials associated with the application. Not nullable. Supports $filter (eq, not, ge, le).
 // returns a []KeyCredentialable when successful
 func (m *Application) GetKeyCredentials() []KeyCredentialable {
@@ -1260,7 +1283,7 @@ func (m *Application) GetSignInAudience() *string {
 	return nil
 }
 
-// GetSignInAudienceRestrictions gets the signInAudienceRestrictions property value. The signInAudienceRestrictions property
+// GetSignInAudienceRestrictions gets the signInAudienceRestrictions property value. Specifies restrictions on the supported account types where signInAudience is AzureADMultipleOrgs. The value type determines the restrictions that can be applied:unrestrictedAudience: There are no additional restrictions on the supported account types allowed by signInAudience.allowedTenantsAudience: The application can only be used in the specified Entra tenants. Only supported when signInAudience is AzureADMultipleOrgs. Default is a value of type unrestrictedAudience. Requires $select to retrieve.
 // returns a SignInAudienceRestrictionsBaseable when successful
 func (m *Application) GetSignInAudienceRestrictions() SignInAudienceRestrictionsBaseable {
 	val, err := m.GetBackingStore().Get("signInAudienceRestrictions")
@@ -1591,6 +1614,12 @@ func (m *Application) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6
 	}
 	{
 		err = writer.WriteBoolValue("isHardDeleteProtectionEnabled", m.GetIsHardDeleteProtectionEnabled())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err = writer.WriteBoolValue("isSingleInstance", m.GetIsSingleInstance())
 		if err != nil {
 			return err
 		}
@@ -2017,6 +2046,14 @@ func (m *Application) SetIsHardDeleteProtectionEnabled(value *bool) {
 	}
 }
 
+// SetIsSingleInstance sets the isSingleInstance property value. Specifies whether an agentIdentityBlueprint supports a single agent identity per tenant without an agent identity blueprint principal. Defaults to false. Immutable after creation, whether set to true or false. Not nullable. Supports $filter (eq) with the ConsistencyLevel: eventual header and $count=true.
+func (m *Application) SetIsSingleInstance(value *bool) {
+	err := m.GetBackingStore().Set("isSingleInstance", value)
+	if err != nil {
+		panic(err)
+	}
+}
+
 // SetKeyCredentials sets the keyCredentials property value. The collection of key credentials associated with the application. Not nullable. Supports $filter (eq, not, ge, le).
 func (m *Application) SetKeyCredentials(value []KeyCredentialable) {
 	err := m.GetBackingStore().Set("keyCredentials", value)
@@ -2161,7 +2198,7 @@ func (m *Application) SetSignInAudience(value *string) {
 	}
 }
 
-// SetSignInAudienceRestrictions sets the signInAudienceRestrictions property value. The signInAudienceRestrictions property
+// SetSignInAudienceRestrictions sets the signInAudienceRestrictions property value. Specifies restrictions on the supported account types where signInAudience is AzureADMultipleOrgs. The value type determines the restrictions that can be applied:unrestrictedAudience: There are no additional restrictions on the supported account types allowed by signInAudience.allowedTenantsAudience: The application can only be used in the specified Entra tenants. Only supported when signInAudience is AzureADMultipleOrgs. Default is a value of type unrestrictedAudience. Requires $select to retrieve.
 func (m *Application) SetSignInAudienceRestrictions(value SignInAudienceRestrictionsBaseable) {
 	err := m.GetBackingStore().Set("signInAudienceRestrictions", value)
 	if err != nil {
@@ -2278,6 +2315,7 @@ type Applicationable interface {
 	GetIsDisabled() *bool
 	GetIsFallbackPublicClient() *bool
 	GetIsHardDeleteProtectionEnabled() *bool
+	GetIsSingleInstance() *bool
 	GetKeyCredentials() []KeyCredentialable
 	GetLogo() []byte
 	GetManagerApplications() []i561e97a8befe7661a44c8f54600992b4207a3a0cf6770e5559949bc276de2e22.UUID
@@ -2333,6 +2371,7 @@ type Applicationable interface {
 	SetIsDisabled(value *bool)
 	SetIsFallbackPublicClient(value *bool)
 	SetIsHardDeleteProtectionEnabled(value *bool)
+	SetIsSingleInstance(value *bool)
 	SetKeyCredentials(value []KeyCredentialable)
 	SetLogo(value []byte)
 	SetManagerApplications(value []i561e97a8befe7661a44c8f54600992b4207a3a0cf6770e5559949bc276de2e22.UUID)

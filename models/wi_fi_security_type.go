@@ -23,10 +23,12 @@ const (
 	UNKNOWNFUTUREVALUE_WIFISECURITYTYPE
 	// Indicates Wi-Fi security type is associated with WPA3-Personal. Provides stronger encryption using Simultaneous Authentication of Equals (SAE).
 	WPA3PERSONAL_WIFISECURITYTYPE
+	// Indicates the Wi-Fi Security Type is set to WPA3-Enterprise 192-bit mode. Must use an enterprise Wi-Fi configuration type with EAP-TLS.
+	WPA3ENTERPRISE192BIT_WIFISECURITYTYPE
 )
 
 func (i WiFiSecurityType) String() string {
-	return []string{"open", "wpaPersonal", "wpaEnterprise", "wep", "wpa2Personal", "wpa2Enterprise", "unknownFutureValue", "wpa3Personal"}[i]
+	return []string{"open", "wpaPersonal", "wpaEnterprise", "wep", "wpa2Personal", "wpa2Enterprise", "unknownFutureValue", "wpa3Personal", "wpa3Enterprise192Bit"}[i]
 }
 
 func ParseWiFiSecurityType(v string) (any, error) {
@@ -48,6 +50,8 @@ func ParseWiFiSecurityType(v string) (any, error) {
 		result = UNKNOWNFUTUREVALUE_WIFISECURITYTYPE
 	case "wpa3Personal":
 		result = WPA3PERSONAL_WIFISECURITYTYPE
+	case "wpa3Enterprise192Bit":
+		result = WPA3ENTERPRISE192BIT_WIFISECURITYTYPE
 	default:
 		return nil, nil
 	}

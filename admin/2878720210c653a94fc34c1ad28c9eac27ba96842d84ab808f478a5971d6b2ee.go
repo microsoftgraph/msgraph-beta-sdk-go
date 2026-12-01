@@ -23,7 +23,7 @@ type ResourcePolicyDeletedItemsDefinitionsResourcePolicyDefinitionUniqueNameItem
 	Options []i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestOption
 }
 
-// ResourcePolicyDeletedItemsDefinitionsResourcePolicyDefinitionUniqueNameItemRequestBuilderGetQueryParameters get definitions from admin
+// ResourcePolicyDeletedItemsDefinitionsResourcePolicyDefinitionUniqueNameItemRequestBuilderGetQueryParameters the deleted definitions retained for 30 days, during which they can be restored.
 type ResourcePolicyDeletedItemsDefinitionsResourcePolicyDefinitionUniqueNameItemRequestBuilderGetQueryParameters struct {
 	// Expand related entities
 	Expand []string "uriparametername:\"%24expand\""
@@ -87,7 +87,7 @@ func (m *ResourcePolicyDeletedItemsDefinitionsResourcePolicyDefinitionUniqueName
 	return nil
 }
 
-// Get get definitions from admin
+// Get the deleted definitions retained for 30 days, during which they can be restored.
 // returns a ResourcePolicyDefinitionable when successful
 // returns a ODataError error when the service returns a 4XX or 5XX status code
 func (m *ResourcePolicyDeletedItemsDefinitionsResourcePolicyDefinitionUniqueNameItemRequestBuilder) Get(ctx context.Context, requestConfiguration *ResourcePolicyDeletedItemsDefinitionsResourcePolicyDefinitionUniqueNameItemRequestBuilderGetRequestConfiguration) (ie233ee762e29b4ba6970aa2a2efce4b7fde11697ca9ea81099d0f8269309c1be.ResourcePolicyDefinitionable, error) {
@@ -153,7 +153,7 @@ func (m *ResourcePolicyDeletedItemsDefinitionsResourcePolicyDefinitionUniqueName
 	return requestInfo, nil
 }
 
-// ToGetRequestInformation get definitions from admin
+// ToGetRequestInformation the deleted definitions retained for 30 days, during which they can be restored.
 // returns a *RequestInformation when successful
 func (m *ResourcePolicyDeletedItemsDefinitionsResourcePolicyDefinitionUniqueNameItemRequestBuilder) ToGetRequestInformation(ctx context.Context, requestConfiguration *ResourcePolicyDeletedItemsDefinitionsResourcePolicyDefinitionUniqueNameItemRequestBuilderGetRequestConfiguration) (*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
 	requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.GET, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)

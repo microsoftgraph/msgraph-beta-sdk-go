@@ -15,7 +15,7 @@ type ResourcePolicyDeletedItemsDefinitionsItemPreviousVersionsRequestBuilder str
 	i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.BaseRequestBuilder
 }
 
-// ResourcePolicyDeletedItemsDefinitionsItemPreviousVersionsRequestBuilderGetQueryParameters get previousVersions from admin
+// ResourcePolicyDeletedItemsDefinitionsItemPreviousVersionsRequestBuilderGetQueryParameters the previous versions of an active customer-authored or built-in definition. Read-only. Supports $expand.
 type ResourcePolicyDeletedItemsDefinitionsItemPreviousVersionsRequestBuilderGetQueryParameters struct {
 	// Include count of items
 	Count *bool "uriparametername:\"%24count\""
@@ -87,7 +87,7 @@ func (m *ResourcePolicyDeletedItemsDefinitionsItemPreviousVersionsRequestBuilder
 	return NewResourcePolicyDeletedItemsDefinitionsItemPreviousVersionsCountRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
 }
 
-// Get get previousVersions from admin
+// Get the previous versions of an active customer-authored or built-in definition. Read-only. Supports $expand.
 // returns a ResourcePolicyDefinitionVersionCollectionResponseable when successful
 // returns a ODataError error when the service returns a 4XX or 5XX status code
 func (m *ResourcePolicyDeletedItemsDefinitionsItemPreviousVersionsRequestBuilder) Get(ctx context.Context, requestConfiguration *ResourcePolicyDeletedItemsDefinitionsItemPreviousVersionsRequestBuilderGetRequestConfiguration) (ie233ee762e29b4ba6970aa2a2efce4b7fde11697ca9ea81099d0f8269309c1be.ResourcePolicyDefinitionVersionCollectionResponseable, error) {
@@ -129,7 +129,7 @@ func (m *ResourcePolicyDeletedItemsDefinitionsItemPreviousVersionsRequestBuilder
 	return res.(ie233ee762e29b4ba6970aa2a2efce4b7fde11697ca9ea81099d0f8269309c1be.ResourcePolicyDefinitionVersionable), nil
 }
 
-// ToGetRequestInformation get previousVersions from admin
+// ToGetRequestInformation the previous versions of an active customer-authored or built-in definition. Read-only. Supports $expand.
 // returns a *RequestInformation when successful
 func (m *ResourcePolicyDeletedItemsDefinitionsItemPreviousVersionsRequestBuilder) ToGetRequestInformation(ctx context.Context, requestConfiguration *ResourcePolicyDeletedItemsDefinitionsItemPreviousVersionsRequestBuilderGetRequestConfiguration) (*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
 	requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.GET, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)

@@ -54,6 +54,19 @@ func (m *AndroidForWorkScepCertificateProfile) GetCustomSubjectAlternativeNames(
 	return nil
 }
 
+// GetEccCurve gets the eccCurve property value. Elliptic curve requested when keyAlgorithm is ecc. The property must be null for RSA certificates.
+// returns a *EccCurve when successful
+func (m *AndroidForWorkScepCertificateProfile) GetEccCurve() *EccCurve {
+	val, err := m.GetBackingStore().Get("eccCurve")
+	if err != nil {
+		panic(err)
+	}
+	if val != nil {
+		return val.(*EccCurve)
+	}
+	return nil
+}
+
 // GetFieldDeserializers the deserialization information for the current model
 // returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error when successful
 func (m *AndroidForWorkScepCertificateProfile) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
@@ -84,6 +97,16 @@ func (m *AndroidForWorkScepCertificateProfile) GetFieldDeserializers() map[strin
 		}
 		return nil
 	}
+	res["eccCurve"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetEnumValue(ParseEccCurve)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetEccCurve(val.(*EccCurve))
+		}
+		return nil
+	}
 	res["hashAlgorithm"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetEnumValue(ParseHashAlgorithms)
 		if err != nil {
@@ -91,6 +114,16 @@ func (m *AndroidForWorkScepCertificateProfile) GetFieldDeserializers() map[strin
 		}
 		if val != nil {
 			m.SetHashAlgorithm(val.(*HashAlgorithms))
+		}
+		return nil
+	}
+	res["keyAlgorithm"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetEnumValue(ParseCertificateProfileKeyAlgorithm)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetKeyAlgorithm(val.(*CertificateProfileKeyAlgorithm))
 		}
 		return nil
 	}
@@ -182,7 +215,20 @@ func (m *AndroidForWorkScepCertificateProfile) GetHashAlgorithm() *HashAlgorithm
 	return nil
 }
 
-// GetKeySize gets the keySize property value. Key Size Options.
+// GetKeyAlgorithm gets the keyAlgorithm property value. Key algorithm requested for the certificate. If omitted, the service uses RSA for backward compatibility. The value cannot be changed after creation.
+// returns a *CertificateProfileKeyAlgorithm when successful
+func (m *AndroidForWorkScepCertificateProfile) GetKeyAlgorithm() *CertificateProfileKeyAlgorithm {
+	val, err := m.GetBackingStore().Get("keyAlgorithm")
+	if err != nil {
+		panic(err)
+	}
+	if val != nil {
+		return val.(*CertificateProfileKeyAlgorithm)
+	}
+	return nil
+}
+
+// GetKeySize gets the keySize property value. SCEP Key Size. Possible values are: size1024, size2048, size4096.
 // returns a *KeySize when successful
 func (m *AndroidForWorkScepCertificateProfile) GetKeySize() *KeySize {
 	val, err := m.GetBackingStore().Get("keySize")
@@ -285,9 +331,23 @@ func (m *AndroidForWorkScepCertificateProfile) Serialize(writer i878a80d2330e89d
 			return err
 		}
 	}
+	if m.GetEccCurve() != nil {
+		cast := (*m.GetEccCurve()).String()
+		err = writer.WriteStringValue("eccCurve", &cast)
+		if err != nil {
+			return err
+		}
+	}
 	if m.GetHashAlgorithm() != nil {
 		cast := (*m.GetHashAlgorithm()).String()
 		err = writer.WriteStringValue("hashAlgorithm", &cast)
+		if err != nil {
+			return err
+		}
+	}
+	if m.GetKeyAlgorithm() != nil {
+		cast := (*m.GetKeyAlgorithm()).String()
+		err = writer.WriteStringValue("keyAlgorithm", &cast)
 		if err != nil {
 			return err
 		}
@@ -355,6 +415,14 @@ func (m *AndroidForWorkScepCertificateProfile) SetCustomSubjectAlternativeNames(
 	}
 }
 
+// SetEccCurve sets the eccCurve property value. Elliptic curve requested when keyAlgorithm is ecc. The property must be null for RSA certificates.
+func (m *AndroidForWorkScepCertificateProfile) SetEccCurve(value *EccCurve) {
+	err := m.GetBackingStore().Set("eccCurve", value)
+	if err != nil {
+		panic(err)
+	}
+}
+
 // SetHashAlgorithm sets the hashAlgorithm property value. Hash Algorithm Options.
 func (m *AndroidForWorkScepCertificateProfile) SetHashAlgorithm(value *HashAlgorithms) {
 	err := m.GetBackingStore().Set("hashAlgorithm", value)
@@ -363,7 +431,15 @@ func (m *AndroidForWorkScepCertificateProfile) SetHashAlgorithm(value *HashAlgor
 	}
 }
 
-// SetKeySize sets the keySize property value. Key Size Options.
+// SetKeyAlgorithm sets the keyAlgorithm property value. Key algorithm requested for the certificate. If omitted, the service uses RSA for backward compatibility. The value cannot be changed after creation.
+func (m *AndroidForWorkScepCertificateProfile) SetKeyAlgorithm(value *CertificateProfileKeyAlgorithm) {
+	err := m.GetBackingStore().Set("keyAlgorithm", value)
+	if err != nil {
+		panic(err)
+	}
+}
+
+// SetKeySize sets the keySize property value. SCEP Key Size. Possible values are: size1024, size2048, size4096.
 func (m *AndroidForWorkScepCertificateProfile) SetKeySize(value *KeySize) {
 	err := m.GetBackingStore().Set("keySize", value)
 	if err != nil {
@@ -416,7 +492,9 @@ type AndroidForWorkScepCertificateProfileable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
 	GetCertificateStore() *CertificateStore
 	GetCustomSubjectAlternativeNames() []CustomSubjectAlternativeNameable
+	GetEccCurve() *EccCurve
 	GetHashAlgorithm() *HashAlgorithms
+	GetKeyAlgorithm() *CertificateProfileKeyAlgorithm
 	GetKeySize() *KeySize
 	GetKeyUsage() *KeyUsages
 	GetManagedDeviceCertificateStates() []ManagedDeviceCertificateStateable
@@ -425,7 +503,9 @@ type AndroidForWorkScepCertificateProfileable interface {
 	GetSubjectNameFormatString() *string
 	SetCertificateStore(value *CertificateStore)
 	SetCustomSubjectAlternativeNames(value []CustomSubjectAlternativeNameable)
+	SetEccCurve(value *EccCurve)
 	SetHashAlgorithm(value *HashAlgorithms)
+	SetKeyAlgorithm(value *CertificateProfileKeyAlgorithm)
 	SetKeySize(value *KeySize)
 	SetKeyUsage(value *KeyUsages)
 	SetManagedDeviceCertificateStates(value []ManagedDeviceCertificateStateable)

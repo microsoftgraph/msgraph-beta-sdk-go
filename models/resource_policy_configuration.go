@@ -53,7 +53,7 @@ func (m *ResourcePolicyConfiguration) GetFieldDeserializers() map[string]func(i8
 	return res
 }
 
-// GetLastModifiedDateTime gets the lastModifiedDateTime property value. The lastModifiedDateTime property
+// GetLastModifiedDateTime gets the lastModifiedDateTime property value. The date and time the object was last modified, in ISO 8601 format and UTC. Read-only.
 // returns a *Time when successful
 func (m *ResourcePolicyConfiguration) GetLastModifiedDateTime() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time {
 	val, err := m.GetBackingStore().Get("lastModifiedDateTime")
@@ -66,7 +66,7 @@ func (m *ResourcePolicyConfiguration) GetLastModifiedDateTime() *i336074805fc853
 	return nil
 }
 
-// GetPrivilegedReadSetting gets the privilegedReadSetting property value. The privilegedReadSetting property
+// GetPrivilegedReadSetting gets the privilegedReadSetting property value. The customer-owned application configuration for fetchAsPolicy().
 // returns a PrivilegedReadSettingable when successful
 func (m *ResourcePolicyConfiguration) GetPrivilegedReadSetting() PrivilegedReadSettingable {
 	val, err := m.GetBackingStore().Get("privilegedReadSetting")
@@ -94,7 +94,7 @@ func (m *ResourcePolicyConfiguration) Serialize(writer i878a80d2330e89d26896388a
 	return nil
 }
 
-// SetLastModifiedDateTime sets the lastModifiedDateTime property value. The lastModifiedDateTime property
+// SetLastModifiedDateTime sets the lastModifiedDateTime property value. The date and time the object was last modified, in ISO 8601 format and UTC. Read-only.
 func (m *ResourcePolicyConfiguration) SetLastModifiedDateTime(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time) {
 	err := m.GetBackingStore().Set("lastModifiedDateTime", value)
 	if err != nil {
@@ -102,7 +102,7 @@ func (m *ResourcePolicyConfiguration) SetLastModifiedDateTime(value *i336074805f
 	}
 }
 
-// SetPrivilegedReadSetting sets the privilegedReadSetting property value. The privilegedReadSetting property
+// SetPrivilegedReadSetting sets the privilegedReadSetting property value. The customer-owned application configuration for fetchAsPolicy().
 func (m *ResourcePolicyConfiguration) SetPrivilegedReadSetting(value PrivilegedReadSettingable) {
 	err := m.GetBackingStore().Set("privilegedReadSetting", value)
 	if err != nil {

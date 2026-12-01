@@ -15,7 +15,7 @@ type ResourcePolicyDefinitionsRequestBuilder struct {
 	i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.BaseRequestBuilder
 }
 
-// ResourcePolicyDefinitionsRequestBuilderGetQueryParameters get definitions from admin
+// ResourcePolicyDefinitionsRequestBuilderGetQueryParameters get the customer-authored resourcePolicyDefinition objects in the tenant.
 type ResourcePolicyDefinitionsRequestBuilderGetQueryParameters struct {
 	// Include count of items
 	Count *bool "uriparametername:\"%24count\""
@@ -87,9 +87,12 @@ func (m *ResourcePolicyDefinitionsRequestBuilder) Count() *ResourcePolicyDefinit
 	return NewResourcePolicyDefinitionsCountRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
 }
 
-// Get get definitions from admin
+// Get get the customer-authored resourcePolicyDefinition objects in the tenant.
 // returns a ResourcePolicyDefinitionCollectionResponseable when successful
 // returns a ODataError error when the service returns a 4XX or 5XX status code
+// [Find more info here]
+//
+// [Find more info here]: https://learn.microsoft.com/graph/api/resourcepolicyroot-list-definitions?view=graph-rest-beta
 func (m *ResourcePolicyDefinitionsRequestBuilder) Get(ctx context.Context, requestConfiguration *ResourcePolicyDefinitionsRequestBuilderGetRequestConfiguration) (ie233ee762e29b4ba6970aa2a2efce4b7fde11697ca9ea81099d0f8269309c1be.ResourcePolicyDefinitionCollectionResponseable, error) {
 	requestInfo, err := m.ToGetRequestInformation(ctx, requestConfiguration)
 	if err != nil {
@@ -108,9 +111,12 @@ func (m *ResourcePolicyDefinitionsRequestBuilder) Get(ctx context.Context, reque
 	return res.(ie233ee762e29b4ba6970aa2a2efce4b7fde11697ca9ea81099d0f8269309c1be.ResourcePolicyDefinitionCollectionResponseable), nil
 }
 
-// Post create new navigation property to definitions for admin
+// Post create a new resourcePolicyDefinition object. Supply a customer-authored Rego policy as JSON or plain text. For JSON requests, supply uniqueName and the JSON-escaped Rego text in rule.policy. For plain-text create requests, supply the Rego policy as the entire body; the service derives uniqueName from the package name. The service extracts the definition's unique name and semantic version from the Rego package name, and its descriptive metadata, parameter schema, and applicability information from metadata. Microsoft-authored built-in definitions are read-only. Creating a definition doesn't activate it. To apply the policy, create a resourcePolicyAssignment that references a specific definition version and specifies parameter values, enabled status, and enforcement mode. For policy structure, metadata, parameters, and examples, see Author policies with Rego.
 // returns a ResourcePolicyDefinitionable when successful
 // returns a ODataError error when the service returns a 4XX or 5XX status code
+// [Find more info here]
+//
+// [Find more info here]: https://learn.microsoft.com/graph/api/resourcepolicydefinition-create?view=graph-rest-beta
 func (m *ResourcePolicyDefinitionsRequestBuilder) Post(ctx context.Context, body ie233ee762e29b4ba6970aa2a2efce4b7fde11697ca9ea81099d0f8269309c1be.ResourcePolicyDefinitionable, requestConfiguration *ResourcePolicyDefinitionsRequestBuilderPostRequestConfiguration) (ie233ee762e29b4ba6970aa2a2efce4b7fde11697ca9ea81099d0f8269309c1be.ResourcePolicyDefinitionable, error) {
 	requestInfo, err := m.ToPostRequestInformation(ctx, body, requestConfiguration)
 	if err != nil {
@@ -129,7 +135,7 @@ func (m *ResourcePolicyDefinitionsRequestBuilder) Post(ctx context.Context, body
 	return res.(ie233ee762e29b4ba6970aa2a2efce4b7fde11697ca9ea81099d0f8269309c1be.ResourcePolicyDefinitionable), nil
 }
 
-// ToGetRequestInformation get definitions from admin
+// ToGetRequestInformation get the customer-authored resourcePolicyDefinition objects in the tenant.
 // returns a *RequestInformation when successful
 func (m *ResourcePolicyDefinitionsRequestBuilder) ToGetRequestInformation(ctx context.Context, requestConfiguration *ResourcePolicyDefinitionsRequestBuilderGetRequestConfiguration) (*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
 	requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.GET, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)
@@ -144,7 +150,7 @@ func (m *ResourcePolicyDefinitionsRequestBuilder) ToGetRequestInformation(ctx co
 	return requestInfo, nil
 }
 
-// ToPostRequestInformation create new navigation property to definitions for admin
+// ToPostRequestInformation create a new resourcePolicyDefinition object. Supply a customer-authored Rego policy as JSON or plain text. For JSON requests, supply uniqueName and the JSON-escaped Rego text in rule.policy. For plain-text create requests, supply the Rego policy as the entire body; the service derives uniqueName from the package name. The service extracts the definition's unique name and semantic version from the Rego package name, and its descriptive metadata, parameter schema, and applicability information from metadata. Microsoft-authored built-in definitions are read-only. Creating a definition doesn't activate it. To apply the policy, create a resourcePolicyAssignment that references a specific definition version and specifies parameter values, enabled status, and enforcement mode. For policy structure, metadata, parameters, and examples, see Author policies with Rego.
 // returns a *RequestInformation when successful
 func (m *ResourcePolicyDefinitionsRequestBuilder) ToPostRequestInformation(ctx context.Context, body ie233ee762e29b4ba6970aa2a2efce4b7fde11697ca9ea81099d0f8269309c1be.ResourcePolicyDefinitionable, requestConfiguration *ResourcePolicyDefinitionsRequestBuilderPostRequestConfiguration) (*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
 	requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.POST, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)

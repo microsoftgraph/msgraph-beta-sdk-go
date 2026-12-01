@@ -86,6 +86,16 @@ func (m *Snapshot) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896
 		}
 		return nil
 	}
+	res["servicePlan"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetEnumValue(ParseSnapshotTier)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetServicePlan(val.(*SnapshotTier))
+		}
+		return nil
+	}
 	res["totalChangedObjects"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetInt32Value()
 		if err != nil {
@@ -121,6 +131,19 @@ func (m *Snapshot) GetRecoveryPreviewJobs() []RecoveryPreviewJobable {
 	}
 	if val != nil {
 		return val.([]RecoveryPreviewJobable)
+	}
+	return nil
+}
+
+// GetServicePlan gets the servicePlan property value. The servicePlan property
+// returns a *SnapshotTier when successful
+func (m *Snapshot) GetServicePlan() *SnapshotTier {
+	val, err := m.GetBackingStore().Get("servicePlan")
+	if err != nil {
+		panic(err)
+	}
+	if val != nil {
+		return val.(*SnapshotTier)
 	}
 	return nil
 }
@@ -174,6 +197,13 @@ func (m *Snapshot) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c01
 			return err
 		}
 	}
+	if m.GetServicePlan() != nil {
+		cast := (*m.GetServicePlan()).String()
+		err = writer.WriteStringValue("servicePlan", &cast)
+		if err != nil {
+			return err
+		}
+	}
 	{
 		err = writer.WriteInt32Value("totalChangedObjects", m.GetTotalChangedObjects())
 		if err != nil {
@@ -207,6 +237,14 @@ func (m *Snapshot) SetRecoveryPreviewJobs(value []RecoveryPreviewJobable) {
 	}
 }
 
+// SetServicePlan sets the servicePlan property value. The servicePlan property
+func (m *Snapshot) SetServicePlan(value *SnapshotTier) {
+	err := m.GetBackingStore().Set("servicePlan", value)
+	if err != nil {
+		panic(err)
+	}
+}
+
 // SetTotalChangedObjects sets the totalChangedObjects property value. The total number of changed objects identified in this snapshot.
 func (m *Snapshot) SetTotalChangedObjects(value *int32) {
 	err := m.GetBackingStore().Set("totalChangedObjects", value)
@@ -221,9 +259,11 @@ type Snapshotable interface {
 	GetCreatedDateTime() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	GetRecoveryJobs() []RecoveryJobable
 	GetRecoveryPreviewJobs() []RecoveryPreviewJobable
+	GetServicePlan() *SnapshotTier
 	GetTotalChangedObjects() *int32
 	SetCreatedDateTime(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
 	SetRecoveryJobs(value []RecoveryJobable)
 	SetRecoveryPreviewJobs(value []RecoveryPreviewJobable)
+	SetServicePlan(value *SnapshotTier)
 	SetTotalChangedObjects(value *int32)
 }

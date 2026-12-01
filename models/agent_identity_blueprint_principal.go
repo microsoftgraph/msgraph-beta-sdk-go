@@ -108,7 +108,7 @@ func (m *AgentIdentityBlueprintPrincipal) GetFieldDeserializers() map[string]fun
 	return res
 }
 
-// GetLifecyclePolicyComplianceState gets the lifecyclePolicyComplianceState property value. The lifecyclePolicyComplianceState property
+// GetLifecyclePolicyComplianceState gets the lifecyclePolicyComplianceState property value. The current lifecycle policy compliance state of the agent identity blueprint principal. Read-only. Returned only on $select.
 // returns a *LifecyclePolicyComplianceState when successful
 func (m *AgentIdentityBlueprintPrincipal) GetLifecyclePolicyComplianceState() *LifecyclePolicyComplianceState {
 	val, err := m.GetBackingStore().Get("lifecyclePolicyComplianceState")
@@ -121,7 +121,7 @@ func (m *AgentIdentityBlueprintPrincipal) GetLifecyclePolicyComplianceState() *L
 	return nil
 }
 
-// GetLifecyclePolicyComplianceStateLastModifiedDateTime gets the lifecyclePolicyComplianceStateLastModifiedDateTime property value. The lifecyclePolicyComplianceStateLastModifiedDateTime property
+// GetLifecyclePolicyComplianceStateLastModifiedDateTime gets the lifecyclePolicyComplianceStateLastModifiedDateTime property value. The date and time when the lifecycle policy compliance state was last updated. Read-only. Returned only on $select.
 // returns a *Time when successful
 func (m *AgentIdentityBlueprintPrincipal) GetLifecyclePolicyComplianceStateLastModifiedDateTime() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time {
 	val, err := m.GetBackingStore().Get("lifecyclePolicyComplianceStateLastModifiedDateTime")
@@ -134,7 +134,7 @@ func (m *AgentIdentityBlueprintPrincipal) GetLifecyclePolicyComplianceStateLastM
 	return nil
 }
 
-// GetLifecyclePolicyComplianceStateReason gets the lifecyclePolicyComplianceStateReason property value. The lifecyclePolicyComplianceStateReason property
+// GetLifecyclePolicyComplianceStateReason gets the lifecyclePolicyComplianceStateReason property value. The reason for the current lifecycle policy compliance state. Read-only. Returned only on $select.
 // returns a *string when successful
 func (m *AgentIdentityBlueprintPrincipal) GetLifecyclePolicyComplianceStateReason() *string {
 	val, err := m.GetBackingStore().Get("lifecyclePolicyComplianceStateReason")
@@ -147,7 +147,7 @@ func (m *AgentIdentityBlueprintPrincipal) GetLifecyclePolicyComplianceStateReaso
 	return nil
 }
 
-// GetLifecyclePolicyNonComplianceDisablementDateTime gets the lifecyclePolicyNonComplianceDisablementDateTime property value. The lifecyclePolicyNonComplianceDisablementDateTime property
+// GetLifecyclePolicyNonComplianceDisablementDateTime gets the lifecyclePolicyNonComplianceDisablementDateTime property value. The date and time when the agent identity blueprint principal was disabled because it was noncompliant with a lifecycle policy. Nullable. Read-only. Returned only on $select.
 // returns a *Time when successful
 func (m *AgentIdentityBlueprintPrincipal) GetLifecyclePolicyNonComplianceDisablementDateTime() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time {
 	val, err := m.GetBackingStore().Get("lifecyclePolicyNonComplianceDisablementDateTime")
@@ -232,7 +232,7 @@ func (m *AgentIdentityBlueprintPrincipal) Serialize(writer i878a80d2330e89d26896
 	return nil
 }
 
-// SetLifecyclePolicyComplianceState sets the lifecyclePolicyComplianceState property value. The lifecyclePolicyComplianceState property
+// SetLifecyclePolicyComplianceState sets the lifecyclePolicyComplianceState property value. The current lifecycle policy compliance state of the agent identity blueprint principal. Read-only. Returned only on $select.
 func (m *AgentIdentityBlueprintPrincipal) SetLifecyclePolicyComplianceState(value *LifecyclePolicyComplianceState) {
 	err := m.GetBackingStore().Set("lifecyclePolicyComplianceState", value)
 	if err != nil {
@@ -240,7 +240,7 @@ func (m *AgentIdentityBlueprintPrincipal) SetLifecyclePolicyComplianceState(valu
 	}
 }
 
-// SetLifecyclePolicyComplianceStateLastModifiedDateTime sets the lifecyclePolicyComplianceStateLastModifiedDateTime property value. The lifecyclePolicyComplianceStateLastModifiedDateTime property
+// SetLifecyclePolicyComplianceStateLastModifiedDateTime sets the lifecyclePolicyComplianceStateLastModifiedDateTime property value. The date and time when the lifecycle policy compliance state was last updated. Read-only. Returned only on $select.
 func (m *AgentIdentityBlueprintPrincipal) SetLifecyclePolicyComplianceStateLastModifiedDateTime(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time) {
 	err := m.GetBackingStore().Set("lifecyclePolicyComplianceStateLastModifiedDateTime", value)
 	if err != nil {
@@ -248,7 +248,7 @@ func (m *AgentIdentityBlueprintPrincipal) SetLifecyclePolicyComplianceStateLastM
 	}
 }
 
-// SetLifecyclePolicyComplianceStateReason sets the lifecyclePolicyComplianceStateReason property value. The lifecyclePolicyComplianceStateReason property
+// SetLifecyclePolicyComplianceStateReason sets the lifecyclePolicyComplianceStateReason property value. The reason for the current lifecycle policy compliance state. Read-only. Returned only on $select.
 func (m *AgentIdentityBlueprintPrincipal) SetLifecyclePolicyComplianceStateReason(value *string) {
 	err := m.GetBackingStore().Set("lifecyclePolicyComplianceStateReason", value)
 	if err != nil {
@@ -256,7 +256,7 @@ func (m *AgentIdentityBlueprintPrincipal) SetLifecyclePolicyComplianceStateReaso
 	}
 }
 
-// SetLifecyclePolicyNonComplianceDisablementDateTime sets the lifecyclePolicyNonComplianceDisablementDateTime property value. The lifecyclePolicyNonComplianceDisablementDateTime property
+// SetLifecyclePolicyNonComplianceDisablementDateTime sets the lifecyclePolicyNonComplianceDisablementDateTime property value. The date and time when the agent identity blueprint principal was disabled because it was noncompliant with a lifecycle policy. Nullable. Read-only. Returned only on $select.
 func (m *AgentIdentityBlueprintPrincipal) SetLifecyclePolicyNonComplianceDisablementDateTime(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time) {
 	err := m.GetBackingStore().Set("lifecyclePolicyNonComplianceDisablementDateTime", value)
 	if err != nil {

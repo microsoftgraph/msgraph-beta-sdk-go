@@ -132,6 +132,18 @@ func (m *VirtualEndpointManagedLicensesRequestBuilder) Post(ctx context.Context,
 	return res.(ie233ee762e29b4ba6970aa2a2efce4b7fde11697ca9ea81099d0f8269309c1be.CloudPcManagedLicenseable), nil
 }
 
+// RetrieveManagedLicenseOperationWithOperationRequestId provides operations to call the retrieveManagedLicenseOperation method.
+// returns a *VirtualEndpointManagedLicensesRetrieveManagedLicenseOperationWithOperationRequestIdRequestBuilder when successful
+func (m *VirtualEndpointManagedLicensesRequestBuilder) RetrieveManagedLicenseOperationWithOperationRequestId(operationRequestId *string) *VirtualEndpointManagedLicensesRetrieveManagedLicenseOperationWithOperationRequestIdRequestBuilder {
+	return NewVirtualEndpointManagedLicensesRetrieveManagedLicenseOperationWithOperationRequestIdRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter, operationRequestId)
+}
+
+// SubmitManagedLicenseOperation provides operations to call the submitManagedLicenseOperation method.
+// returns a *VirtualEndpointManagedLicensesSubmitManagedLicenseOperationRequestBuilder when successful
+func (m *VirtualEndpointManagedLicensesRequestBuilder) SubmitManagedLicenseOperation() *VirtualEndpointManagedLicensesSubmitManagedLicenseOperationRequestBuilder {
+	return NewVirtualEndpointManagedLicensesSubmitManagedLicenseOperationRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+}
+
 // ToGetRequestInformation get information about cloudPcManagedLicense objects that the Cloud PC service manages directly.
 // returns a *RequestInformation when successful
 func (m *VirtualEndpointManagedLicensesRequestBuilder) ToGetRequestInformation(ctx context.Context, requestConfiguration *VirtualEndpointManagedLicensesRequestBuilderGetRequestConfiguration) (*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {

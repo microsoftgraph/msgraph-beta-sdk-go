@@ -81,6 +81,16 @@ func (m *RecoveryJobBase) GetFieldDeserializers() map[string]func(i878a80d2330e8
 		}
 		return nil
 	}
+	res["servicePlan"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetEnumValue(ParseSnapshotTier)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetServicePlan(val.(*SnapshotTier))
+		}
+		return nil
+	}
 	res["status"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetEnumValue(ParseRecoveryStatus)
 		if err != nil {
@@ -163,6 +173,19 @@ func (m *RecoveryJobBase) GetJobStartDateTime() *i336074805fc853987abe6f7fe3ad97
 	return nil
 }
 
+// GetServicePlan gets the servicePlan property value. The servicePlan property
+// returns a *SnapshotTier when successful
+func (m *RecoveryJobBase) GetServicePlan() *SnapshotTier {
+	val, err := m.GetBackingStore().Get("servicePlan")
+	if err != nil {
+		panic(err)
+	}
+	if val != nil {
+		return val.(*SnapshotTier)
+	}
+	return nil
+}
+
 // GetStatus gets the status property value. The status property
 // returns a *RecoveryStatus when successful
 func (m *RecoveryJobBase) GetStatus() *RecoveryStatus {
@@ -239,6 +262,13 @@ func (m *RecoveryJobBase) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0
 			return err
 		}
 	}
+	if m.GetServicePlan() != nil {
+		cast := (*m.GetServicePlan()).String()
+		err = writer.WriteStringValue("servicePlan", &cast)
+		if err != nil {
+			return err
+		}
+	}
 	if m.GetStatus() != nil {
 		cast := (*m.GetStatus()).String()
 		err = writer.WriteStringValue("status", &cast)
@@ -291,6 +321,14 @@ func (m *RecoveryJobBase) SetJobStartDateTime(value *i336074805fc853987abe6f7fe3
 	}
 }
 
+// SetServicePlan sets the servicePlan property value. The servicePlan property
+func (m *RecoveryJobBase) SetServicePlan(value *SnapshotTier) {
+	err := m.GetBackingStore().Set("servicePlan", value)
+	if err != nil {
+		panic(err)
+	}
+}
+
 // SetStatus sets the status property value. The status property
 func (m *RecoveryJobBase) SetStatus(value *RecoveryStatus) {
 	err := m.GetBackingStore().Set("status", value)
@@ -329,6 +367,7 @@ type RecoveryJobBaseable interface {
 	GetFilteringCriteria() RecoveryJobFilteringCriteriaBaseable
 	GetJobCompletionDateTime() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	GetJobStartDateTime() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
+	GetServicePlan() *SnapshotTier
 	GetStatus() *RecoveryStatus
 	GetTargetStateDateTime() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	GetTotalChangedLinksCalculated() *int32
@@ -336,6 +375,7 @@ type RecoveryJobBaseable interface {
 	SetFilteringCriteria(value RecoveryJobFilteringCriteriaBaseable)
 	SetJobCompletionDateTime(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
 	SetJobStartDateTime(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
+	SetServicePlan(value *SnapshotTier)
 	SetStatus(value *RecoveryStatus)
 	SetTargetStateDateTime(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
 	SetTotalChangedLinksCalculated(value *int32)

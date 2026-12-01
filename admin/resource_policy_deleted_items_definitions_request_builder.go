@@ -15,7 +15,7 @@ type ResourcePolicyDeletedItemsDefinitionsRequestBuilder struct {
 	i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.BaseRequestBuilder
 }
 
-// ResourcePolicyDeletedItemsDefinitionsRequestBuilderGetQueryParameters get definitions from admin
+// ResourcePolicyDeletedItemsDefinitionsRequestBuilderGetQueryParameters get the deleted resourcePolicyDefinition objects retained in the tenant.
 type ResourcePolicyDeletedItemsDefinitionsRequestBuilderGetQueryParameters struct {
 	// Include count of items
 	Count *bool "uriparametername:\"%24count\""
@@ -87,9 +87,12 @@ func (m *ResourcePolicyDeletedItemsDefinitionsRequestBuilder) Count() *ResourceP
 	return NewResourcePolicyDeletedItemsDefinitionsCountRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
 }
 
-// Get get definitions from admin
+// Get get the deleted resourcePolicyDefinition objects retained in the tenant.
 // returns a ResourcePolicyDefinitionCollectionResponseable when successful
 // returns a ODataError error when the service returns a 4XX or 5XX status code
+// [Find more info here]
+//
+// [Find more info here]: https://learn.microsoft.com/graph/api/resourcepolicydeletableroot-list-definitions?view=graph-rest-beta
 func (m *ResourcePolicyDeletedItemsDefinitionsRequestBuilder) Get(ctx context.Context, requestConfiguration *ResourcePolicyDeletedItemsDefinitionsRequestBuilderGetRequestConfiguration) (ie233ee762e29b4ba6970aa2a2efce4b7fde11697ca9ea81099d0f8269309c1be.ResourcePolicyDefinitionCollectionResponseable, error) {
 	requestInfo, err := m.ToGetRequestInformation(ctx, requestConfiguration)
 	if err != nil {
@@ -129,7 +132,7 @@ func (m *ResourcePolicyDeletedItemsDefinitionsRequestBuilder) Post(ctx context.C
 	return res.(ie233ee762e29b4ba6970aa2a2efce4b7fde11697ca9ea81099d0f8269309c1be.ResourcePolicyDefinitionable), nil
 }
 
-// ToGetRequestInformation get definitions from admin
+// ToGetRequestInformation get the deleted resourcePolicyDefinition objects retained in the tenant.
 // returns a *RequestInformation when successful
 func (m *ResourcePolicyDeletedItemsDefinitionsRequestBuilder) ToGetRequestInformation(ctx context.Context, requestConfiguration *ResourcePolicyDeletedItemsDefinitionsRequestBuilderGetRequestConfiguration) (*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
 	requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.GET, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)

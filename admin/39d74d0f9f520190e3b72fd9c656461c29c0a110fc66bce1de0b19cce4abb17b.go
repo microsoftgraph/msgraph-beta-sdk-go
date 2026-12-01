@@ -15,7 +15,7 @@ type ResourcePolicyBuiltInDefinitionsItemAssignmentsResourcePolicyAssignmentUniq
 	i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.BaseRequestBuilder
 }
 
-// ResourcePolicyBuiltInDefinitionsItemAssignmentsResourcePolicyAssignmentUniqueNameItemRequestBuilderGetQueryParameters get assignments from admin
+// ResourcePolicyBuiltInDefinitionsItemAssignmentsResourcePolicyAssignmentUniqueNameItemRequestBuilderGetQueryParameters the assignments for this definition. Read-only. Supports $expand.
 type ResourcePolicyBuiltInDefinitionsItemAssignmentsResourcePolicyAssignmentUniqueNameItemRequestBuilderGetQueryParameters struct {
 	// Expand related entities
 	Expand []string "uriparametername:\"%24expand\""
@@ -48,7 +48,7 @@ func NewResourcePolicyBuiltInDefinitionsItemAssignmentsResourcePolicyAssignmentU
 	return NewResourcePolicyBuiltInDefinitionsItemAssignmentsResourcePolicyAssignmentUniqueNameItemRequestBuilderInternal(urlParams, requestAdapter)
 }
 
-// Get get assignments from admin
+// Get the assignments for this definition. Read-only. Supports $expand.
 // returns a ResourcePolicyAssignmentable when successful
 // returns a ODataError error when the service returns a 4XX or 5XX status code
 func (m *ResourcePolicyBuiltInDefinitionsItemAssignmentsResourcePolicyAssignmentUniqueNameItemRequestBuilder) Get(ctx context.Context, requestConfiguration *ResourcePolicyBuiltInDefinitionsItemAssignmentsResourcePolicyAssignmentUniqueNameItemRequestBuilderGetRequestConfiguration) (ie233ee762e29b4ba6970aa2a2efce4b7fde11697ca9ea81099d0f8269309c1be.ResourcePolicyAssignmentable, error) {
@@ -69,7 +69,7 @@ func (m *ResourcePolicyBuiltInDefinitionsItemAssignmentsResourcePolicyAssignment
 	return res.(ie233ee762e29b4ba6970aa2a2efce4b7fde11697ca9ea81099d0f8269309c1be.ResourcePolicyAssignmentable), nil
 }
 
-// ToGetRequestInformation get assignments from admin
+// ToGetRequestInformation the assignments for this definition. Read-only. Supports $expand.
 // returns a *RequestInformation when successful
 func (m *ResourcePolicyBuiltInDefinitionsItemAssignmentsResourcePolicyAssignmentUniqueNameItemRequestBuilder) ToGetRequestInformation(ctx context.Context, requestConfiguration *ResourcePolicyBuiltInDefinitionsItemAssignmentsResourcePolicyAssignmentUniqueNameItemRequestBuilderGetRequestConfiguration) (*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
 	requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.GET, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)

@@ -15,7 +15,7 @@ type SharesItemPrinterRequestBuilder struct {
 	i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.BaseRequestBuilder
 }
 
-// SharesItemPrinterRequestBuilderGetQueryParameters the printer that this printer share is related to.
+// SharesItemPrinterRequestBuilderGetQueryParameters the printer associated with this printer share.
 type SharesItemPrinterRequestBuilderGetQueryParameters struct {
 	// Expand related entities
 	Expand []string "uriparametername:\"%24expand\""
@@ -48,7 +48,7 @@ func NewSharesItemPrinterRequestBuilder(rawUrl string, requestAdapter i2ae4187f7
 	return NewSharesItemPrinterRequestBuilderInternal(urlParams, requestAdapter)
 }
 
-// Get the printer that this printer share is related to.
+// Get the printer associated with this printer share.
 // returns a Printerable when successful
 // returns a ODataError error when the service returns a 4XX or 5XX status code
 func (m *SharesItemPrinterRequestBuilder) Get(ctx context.Context, requestConfiguration *SharesItemPrinterRequestBuilderGetRequestConfiguration) (ie233ee762e29b4ba6970aa2a2efce4b7fde11697ca9ea81099d0f8269309c1be.Printerable, error) {
@@ -69,7 +69,7 @@ func (m *SharesItemPrinterRequestBuilder) Get(ctx context.Context, requestConfig
 	return res.(ie233ee762e29b4ba6970aa2a2efce4b7fde11697ca9ea81099d0f8269309c1be.Printerable), nil
 }
 
-// ToGetRequestInformation the printer that this printer share is related to.
+// ToGetRequestInformation the printer associated with this printer share.
 // returns a *RequestInformation when successful
 func (m *SharesItemPrinterRequestBuilder) ToGetRequestInformation(ctx context.Context, requestConfiguration *SharesItemPrinterRequestBuilderGetRequestConfiguration) (*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
 	requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.GET, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)

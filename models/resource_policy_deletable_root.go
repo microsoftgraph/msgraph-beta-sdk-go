@@ -25,7 +25,7 @@ func CreateResourcePolicyDeletableRootFromDiscriminatorValue(parseNode i878a80d2
 	return NewResourcePolicyDeletableRoot(), nil
 }
 
-// GetAssignments gets the assignments property value. The assignments property
+// GetAssignments gets the assignments property value. The deleted assignments retained for 30 days, during which they can be restored.
 // returns a []ResourcePolicyAssignmentable when successful
 func (m *ResourcePolicyDeletableRoot) GetAssignments() []ResourcePolicyAssignmentable {
 	val, err := m.GetBackingStore().Get("assignments")
@@ -38,7 +38,7 @@ func (m *ResourcePolicyDeletableRoot) GetAssignments() []ResourcePolicyAssignmen
 	return nil
 }
 
-// GetDefinitions gets the definitions property value. The definitions property
+// GetDefinitions gets the definitions property value. The deleted definitions retained for 30 days, during which they can be restored.
 // returns a []ResourcePolicyDefinitionable when successful
 func (m *ResourcePolicyDeletableRoot) GetDefinitions() []ResourcePolicyDefinitionable {
 	val, err := m.GetBackingStore().Get("definitions")
@@ -123,7 +123,7 @@ func (m *ResourcePolicyDeletableRoot) Serialize(writer i878a80d2330e89d26896388a
 	return nil
 }
 
-// SetAssignments sets the assignments property value. The assignments property
+// SetAssignments sets the assignments property value. The deleted assignments retained for 30 days, during which they can be restored.
 func (m *ResourcePolicyDeletableRoot) SetAssignments(value []ResourcePolicyAssignmentable) {
 	err := m.GetBackingStore().Set("assignments", value)
 	if err != nil {
@@ -131,7 +131,7 @@ func (m *ResourcePolicyDeletableRoot) SetAssignments(value []ResourcePolicyAssig
 	}
 }
 
-// SetDefinitions sets the definitions property value. The definitions property
+// SetDefinitions sets the definitions property value. The deleted definitions retained for 30 days, during which they can be restored.
 func (m *ResourcePolicyDeletableRoot) SetDefinitions(value []ResourcePolicyDefinitionable) {
 	err := m.GetBackingStore().Set("definitions", value)
 	if err != nil {

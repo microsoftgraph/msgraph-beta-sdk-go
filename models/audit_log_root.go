@@ -302,7 +302,7 @@ func (m *AuditLogRoot) GetProvisioning() []ProvisioningObjectSummaryable {
 	return nil
 }
 
-// GetResourcePolicy gets the resourcePolicy property value. The resourcePolicy property
+// GetResourcePolicy gets the resourcePolicy property value. Represents Entra Resource Policy evaluation audit events for Microsoft Graph requests. Read-only.
 // returns a []ResourcePolicyEvaluationEventable when successful
 func (m *AuditLogRoot) GetResourcePolicy() []ResourcePolicyEvaluationEventable {
 	val, err := m.GetBackingStore().Get("resourcePolicy")
@@ -565,7 +565,7 @@ func (m *AuditLogRoot) SetProvisioning(value []ProvisioningObjectSummaryable) {
 	}
 }
 
-// SetResourcePolicy sets the resourcePolicy property value. The resourcePolicy property
+// SetResourcePolicy sets the resourcePolicy property value. Represents Entra Resource Policy evaluation audit events for Microsoft Graph requests. Read-only.
 func (m *AuditLogRoot) SetResourcePolicy(value []ResourcePolicyEvaluationEventable) {
 	err := m.GetBackingStore().Set("resourcePolicy", value)
 	if err != nil {
