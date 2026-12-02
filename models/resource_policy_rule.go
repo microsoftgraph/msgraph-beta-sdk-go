@@ -41,7 +41,7 @@ func (m *ResourcePolicyRule) GetAdditionalData() map[string]any {
 	return val.(map[string]any)
 }
 
-// GetAppliesTo gets the appliesTo property value. The appliesTo property
+// GetAppliesTo gets the appliesTo property value. The resource or action and operations that the policy applies to, extracted from the Rego policy's metadata.selector. Read-only.
 // returns a PolicyAppliesToable when successful
 func (m *ResourcePolicyRule) GetAppliesTo() PolicyAppliesToable {
 	val, err := m.GetBackingStore().Get("appliesTo")
@@ -110,7 +110,7 @@ func (m *ResourcePolicyRule) GetOdataType() *string {
 	return nil
 }
 
-// GetPolicy gets the policy property value. The policy property
+// GetPolicy gets the policy property value. The Rego policy, represented as a JSON-escaped string in JSON requests and responses. Its package name supplies the definition's unique name and version.
 // returns a *string when successful
 func (m *ResourcePolicyRule) GetPolicy() *string {
 	val, err := m.GetBackingStore().Get("policy")
@@ -154,7 +154,7 @@ func (m *ResourcePolicyRule) SetAdditionalData(value map[string]any) {
 	}
 }
 
-// SetAppliesTo sets the appliesTo property value. The appliesTo property
+// SetAppliesTo sets the appliesTo property value. The resource or action and operations that the policy applies to, extracted from the Rego policy's metadata.selector. Read-only.
 func (m *ResourcePolicyRule) SetAppliesTo(value PolicyAppliesToable) {
 	err := m.GetBackingStore().Set("appliesTo", value)
 	if err != nil {
@@ -175,7 +175,7 @@ func (m *ResourcePolicyRule) SetOdataType(value *string) {
 	}
 }
 
-// SetPolicy sets the policy property value. The policy property
+// SetPolicy sets the policy property value. The Rego policy, represented as a JSON-escaped string in JSON requests and responses. Its package name supplies the definition's unique name and version.
 func (m *ResourcePolicyRule) SetPolicy(value *string) {
 	err := m.GetBackingStore().Set("policy", value)
 	if err != nil {

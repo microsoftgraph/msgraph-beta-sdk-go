@@ -29,10 +29,23 @@ func CreateAgentIdentityFromDiscriminatorValue(parseNode i878a80d2330e89d2689638
 	return NewAgentIdentity(), nil
 }
 
-// GetAgentIdentityBlueprintId gets the agentIdentityBlueprintId property value. The appId of the agent identity blueprint that defines the configuration for this agent identity.
+// GetAgentIdentityBlueprintId gets the agentIdentityBlueprintId property value. The appId of the agent identity blueprint that defines the configuration for this agent identity. For a CIMD-backed identity, this value is derived from the CIMD URL; creating the identity doesn't create a separate agent identity blueprint object.
 // returns a *string when successful
 func (m *AgentIdentity) GetAgentIdentityBlueprintId() *string {
 	val, err := m.GetBackingStore().Get("agentIdentityBlueprintId")
+	if err != nil {
+		panic(err)
+	}
+	if val != nil {
+		return val.(*string)
+	}
+	return nil
+}
+
+// GetClientIdMetadataDocumentUrl gets the clientIdMetadataDocumentUrl property value. The canonical HTTPS URL of the client ID metadata document (CIMD) that identifies this agent identity. Set when creating a CIMD-backed agent identity; can't be changed afterward. The URL must be absolute, include a host and a path with no . or .. segments, and contain no user information, query, or fragment. An explicit port is allowed and preserved; URLs that differ only by an explicit port are distinct. Microsoft Entra ID validates and canonicalizes the URL but doesn't retrieve the document. Supports $filter (eq) with $count=true and the ConsistencyLevel header set to eventual.
+// returns a *string when successful
+func (m *AgentIdentity) GetClientIdMetadataDocumentUrl() *string {
+	val, err := m.GetBackingStore().Get("clientIdMetadataDocumentUrl")
 	if err != nil {
 		panic(err)
 	}
@@ -82,6 +95,16 @@ func (m *AgentIdentity) GetFieldDeserializers() map[string]func(i878a80d2330e89d
 		}
 		return nil
 	}
+	res["clientIdMetadataDocumentUrl"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetStringValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetClientIdMetadataDocumentUrl(val)
+		}
+		return nil
+	}
 	res["communicationConfiguration"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetObjectValue(CreateAgentCommunicationConfigurationFromDiscriminatorValue)
 		if err != nil {
@@ -99,6 +122,16 @@ func (m *AgentIdentity) GetFieldDeserializers() map[string]func(i878a80d2330e89d
 		}
 		if val != nil {
 			m.SetCreatedDateTime(val)
+		}
+		return nil
+	}
+	res["hasClientIdMetadataDocument"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetBoolValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetHasClientIdMetadataDocument(val)
 		}
 		return nil
 	}
@@ -131,6 +164,16 @@ func (m *AgentIdentity) GetFieldDeserializers() map[string]func(i878a80d2330e89d
 				}
 			}
 			m.SetInheritedOauth2PermissionGrants(res)
+		}
+		return nil
+	}
+	res["instanceMode"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetEnumValue(ParseInstanceMode)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetInstanceMode(val.(*InstanceMode))
 		}
 		return nil
 	}
@@ -209,6 +252,19 @@ func (m *AgentIdentity) GetFieldDeserializers() map[string]func(i878a80d2330e89d
 	return res
 }
 
+// GetHasClientIdMetadataDocument gets the hasClientIdMetadataDocument property value. true if this agent identity is backed by a client ID metadata document (CIMD); otherwise, false. Read-only. Not nullable. If the service returns null, Microsoft Graph returns false. Supports $filter (eq) with $count=true and the ConsistencyLevel header set to eventual.
+// returns a *bool when successful
+func (m *AgentIdentity) GetHasClientIdMetadataDocument() *bool {
+	val, err := m.GetBackingStore().Get("hasClientIdMetadataDocument")
+	if err != nil {
+		panic(err)
+	}
+	if val != nil {
+		return val.(*bool)
+	}
+	return nil
+}
+
 // GetInheritedAppRoleAssignments gets the inheritedAppRoleAssignments property value. Application role assignments that this agent identity inherits from its parent Agent Identity Blueprint service principal. Read-only. Nullable.
 // returns a []AppRoleAssignmentable when successful
 func (m *AgentIdentity) GetInheritedAppRoleAssignments() []AppRoleAssignmentable {
@@ -235,7 +291,20 @@ func (m *AgentIdentity) GetInheritedOauth2PermissionGrants() []OAuth2PermissionG
 	return nil
 }
 
-// GetLifecyclePolicyComplianceState gets the lifecyclePolicyComplianceState property value. The lifecyclePolicyComplianceState property
+// GetInstanceMode gets the instanceMode property value. The instanceMode property
+// returns a *InstanceMode when successful
+func (m *AgentIdentity) GetInstanceMode() *InstanceMode {
+	val, err := m.GetBackingStore().Get("instanceMode")
+	if err != nil {
+		panic(err)
+	}
+	if val != nil {
+		return val.(*InstanceMode)
+	}
+	return nil
+}
+
+// GetLifecyclePolicyComplianceState gets the lifecyclePolicyComplianceState property value. The current lifecycle policy compliance state of the agent identity. Read-only. Returned only on $select.
 // returns a *LifecyclePolicyComplianceState when successful
 func (m *AgentIdentity) GetLifecyclePolicyComplianceState() *LifecyclePolicyComplianceState {
 	val, err := m.GetBackingStore().Get("lifecyclePolicyComplianceState")
@@ -248,7 +317,7 @@ func (m *AgentIdentity) GetLifecyclePolicyComplianceState() *LifecyclePolicyComp
 	return nil
 }
 
-// GetLifecyclePolicyComplianceStateLastModifiedDateTime gets the lifecyclePolicyComplianceStateLastModifiedDateTime property value. The lifecyclePolicyComplianceStateLastModifiedDateTime property
+// GetLifecyclePolicyComplianceStateLastModifiedDateTime gets the lifecyclePolicyComplianceStateLastModifiedDateTime property value. The date and time when the lifecycle policy compliance state was last updated. Read-only. Returned only on $select.
 // returns a *Time when successful
 func (m *AgentIdentity) GetLifecyclePolicyComplianceStateLastModifiedDateTime() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time {
 	val, err := m.GetBackingStore().Get("lifecyclePolicyComplianceStateLastModifiedDateTime")
@@ -261,7 +330,7 @@ func (m *AgentIdentity) GetLifecyclePolicyComplianceStateLastModifiedDateTime() 
 	return nil
 }
 
-// GetLifecyclePolicyComplianceStateReason gets the lifecyclePolicyComplianceStateReason property value. The lifecyclePolicyComplianceStateReason property
+// GetLifecyclePolicyComplianceStateReason gets the lifecyclePolicyComplianceStateReason property value. The reason for the current lifecycle policy compliance state. Read-only. Returned only on $select.
 // returns a *string when successful
 func (m *AgentIdentity) GetLifecyclePolicyComplianceStateReason() *string {
 	val, err := m.GetBackingStore().Get("lifecyclePolicyComplianceStateReason")
@@ -274,7 +343,7 @@ func (m *AgentIdentity) GetLifecyclePolicyComplianceStateReason() *string {
 	return nil
 }
 
-// GetLifecyclePolicyNonComplianceDisablementDateTime gets the lifecyclePolicyNonComplianceDisablementDateTime property value. The lifecyclePolicyNonComplianceDisablementDateTime property
+// GetLifecyclePolicyNonComplianceDisablementDateTime gets the lifecyclePolicyNonComplianceDisablementDateTime property value. The date and time when the agent identity was disabled because it was noncompliant with a lifecycle policy. Nullable. Read-only. Returned only on $select.
 // returns a *Time when successful
 func (m *AgentIdentity) GetLifecyclePolicyNonComplianceDisablementDateTime() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time {
 	val, err := m.GetBackingStore().Get("lifecyclePolicyNonComplianceDisablementDateTime")
@@ -326,6 +395,12 @@ func (m *AgentIdentity) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0
 		}
 	}
 	{
+		err = writer.WriteStringValue("clientIdMetadataDocumentUrl", m.GetClientIdMetadataDocumentUrl())
+		if err != nil {
+			return err
+		}
+	}
+	{
 		err = writer.WriteObjectValue("communicationConfiguration", m.GetCommunicationConfiguration())
 		if err != nil {
 			return err
@@ -357,6 +432,13 @@ func (m *AgentIdentity) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0
 			}
 		}
 		err = writer.WriteCollectionOfObjectValues("inheritedOauth2PermissionGrants", cast)
+		if err != nil {
+			return err
+		}
+	}
+	if m.GetInstanceMode() != nil {
+		cast := (*m.GetInstanceMode()).String()
+		err = writer.WriteStringValue("instanceMode", &cast)
 		if err != nil {
 			return err
 		}
@@ -401,9 +483,17 @@ func (m *AgentIdentity) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0
 	return nil
 }
 
-// SetAgentIdentityBlueprintId sets the agentIdentityBlueprintId property value. The appId of the agent identity blueprint that defines the configuration for this agent identity.
+// SetAgentIdentityBlueprintId sets the agentIdentityBlueprintId property value. The appId of the agent identity blueprint that defines the configuration for this agent identity. For a CIMD-backed identity, this value is derived from the CIMD URL; creating the identity doesn't create a separate agent identity blueprint object.
 func (m *AgentIdentity) SetAgentIdentityBlueprintId(value *string) {
 	err := m.GetBackingStore().Set("agentIdentityBlueprintId", value)
+	if err != nil {
+		panic(err)
+	}
+}
+
+// SetClientIdMetadataDocumentUrl sets the clientIdMetadataDocumentUrl property value. The canonical HTTPS URL of the client ID metadata document (CIMD) that identifies this agent identity. Set when creating a CIMD-backed agent identity; can't be changed afterward. The URL must be absolute, include a host and a path with no . or .. segments, and contain no user information, query, or fragment. An explicit port is allowed and preserved; URLs that differ only by an explicit port are distinct. Microsoft Entra ID validates and canonicalizes the URL but doesn't retrieve the document. Supports $filter (eq) with $count=true and the ConsistencyLevel header set to eventual.
+func (m *AgentIdentity) SetClientIdMetadataDocumentUrl(value *string) {
+	err := m.GetBackingStore().Set("clientIdMetadataDocumentUrl", value)
 	if err != nil {
 		panic(err)
 	}
@@ -425,6 +515,14 @@ func (m *AgentIdentity) SetCreatedDateTime(value *i336074805fc853987abe6f7fe3ad9
 	}
 }
 
+// SetHasClientIdMetadataDocument sets the hasClientIdMetadataDocument property value. true if this agent identity is backed by a client ID metadata document (CIMD); otherwise, false. Read-only. Not nullable. If the service returns null, Microsoft Graph returns false. Supports $filter (eq) with $count=true and the ConsistencyLevel header set to eventual.
+func (m *AgentIdentity) SetHasClientIdMetadataDocument(value *bool) {
+	err := m.GetBackingStore().Set("hasClientIdMetadataDocument", value)
+	if err != nil {
+		panic(err)
+	}
+}
+
 // SetInheritedAppRoleAssignments sets the inheritedAppRoleAssignments property value. Application role assignments that this agent identity inherits from its parent Agent Identity Blueprint service principal. Read-only. Nullable.
 func (m *AgentIdentity) SetInheritedAppRoleAssignments(value []AppRoleAssignmentable) {
 	err := m.GetBackingStore().Set("inheritedAppRoleAssignments", value)
@@ -441,7 +539,15 @@ func (m *AgentIdentity) SetInheritedOauth2PermissionGrants(value []OAuth2Permiss
 	}
 }
 
-// SetLifecyclePolicyComplianceState sets the lifecyclePolicyComplianceState property value. The lifecyclePolicyComplianceState property
+// SetInstanceMode sets the instanceMode property value. The instanceMode property
+func (m *AgentIdentity) SetInstanceMode(value *InstanceMode) {
+	err := m.GetBackingStore().Set("instanceMode", value)
+	if err != nil {
+		panic(err)
+	}
+}
+
+// SetLifecyclePolicyComplianceState sets the lifecyclePolicyComplianceState property value. The current lifecycle policy compliance state of the agent identity. Read-only. Returned only on $select.
 func (m *AgentIdentity) SetLifecyclePolicyComplianceState(value *LifecyclePolicyComplianceState) {
 	err := m.GetBackingStore().Set("lifecyclePolicyComplianceState", value)
 	if err != nil {
@@ -449,7 +555,7 @@ func (m *AgentIdentity) SetLifecyclePolicyComplianceState(value *LifecyclePolicy
 	}
 }
 
-// SetLifecyclePolicyComplianceStateLastModifiedDateTime sets the lifecyclePolicyComplianceStateLastModifiedDateTime property value. The lifecyclePolicyComplianceStateLastModifiedDateTime property
+// SetLifecyclePolicyComplianceStateLastModifiedDateTime sets the lifecyclePolicyComplianceStateLastModifiedDateTime property value. The date and time when the lifecycle policy compliance state was last updated. Read-only. Returned only on $select.
 func (m *AgentIdentity) SetLifecyclePolicyComplianceStateLastModifiedDateTime(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time) {
 	err := m.GetBackingStore().Set("lifecyclePolicyComplianceStateLastModifiedDateTime", value)
 	if err != nil {
@@ -457,7 +563,7 @@ func (m *AgentIdentity) SetLifecyclePolicyComplianceStateLastModifiedDateTime(va
 	}
 }
 
-// SetLifecyclePolicyComplianceStateReason sets the lifecyclePolicyComplianceStateReason property value. The lifecyclePolicyComplianceStateReason property
+// SetLifecyclePolicyComplianceStateReason sets the lifecyclePolicyComplianceStateReason property value. The reason for the current lifecycle policy compliance state. Read-only. Returned only on $select.
 func (m *AgentIdentity) SetLifecyclePolicyComplianceStateReason(value *string) {
 	err := m.GetBackingStore().Set("lifecyclePolicyComplianceStateReason", value)
 	if err != nil {
@@ -465,7 +571,7 @@ func (m *AgentIdentity) SetLifecyclePolicyComplianceStateReason(value *string) {
 	}
 }
 
-// SetLifecyclePolicyNonComplianceDisablementDateTime sets the lifecyclePolicyNonComplianceDisablementDateTime property value. The lifecyclePolicyNonComplianceDisablementDateTime property
+// SetLifecyclePolicyNonComplianceDisablementDateTime sets the lifecyclePolicyNonComplianceDisablementDateTime property value. The date and time when the agent identity was disabled because it was noncompliant with a lifecycle policy. Nullable. Read-only. Returned only on $select.
 func (m *AgentIdentity) SetLifecyclePolicyNonComplianceDisablementDateTime(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time) {
 	err := m.GetBackingStore().Set("lifecyclePolicyNonComplianceDisablementDateTime", value)
 	if err != nil {
@@ -493,10 +599,13 @@ type AgentIdentityable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
 	ServicePrincipalable
 	GetAgentIdentityBlueprintId() *string
+	GetClientIdMetadataDocumentUrl() *string
 	GetCommunicationConfiguration() AgentCommunicationConfigurationable
 	GetCreatedDateTime() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
+	GetHasClientIdMetadataDocument() *bool
 	GetInheritedAppRoleAssignments() []AppRoleAssignmentable
 	GetInheritedOauth2PermissionGrants() []OAuth2PermissionGrantable
+	GetInstanceMode() *InstanceMode
 	GetLifecyclePolicyComplianceState() *LifecyclePolicyComplianceState
 	GetLifecyclePolicyComplianceStateLastModifiedDateTime() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	GetLifecyclePolicyComplianceStateReason() *string
@@ -504,10 +613,13 @@ type AgentIdentityable interface {
 	GetManagerApplications() []i561e97a8befe7661a44c8f54600992b4207a3a0cf6770e5559949bc276de2e22.UUID
 	GetSponsors() []DirectoryObjectable
 	SetAgentIdentityBlueprintId(value *string)
+	SetClientIdMetadataDocumentUrl(value *string)
 	SetCommunicationConfiguration(value AgentCommunicationConfigurationable)
 	SetCreatedDateTime(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
+	SetHasClientIdMetadataDocument(value *bool)
 	SetInheritedAppRoleAssignments(value []AppRoleAssignmentable)
 	SetInheritedOauth2PermissionGrants(value []OAuth2PermissionGrantable)
+	SetInstanceMode(value *InstanceMode)
 	SetLifecyclePolicyComplianceState(value *LifecyclePolicyComplianceState)
 	SetLifecyclePolicyComplianceStateLastModifiedDateTime(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
 	SetLifecyclePolicyComplianceStateReason(value *string)

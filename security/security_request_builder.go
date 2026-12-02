@@ -167,6 +167,12 @@ func (m *SecurityRequestBuilder) HostSecurityProfiles() *HostSecurityProfilesReq
 	return NewHostSecurityProfilesRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
 }
 
+// HuntingSavedFunctions provides operations to manage the huntingSavedFunctions property of the microsoft.graph.security entity.
+// returns a *HuntingSavedFunctionsRequestBuilder when successful
+func (m *SecurityRequestBuilder) HuntingSavedFunctions() *HuntingSavedFunctionsRequestBuilder {
+	return NewHuntingSavedFunctionsRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+}
+
 // Identities provides operations to manage the identities property of the microsoft.graph.security entity.
 // returns a *IdentitiesRequestBuilder when successful
 func (m *SecurityRequestBuilder) Identities() *IdentitiesRequestBuilder {

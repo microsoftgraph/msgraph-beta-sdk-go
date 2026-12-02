@@ -110,7 +110,7 @@ func (m *CloudPcUserSettingsPersistenceConfiguration) GetUserSettingsPersistence
 	return nil
 }
 
-// GetUserSettingsPersistenceStorageSizeCategory gets the userSettingsPersistenceStorageSizeCategory property value. Indicates the storage size for persisting user application settings. The possible values are: fourGB, eightGB, sixteenGB, thirtyTwoGB, sixtyFourGB, unknownFutureValue. The default value is fourGB.
+// GetUserSettingsPersistenceStorageSizeCategory gets the userSettingsPersistenceStorageSizeCategory property value. Indicates the storage size for persisting user application settings. The possible values are: fourGB, eightGB, sixteenGB, thirtyTwoGB, sixtyFourGB, unknownFutureValue. The default value is fourGB. This property is deprecated. After December 11, 2026, don't set the storage size through the userSettingsPersistenceConfiguration property of cloudPcProvisioningPolicy. Instead, update the userSettingsPersistenceDetail relationship of cloudPcProvisioningPolicyAssignment, and set the allocatedStorageSizeCategory property of cloudPcStorageConfiguration.
 // returns a *CloudPcUserSettingsPersistenceStorageSizeCategory when successful
 func (m *CloudPcUserSettingsPersistenceConfiguration) GetUserSettingsPersistenceStorageSizeCategory() *CloudPcUserSettingsPersistenceStorageSizeCategory {
 	val, err := m.GetBackingStore().Get("userSettingsPersistenceStorageSizeCategory")
@@ -182,7 +182,7 @@ func (m *CloudPcUserSettingsPersistenceConfiguration) SetUserSettingsPersistence
 	}
 }
 
-// SetUserSettingsPersistenceStorageSizeCategory sets the userSettingsPersistenceStorageSizeCategory property value. Indicates the storage size for persisting user application settings. The possible values are: fourGB, eightGB, sixteenGB, thirtyTwoGB, sixtyFourGB, unknownFutureValue. The default value is fourGB.
+// SetUserSettingsPersistenceStorageSizeCategory sets the userSettingsPersistenceStorageSizeCategory property value. Indicates the storage size for persisting user application settings. The possible values are: fourGB, eightGB, sixteenGB, thirtyTwoGB, sixtyFourGB, unknownFutureValue. The default value is fourGB. This property is deprecated. After December 11, 2026, don't set the storage size through the userSettingsPersistenceConfiguration property of cloudPcProvisioningPolicy. Instead, update the userSettingsPersistenceDetail relationship of cloudPcProvisioningPolicyAssignment, and set the allocatedStorageSizeCategory property of cloudPcStorageConfiguration.
 func (m *CloudPcUserSettingsPersistenceConfiguration) SetUserSettingsPersistenceStorageSizeCategory(value *CloudPcUserSettingsPersistenceStorageSizeCategory) {
 	err := m.GetBackingStore().Set("userSettingsPersistenceStorageSizeCategory", value)
 	if err != nil {

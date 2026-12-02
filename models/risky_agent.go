@@ -89,6 +89,19 @@ func (m *RiskyAgent) GetAgentPlatform() *string {
 	return nil
 }
 
+// GetAgentTypeId gets the agentTypeId property value. The agentTypeId property
+// returns a *string when successful
+func (m *RiskyAgent) GetAgentTypeId() *string {
+	val, err := m.GetBackingStore().Get("agentTypeId")
+	if err != nil {
+		panic(err)
+	}
+	if val != nil {
+		return val.(*string)
+	}
+	return nil
+}
+
 // GetAssociatedUserId gets the associatedUserId property value. The associatedUserId property
 // returns a *string when successful
 func (m *RiskyAgent) GetAssociatedUserId() *string {
@@ -185,6 +198,16 @@ func (m *RiskyAgent) GetFieldDeserializers() map[string]func(i878a80d2330e89d268
 		}
 		if val != nil {
 			m.SetAgentPlatform(val)
+		}
+		return nil
+	}
+	res["agentTypeId"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetStringValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetAgentTypeId(val)
 		}
 		return nil
 	}
@@ -525,6 +548,12 @@ func (m *RiskyAgent) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c
 		}
 	}
 	{
+		err = writer.WriteStringValue("agentTypeId", m.GetAgentTypeId())
+		if err != nil {
+			return err
+		}
+	}
+	{
 		err = writer.WriteStringValue("associatedUserId", m.GetAssociatedUserId())
 		if err != nil {
 			return err
@@ -646,6 +675,14 @@ func (m *RiskyAgent) SetAgentDisplayName(value *string) {
 // SetAgentPlatform sets the agentPlatform property value. The agentPlatform property
 func (m *RiskyAgent) SetAgentPlatform(value *string) {
 	err := m.GetBackingStore().Set("agentPlatform", value)
+	if err != nil {
+		panic(err)
+	}
+}
+
+// SetAgentTypeId sets the agentTypeId property value. The agentTypeId property
+func (m *RiskyAgent) SetAgentTypeId(value *string) {
+	err := m.GetBackingStore().Set("agentTypeId", value)
 	if err != nil {
 		panic(err)
 	}
@@ -785,6 +822,7 @@ type RiskyAgentable interface {
 	GetAdditionalInfo() *string
 	GetAgentDisplayName() *string
 	GetAgentPlatform() *string
+	GetAgentTypeId() *string
 	GetAssociatedUserId() *string
 	GetBlastRadiusRisk() BlastRadiusRiskable
 	GetBlueprintId() *string
@@ -804,6 +842,7 @@ type RiskyAgentable interface {
 	SetAdditionalInfo(value *string)
 	SetAgentDisplayName(value *string)
 	SetAgentPlatform(value *string)
+	SetAgentTypeId(value *string)
 	SetAssociatedUserId(value *string)
 	SetBlastRadiusRisk(value BlastRadiusRiskable)
 	SetBlueprintId(value *string)

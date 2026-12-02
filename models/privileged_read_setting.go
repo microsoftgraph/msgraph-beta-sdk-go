@@ -41,7 +41,7 @@ func (m *PrivilegedReadSetting) GetAdditionalData() map[string]any {
 	return val.(map[string]any)
 }
 
-// GetAppId gets the appId property value. The appId property
+// GetAppId gets the appId property value. The customer-owned application's client ID used for fetchAsPolicy() calls. Setting this value activates privileged reads for the tenant. When absent or null, privileged reads are disabled and fetchAsPolicy() fails with HTTP 403.
 // returns a *string when successful
 func (m *PrivilegedReadSetting) GetAppId() *string {
 	val, err := m.GetBackingStore().Get("appId")
@@ -131,7 +131,7 @@ func (m *PrivilegedReadSetting) SetAdditionalData(value map[string]any) {
 	}
 }
 
-// SetAppId sets the appId property value. The appId property
+// SetAppId sets the appId property value. The customer-owned application's client ID used for fetchAsPolicy() calls. Setting this value activates privileged reads for the tenant. When absent or null, privileged reads are disabled and fetchAsPolicy() fails with HTTP 403.
 func (m *PrivilegedReadSetting) SetAppId(value *string) {
 	err := m.GetBackingStore().Set("appId", value)
 	if err != nil {

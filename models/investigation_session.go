@@ -142,22 +142,6 @@ func (m *InvestigationSession) GetFieldDeserializers() map[string]func(i878a80d2
 		}
 		return nil
 	}
-	res["messages"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetCollectionOfObjectValues(CreateInvestigationMessageFromDiscriminatorValue)
-		if err != nil {
-			return err
-		}
-		if val != nil {
-			res := make([]InvestigationMessageable, len(val))
-			for i, v := range val {
-				if v != nil {
-					res[i] = v.(InvestigationMessageable)
-				}
-			}
-			m.SetMessages(res)
-		}
-		return nil
-	}
 	res["outputs"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetCollectionOfObjectValues(CreateInvestigationOutputFromDiscriminatorValue)
 		if err != nil {
@@ -262,19 +246,6 @@ func (m *InvestigationSession) GetLastModifiedDateTime() *i336074805fc853987abe6
 	return nil
 }
 
-// GetMessages gets the messages property value. Read-only aggregate references to the same investigation messages contained by this session's agent runs. id maps backend messageId and is unique across the session; the canonical identity belongs to the owning run. The provider preserves owning-run authorization, list/keyed GET with $select and server-driven paging. No direct or deep insert; this schema requirement does not attest runtime implementation.
-// returns a []InvestigationMessageable when successful
-func (m *InvestigationSession) GetMessages() []InvestigationMessageable {
-	val, err := m.GetBackingStore().Get("messages")
-	if err != nil {
-		panic(err)
-	}
-	if val != nil {
-		return val.([]InvestigationMessageable)
-	}
-	return nil
-}
-
 // GetOutputs gets the outputs property value. The read-only stored-file outputs owned by this session. Supports list and keyed GET with $select, server-driven paging, and authenticated content downloads.
 // returns a []InvestigationOutputable when successful
 func (m *InvestigationSession) GetOutputs() []InvestigationOutputable {
@@ -370,18 +341,6 @@ func (m *InvestigationSession) Serialize(writer i878a80d2330e89d26896388a3f487ee
 			return err
 		}
 	}
-	if m.GetMessages() != nil {
-		cast := make([]i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, len(m.GetMessages()))
-		for i, v := range m.GetMessages() {
-			if v != nil {
-				cast[i] = v.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable)
-			}
-		}
-		err = writer.WriteCollectionOfObjectValues("messages", cast)
-		if err != nil {
-			return err
-		}
-	}
 	if m.GetOutputs() != nil {
 		cast := make([]i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, len(m.GetOutputs()))
 		for i, v := range m.GetOutputs() {
@@ -458,14 +417,6 @@ func (m *InvestigationSession) SetLastModifiedDateTime(value *i336074805fc853987
 	}
 }
 
-// SetMessages sets the messages property value. Read-only aggregate references to the same investigation messages contained by this session's agent runs. id maps backend messageId and is unique across the session; the canonical identity belongs to the owning run. The provider preserves owning-run authorization, list/keyed GET with $select and server-driven paging. No direct or deep insert; this schema requirement does not attest runtime implementation.
-func (m *InvestigationSession) SetMessages(value []InvestigationMessageable) {
-	err := m.GetBackingStore().Set("messages", value)
-	if err != nil {
-		panic(err)
-	}
-}
-
 // SetOutputs sets the outputs property value. The read-only stored-file outputs owned by this session. Supports list and keyed GET with $select, server-driven paging, and authenticated content downloads.
 func (m *InvestigationSession) SetOutputs(value []InvestigationOutputable) {
 	err := m.GetBackingStore().Set("outputs", value)
@@ -515,7 +466,6 @@ type InvestigationSessionable interface {
 	GetInitiatedBy() InvestigationIdentitySetable
 	GetInputs() []InvestigationInputable
 	GetLastModifiedDateTime() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
-	GetMessages() []InvestigationMessageable
 	GetOutputs() []InvestigationOutputable
 	GetPlaybookDefinition() PlaybookDefinitionable
 	GetStatus() *LongRunningOperationStatus
@@ -527,7 +477,6 @@ type InvestigationSessionable interface {
 	SetInitiatedBy(value InvestigationIdentitySetable)
 	SetInputs(value []InvestigationInputable)
 	SetLastModifiedDateTime(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
-	SetMessages(value []InvestigationMessageable)
 	SetOutputs(value []InvestigationOutputable)
 	SetPlaybookDefinition(value PlaybookDefinitionable)
 	SetStatus(value *LongRunningOperationStatus)

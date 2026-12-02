@@ -85,7 +85,7 @@ func (m *CloudPCUserSettingsPersistenceProfileUsageDetail) GetFieldDeserializers
 	return res
 }
 
-// GetLastUsedSizeSyncDateTime gets the lastUsedSizeSyncDateTime property value. The lastUsedSizeSyncDateTime property
+// GetLastUsedSizeSyncDateTime gets the lastUsedSizeSyncDateTime property value. The last time the user settings persistence profile size was synchronized. For example, midnight UTC on Jan 1, 2025 looks like this: 2025-01-01T00:00:00Z. Read-Only.
 // returns a *Time when successful
 func (m *CloudPCUserSettingsPersistenceProfileUsageDetail) GetLastUsedSizeSyncDateTime() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time {
 	val, err := m.GetBackingStore().Get("lastUsedSizeSyncDateTime")
@@ -111,7 +111,7 @@ func (m *CloudPCUserSettingsPersistenceProfileUsageDetail) GetOdataType() *strin
 	return nil
 }
 
-// GetProfileUsedSizeInGB gets the profileUsedSizeInGB property value. The profileUsedSizeInGB property
+// GetProfileUsedSizeInGB gets the profileUsedSizeInGB property value. Indicates the size in gigabytes of the cloud profile for a specific user. For example, 10 GB used size returns 10 as a response. Read-Only.
 // returns a *float64 when successful
 func (m *CloudPCUserSettingsPersistenceProfileUsageDetail) GetProfileUsedSizeInGB() *float64 {
 	val, err := m.GetBackingStore().Get("profileUsedSizeInGB")
@@ -166,7 +166,7 @@ func (m *CloudPCUserSettingsPersistenceProfileUsageDetail) SetBackingStore(value
 	m.backingStore = value
 }
 
-// SetLastUsedSizeSyncDateTime sets the lastUsedSizeSyncDateTime property value. The lastUsedSizeSyncDateTime property
+// SetLastUsedSizeSyncDateTime sets the lastUsedSizeSyncDateTime property value. The last time the user settings persistence profile size was synchronized. For example, midnight UTC on Jan 1, 2025 looks like this: 2025-01-01T00:00:00Z. Read-Only.
 func (m *CloudPCUserSettingsPersistenceProfileUsageDetail) SetLastUsedSizeSyncDateTime(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time) {
 	err := m.GetBackingStore().Set("lastUsedSizeSyncDateTime", value)
 	if err != nil {
@@ -182,7 +182,7 @@ func (m *CloudPCUserSettingsPersistenceProfileUsageDetail) SetOdataType(value *s
 	}
 }
 
-// SetProfileUsedSizeInGB sets the profileUsedSizeInGB property value. The profileUsedSizeInGB property
+// SetProfileUsedSizeInGB sets the profileUsedSizeInGB property value. Indicates the size in gigabytes of the cloud profile for a specific user. For example, 10 GB used size returns 10 as a response. Read-Only.
 func (m *CloudPCUserSettingsPersistenceProfileUsageDetail) SetProfileUsedSizeInGB(value *float64) {
 	err := m.GetBackingStore().Set("profileUsedSizeInGB", value)
 	if err != nil {

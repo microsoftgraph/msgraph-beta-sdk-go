@@ -90,12 +90,6 @@ func (m *AgenticSecuritySessionsInvestigationSessionItemRequestBuilder) Inputs()
 	return NewAgenticSecuritySessionsItemInputsRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
 }
 
-// Messages provides operations to manage the messages property of the microsoft.graph.investigationSession entity.
-// returns a *AgenticSecuritySessionsItemMessagesRequestBuilder when successful
-func (m *AgenticSecuritySessionsInvestigationSessionItemRequestBuilder) Messages() *AgenticSecuritySessionsItemMessagesRequestBuilder {
-	return NewAgenticSecuritySessionsItemMessagesRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
-}
-
 // Outputs provides operations to manage the outputs property of the microsoft.graph.investigationSession entity.
 // returns a *AgenticSecuritySessionsItemOutputsRequestBuilder when successful
 func (m *AgenticSecuritySessionsInvestigationSessionItemRequestBuilder) Outputs() *AgenticSecuritySessionsItemOutputsRequestBuilder {

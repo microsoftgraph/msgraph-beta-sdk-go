@@ -41,7 +41,7 @@ func (m *CloudPcStorageConfiguration) GetAdditionalData() map[string]any {
 	return val.(map[string]any)
 }
 
-// GetAllocatedStorageSizeCategory gets the allocatedStorageSizeCategory property value. The allocatedStorageSizeCategory property
+// GetAllocatedStorageSizeCategory gets the allocatedStorageSizeCategory property value. Specifies the allocated storage size category for user settings persistence. The possible values are: fourGB, eightGB, sixteenGB, thirtyTwoGB, sixtyFourGB, unknownFutureValue. The default value is fourGB.
 // returns a *CloudPcUserSettingsPersistenceStorageSizeCategory when successful
 func (m *CloudPcStorageConfiguration) GetAllocatedStorageSizeCategory() *CloudPcUserSettingsPersistenceStorageSizeCategory {
 	val, err := m.GetBackingStore().Get("allocatedStorageSizeCategory")
@@ -110,7 +110,7 @@ func (m *CloudPcStorageConfiguration) GetOdataType() *string {
 	return nil
 }
 
-// GetStorageSizingType gets the storageSizingType property value. The storageSizingType property
+// GetStorageSizingType gets the storageSizingType property value. Indicates the storage sizing type for user settings persistence. Specifies how per-profile storage is assigned. The possible values are: dynamic, fixed, unknownFutureValue. The default value is fixed.
 // returns a *CloudPcStorageSizingType when successful
 func (m *CloudPcStorageConfiguration) GetStorageSizingType() *CloudPcStorageSizingType {
 	val, err := m.GetBackingStore().Get("storageSizingType")
@@ -162,7 +162,7 @@ func (m *CloudPcStorageConfiguration) SetAdditionalData(value map[string]any) {
 	}
 }
 
-// SetAllocatedStorageSizeCategory sets the allocatedStorageSizeCategory property value. The allocatedStorageSizeCategory property
+// SetAllocatedStorageSizeCategory sets the allocatedStorageSizeCategory property value. Specifies the allocated storage size category for user settings persistence. The possible values are: fourGB, eightGB, sixteenGB, thirtyTwoGB, sixtyFourGB, unknownFutureValue. The default value is fourGB.
 func (m *CloudPcStorageConfiguration) SetAllocatedStorageSizeCategory(value *CloudPcUserSettingsPersistenceStorageSizeCategory) {
 	err := m.GetBackingStore().Set("allocatedStorageSizeCategory", value)
 	if err != nil {
@@ -183,7 +183,7 @@ func (m *CloudPcStorageConfiguration) SetOdataType(value *string) {
 	}
 }
 
-// SetStorageSizingType sets the storageSizingType property value. The storageSizingType property
+// SetStorageSizingType sets the storageSizingType property value. Indicates the storage sizing type for user settings persistence. Specifies how per-profile storage is assigned. The possible values are: dynamic, fixed, unknownFutureValue. The default value is fixed.
 func (m *CloudPcStorageConfiguration) SetStorageSizingType(value *CloudPcStorageSizingType) {
 	err := m.GetBackingStore().Set("storageSizingType", value)
 	if err != nil {

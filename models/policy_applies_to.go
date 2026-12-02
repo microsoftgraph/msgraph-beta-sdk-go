@@ -94,7 +94,7 @@ func (m *PolicyAppliesTo) GetFieldDeserializers() map[string]func(i878a80d2330e8
 	return res
 }
 
-// GetIncludeDerivedTypes gets the includeDerivedTypes property value. The includeDerivedTypes property
+// GetIncludeDerivedTypes gets the includeDerivedTypes property value. Indicates whether applicability includes derived resource types. The default is true for resource targets. Action targets use exact matching; omit includeDerivedTypes from the metadata selector for action targets. Read-only.
 // returns a *bool when successful
 func (m *PolicyAppliesTo) GetIncludeDerivedTypes() *bool {
 	val, err := m.GetBackingStore().Get("includeDerivedTypes")
@@ -133,7 +133,7 @@ func (m *PolicyAppliesTo) GetOperations() *PolicyApplicableOperations {
 	return nil
 }
 
-// GetResourceName gets the resourceName property value. The resourceName property
+// GetResourceName gets the resourceName property value. The entity type name or fully qualified action name extracted from metadata.selector.resourceName, such as microsoft.graph.application or microsoft.graph.application/microsoft.graph.addPassword. Supports $filter (eq) through rule/appliesTo/resourceName on policy definitions. Read-only.
 // returns a *string when successful
 func (m *PolicyAppliesTo) GetResourceName() *string {
 	val, err := m.GetBackingStore().Get("resourceName")
@@ -195,7 +195,7 @@ func (m *PolicyAppliesTo) SetBackingStore(value ie8677ce2c7e1b4c22e9c3827ecd078d
 	m.backingStore = value
 }
 
-// SetIncludeDerivedTypes sets the includeDerivedTypes property value. The includeDerivedTypes property
+// SetIncludeDerivedTypes sets the includeDerivedTypes property value. Indicates whether applicability includes derived resource types. The default is true for resource targets. Action targets use exact matching; omit includeDerivedTypes from the metadata selector for action targets. Read-only.
 func (m *PolicyAppliesTo) SetIncludeDerivedTypes(value *bool) {
 	err := m.GetBackingStore().Set("includeDerivedTypes", value)
 	if err != nil {
@@ -219,7 +219,7 @@ func (m *PolicyAppliesTo) SetOperations(value *PolicyApplicableOperations) {
 	}
 }
 
-// SetResourceName sets the resourceName property value. The resourceName property
+// SetResourceName sets the resourceName property value. The entity type name or fully qualified action name extracted from metadata.selector.resourceName, such as microsoft.graph.application or microsoft.graph.application/microsoft.graph.addPassword. Supports $filter (eq) through rule/appliesTo/resourceName on policy definitions. Read-only.
 func (m *PolicyAppliesTo) SetResourceName(value *string) {
 	err := m.GetBackingStore().Set("resourceName", value)
 	if err != nil {

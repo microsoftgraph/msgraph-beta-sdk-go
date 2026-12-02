@@ -47,7 +47,7 @@ func (m *FetchResponse) GetBackingStore() ie8677ce2c7e1b4c22e9c3827ecd078d411854
 	return m.backingStore
 }
 
-// GetCode gets the code property value. The code property
+// GetCode gets the code property value. The HTTP status code returned by the simulated fetch.
 // returns a *int32 when successful
 func (m *FetchResponse) GetCode() *int32 {
 	val, err := m.GetBackingStore().Get("code")
@@ -60,7 +60,7 @@ func (m *FetchResponse) GetCode() *int32 {
 	return nil
 }
 
-// GetData gets the data property value. The data property
+// GetData gets the data property value. The simulated JSON response data. If omitted, the simulated response data is null.
 // returns a UntypedNodeable when successful
 func (m *FetchResponse) GetData() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable {
 	val, err := m.GetBackingStore().Get("data")
@@ -133,7 +133,7 @@ func (m *FetchResponse) GetOdataType() *string {
 	return nil
 }
 
-// GetRelativePathUri gets the relativePathUri property value. The relativePathUri property
+// GetRelativePathUri gets the relativePathUri property value. The exact relative URI used to match a simulated fetch call.
 // returns a *string when successful
 func (m *FetchResponse) GetRelativePathUri() *string {
 	val, err := m.GetBackingStore().Get("relativePathUri")
@@ -194,7 +194,7 @@ func (m *FetchResponse) SetBackingStore(value ie8677ce2c7e1b4c22e9c3827ecd078d41
 	m.backingStore = value
 }
 
-// SetCode sets the code property value. The code property
+// SetCode sets the code property value. The HTTP status code returned by the simulated fetch.
 func (m *FetchResponse) SetCode(value *int32) {
 	err := m.GetBackingStore().Set("code", value)
 	if err != nil {
@@ -202,7 +202,7 @@ func (m *FetchResponse) SetCode(value *int32) {
 	}
 }
 
-// SetData sets the data property value. The data property
+// SetData sets the data property value. The simulated JSON response data. If omitted, the simulated response data is null.
 func (m *FetchResponse) SetData(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable) {
 	err := m.GetBackingStore().Set("data", value)
 	if err != nil {
@@ -218,7 +218,7 @@ func (m *FetchResponse) SetOdataType(value *string) {
 	}
 }
 
-// SetRelativePathUri sets the relativePathUri property value. The relativePathUri property
+// SetRelativePathUri sets the relativePathUri property value. The exact relative URI used to match a simulated fetch call.
 func (m *FetchResponse) SetRelativePathUri(value *string) {
 	err := m.GetBackingStore().Set("relativePathUri", value)
 	if err != nil {

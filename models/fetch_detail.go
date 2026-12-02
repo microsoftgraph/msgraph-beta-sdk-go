@@ -47,7 +47,7 @@ func (m *FetchDetail) GetBackingStore() ie8677ce2c7e1b4c22e9c3827ecd078d41185424
 	return m.backingStore
 }
 
-// GetDurationMs gets the durationMs property value. The durationMs property
+// GetDurationMs gets the durationMs property value. The duration of the read, in milliseconds.
 // returns a *int32 when successful
 func (m *FetchDetail) GetDurationMs() *int32 {
 	val, err := m.GetBackingStore().Get("durationMs")
@@ -110,7 +110,7 @@ func (m *FetchDetail) GetOdataType() *string {
 	return nil
 }
 
-// GetPath gets the path property value. The path property
+// GetPath gets the path property value. The Microsoft Graph path of the side-channel read.
 // returns a *string when successful
 func (m *FetchDetail) GetPath() *string {
 	val, err := m.GetBackingStore().Get("path")
@@ -165,7 +165,7 @@ func (m *FetchDetail) SetBackingStore(value ie8677ce2c7e1b4c22e9c3827ecd078d4118
 	m.backingStore = value
 }
 
-// SetDurationMs sets the durationMs property value. The durationMs property
+// SetDurationMs sets the durationMs property value. The duration of the read, in milliseconds.
 func (m *FetchDetail) SetDurationMs(value *int32) {
 	err := m.GetBackingStore().Set("durationMs", value)
 	if err != nil {
@@ -181,7 +181,7 @@ func (m *FetchDetail) SetOdataType(value *string) {
 	}
 }
 
-// SetPath sets the path property value. The path property
+// SetPath sets the path property value. The Microsoft Graph path of the side-channel read.
 func (m *FetchDetail) SetPath(value *string) {
 	err := m.GetBackingStore().Set("path", value)
 	if err != nil {

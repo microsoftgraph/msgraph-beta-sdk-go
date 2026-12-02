@@ -42,7 +42,7 @@ func (m *ResourcePolicyAssignment) GetAdditionalData() map[string]any {
 	return val.(map[string]any)
 }
 
-// GetAssignedPolicy gets the assignedPolicy property value. The assignedPolicy property
+// GetAssignedPolicy gets the assignedPolicy property value. The reference to the policy definition and version to assign. Supply a policyDefinitionReference and its @odata.type discriminator.
 // returns a AssignedPolicyReferenceable when successful
 func (m *ResourcePolicyAssignment) GetAssignedPolicy() AssignedPolicyReferenceable {
 	val, err := m.GetBackingStore().Get("assignedPolicy")
@@ -61,7 +61,7 @@ func (m *ResourcePolicyAssignment) GetBackingStore() ie8677ce2c7e1b4c22e9c3827ec
 	return m.backingStore
 }
 
-// GetCreatedDateTime gets the createdDateTime property value. The createdDateTime property
+// GetCreatedDateTime gets the createdDateTime property value. The date and time the object was created, in ISO 8601 format and UTC. Read-only. Supports $filter (le, gt).
 // returns a *Time when successful
 func (m *ResourcePolicyAssignment) GetCreatedDateTime() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time {
 	val, err := m.GetBackingStore().Get("createdDateTime")
@@ -74,7 +74,7 @@ func (m *ResourcePolicyAssignment) GetCreatedDateTime() *i336074805fc853987abe6f
 	return nil
 }
 
-// GetDeletedDateTime gets the deletedDateTime property value. The deletedDateTime property
+// GetDeletedDateTime gets the deletedDateTime property value. The date and time the object was deleted, in ISO 8601 format and UTC. Null for an active object. Read-only.
 // returns a *Time when successful
 func (m *ResourcePolicyAssignment) GetDeletedDateTime() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time {
 	val, err := m.GetBackingStore().Get("deletedDateTime")
@@ -207,7 +207,7 @@ func (m *ResourcePolicyAssignment) GetFieldDeserializers() map[string]func(i878a
 	return res
 }
 
-// GetIsEnabled gets the isEnabled property value. The isEnabled property
+// GetIsEnabled gets the isEnabled property value. Indicates whether the assignment is evaluated. The default is true. Supports $filter (eq).
 // returns a *bool when successful
 func (m *ResourcePolicyAssignment) GetIsEnabled() *bool {
 	val, err := m.GetBackingStore().Get("isEnabled")
@@ -220,7 +220,7 @@ func (m *ResourcePolicyAssignment) GetIsEnabled() *bool {
 	return nil
 }
 
-// GetLastModifiedDateTime gets the lastModifiedDateTime property value. The lastModifiedDateTime property
+// GetLastModifiedDateTime gets the lastModifiedDateTime property value. The date and time the object was last modified, in ISO 8601 format and UTC. Read-only. Supports $filter (le, gt).
 // returns a *Time when successful
 func (m *ResourcePolicyAssignment) GetLastModifiedDateTime() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time {
 	val, err := m.GetBackingStore().Get("lastModifiedDateTime")
@@ -246,7 +246,7 @@ func (m *ResourcePolicyAssignment) GetOdataType() *string {
 	return nil
 }
 
-// GetParams gets the params property value. The params property
+// GetParams gets the params property value. The JSON parameter values for the assignment. Values are validated against the referenced definition's paramsSchema; declared defaults are applied.
 // returns a UntypedNodeable when successful
 func (m *ResourcePolicyAssignment) GetParams() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable {
 	val, err := m.GetBackingStore().Get("params")
@@ -259,7 +259,7 @@ func (m *ResourcePolicyAssignment) GetParams() i878a80d2330e89d26896388a3f487eef
 	return nil
 }
 
-// GetScope gets the scope property value. The scope property
+// GetScope gets the scope property value. The scope of the assignment. Currently, only tenant-wide scope (/) is supported. The default is /.
 // returns a *string when successful
 func (m *ResourcePolicyAssignment) GetScope() *string {
 	val, err := m.GetBackingStore().Get("scope")
@@ -272,7 +272,7 @@ func (m *ResourcePolicyAssignment) GetScope() *string {
 	return nil
 }
 
-// GetUniqueName gets the uniqueName property value. The uniqueName property
+// GetUniqueName gets the uniqueName property value. The user-supplied, immutable unique name and primary key. Required on creation. Must start with an ASCII letter, contain only ASCII letters, digits, or underscores, and have at most 128 characters. The prefixes microsoft and ms (including msft) are reserved, regardless of case. This is the assignment's name, not the referenced definition's name.
 // returns a *string when successful
 func (m *ResourcePolicyAssignment) GetUniqueName() *string {
 	val, err := m.GetBackingStore().Get("uniqueName")
@@ -347,7 +347,7 @@ func (m *ResourcePolicyAssignment) SetAdditionalData(value map[string]any) {
 	}
 }
 
-// SetAssignedPolicy sets the assignedPolicy property value. The assignedPolicy property
+// SetAssignedPolicy sets the assignedPolicy property value. The reference to the policy definition and version to assign. Supply a policyDefinitionReference and its @odata.type discriminator.
 func (m *ResourcePolicyAssignment) SetAssignedPolicy(value AssignedPolicyReferenceable) {
 	err := m.GetBackingStore().Set("assignedPolicy", value)
 	if err != nil {
@@ -360,7 +360,7 @@ func (m *ResourcePolicyAssignment) SetBackingStore(value ie8677ce2c7e1b4c22e9c38
 	m.backingStore = value
 }
 
-// SetCreatedDateTime sets the createdDateTime property value. The createdDateTime property
+// SetCreatedDateTime sets the createdDateTime property value. The date and time the object was created, in ISO 8601 format and UTC. Read-only. Supports $filter (le, gt).
 func (m *ResourcePolicyAssignment) SetCreatedDateTime(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time) {
 	err := m.GetBackingStore().Set("createdDateTime", value)
 	if err != nil {
@@ -368,7 +368,7 @@ func (m *ResourcePolicyAssignment) SetCreatedDateTime(value *i336074805fc853987a
 	}
 }
 
-// SetDeletedDateTime sets the deletedDateTime property value. The deletedDateTime property
+// SetDeletedDateTime sets the deletedDateTime property value. The date and time the object was deleted, in ISO 8601 format and UTC. Null for an active object. Read-only.
 func (m *ResourcePolicyAssignment) SetDeletedDateTime(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time) {
 	err := m.GetBackingStore().Set("deletedDateTime", value)
 	if err != nil {
@@ -384,7 +384,7 @@ func (m *ResourcePolicyAssignment) SetEnforcementMode(value *EnforcementMode) {
 	}
 }
 
-// SetIsEnabled sets the isEnabled property value. The isEnabled property
+// SetIsEnabled sets the isEnabled property value. Indicates whether the assignment is evaluated. The default is true. Supports $filter (eq).
 func (m *ResourcePolicyAssignment) SetIsEnabled(value *bool) {
 	err := m.GetBackingStore().Set("isEnabled", value)
 	if err != nil {
@@ -392,7 +392,7 @@ func (m *ResourcePolicyAssignment) SetIsEnabled(value *bool) {
 	}
 }
 
-// SetLastModifiedDateTime sets the lastModifiedDateTime property value. The lastModifiedDateTime property
+// SetLastModifiedDateTime sets the lastModifiedDateTime property value. The date and time the object was last modified, in ISO 8601 format and UTC. Read-only. Supports $filter (le, gt).
 func (m *ResourcePolicyAssignment) SetLastModifiedDateTime(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time) {
 	err := m.GetBackingStore().Set("lastModifiedDateTime", value)
 	if err != nil {
@@ -408,7 +408,7 @@ func (m *ResourcePolicyAssignment) SetOdataType(value *string) {
 	}
 }
 
-// SetParams sets the params property value. The params property
+// SetParams sets the params property value. The JSON parameter values for the assignment. Values are validated against the referenced definition's paramsSchema; declared defaults are applied.
 func (m *ResourcePolicyAssignment) SetParams(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable) {
 	err := m.GetBackingStore().Set("params", value)
 	if err != nil {
@@ -416,7 +416,7 @@ func (m *ResourcePolicyAssignment) SetParams(value i878a80d2330e89d26896388a3f48
 	}
 }
 
-// SetScope sets the scope property value. The scope property
+// SetScope sets the scope property value. The scope of the assignment. Currently, only tenant-wide scope (/) is supported. The default is /.
 func (m *ResourcePolicyAssignment) SetScope(value *string) {
 	err := m.GetBackingStore().Set("scope", value)
 	if err != nil {
@@ -424,7 +424,7 @@ func (m *ResourcePolicyAssignment) SetScope(value *string) {
 	}
 }
 
-// SetUniqueName sets the uniqueName property value. The uniqueName property
+// SetUniqueName sets the uniqueName property value. The user-supplied, immutable unique name and primary key. Required on creation. Must start with an ASCII letter, contain only ASCII letters, digits, or underscores, and have at most 128 characters. The prefixes microsoft and ms (including msft) are reserved, regardless of case. This is the assignment's name, not the referenced definition's name.
 func (m *ResourcePolicyAssignment) SetUniqueName(value *string) {
 	err := m.GetBackingStore().Set("uniqueName", value)
 	if err != nil {

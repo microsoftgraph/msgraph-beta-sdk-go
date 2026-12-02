@@ -57,6 +57,8 @@ func CreatePolicyRuleFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3
 					return NewUrlDestinationFilteringRule(), nil
 				case "#microsoft.graph.networkaccess.webCategoryFilteringRule":
 					return NewWebCategoryFilteringRule(), nil
+				case "#microsoft.graph.networkaccess.webFilteringRule":
+					return NewWebFilteringRule(), nil
 				}
 			}
 		}

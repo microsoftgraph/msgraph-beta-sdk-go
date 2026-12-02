@@ -166,22 +166,6 @@ func (m *AgentRun) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896
 		}
 		return nil
 	}
-	res["messages"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetCollectionOfObjectValues(CreateInvestigationMessageFromDiscriminatorValue)
-		if err != nil {
-			return err
-		}
-		if val != nil {
-			res := make([]InvestigationMessageable, len(val))
-			for i, v := range val {
-				if v != nil {
-					res[i] = v.(InvestigationMessageable)
-				}
-			}
-			m.SetMessages(res)
-		}
-		return nil
-	}
 	res["startedDateTime"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetTimeValue()
 		if err != nil {
@@ -241,19 +225,6 @@ func (m *AgentRun) GetLastModifiedDateTime() *i336074805fc853987abe6f7fe3ad97a6a
 	return nil
 }
 
-// GetMessages gets the messages property value. Read-only investigation messages contained by this run; id maps backend messageId. Supports collection and keyed reads. Message creation is not supported. Collection overflow requires an @odata.nextLink preserving tenant, caller, parent and query context; this schema requirement does not attest runtime implementation.
-// returns a []InvestigationMessageable when successful
-func (m *AgentRun) GetMessages() []InvestigationMessageable {
-	val, err := m.GetBackingStore().Get("messages")
-	if err != nil {
-		panic(err)
-	}
-	if val != nil {
-		return val.([]InvestigationMessageable)
-	}
-	return nil
-}
-
 // GetStartedDateTime gets the startedDateTime property value. The UTC start timestamp, in ISO 8601 format. Currently reflects creation time, not a distinct execution-start measurement. Read-only.
 // returns a *Time when successful
 func (m *AgentRun) GetStartedDateTime() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time {
@@ -301,18 +272,6 @@ func (m *AgentRun) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c01
 	}
 	{
 		err = writer.WriteObjectValue("agent", m.GetAgent())
-		if err != nil {
-			return err
-		}
-	}
-	if m.GetMessages() != nil {
-		cast := make([]i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, len(m.GetMessages()))
-		for i, v := range m.GetMessages() {
-			if v != nil {
-				cast[i] = v.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable)
-			}
-		}
-		err = writer.WriteCollectionOfObjectValues("messages", cast)
 		if err != nil {
 			return err
 		}
@@ -383,14 +342,6 @@ func (m *AgentRun) SetLastModifiedDateTime(value *i336074805fc853987abe6f7fe3ad9
 	}
 }
 
-// SetMessages sets the messages property value. Read-only investigation messages contained by this run; id maps backend messageId. Supports collection and keyed reads. Message creation is not supported. Collection overflow requires an @odata.nextLink preserving tenant, caller, parent and query context; this schema requirement does not attest runtime implementation.
-func (m *AgentRun) SetMessages(value []InvestigationMessageable) {
-	err := m.GetBackingStore().Set("messages", value)
-	if err != nil {
-		panic(err)
-	}
-}
-
 // SetStartedDateTime sets the startedDateTime property value. The UTC start timestamp, in ISO 8601 format. Currently reflects creation time, not a distinct execution-start measurement. Read-only.
 func (m *AgentRun) SetStartedDateTime(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time) {
 	err := m.GetBackingStore().Set("startedDateTime", value)
@@ -425,7 +376,6 @@ type AgentRunable interface {
 	GetFailureInfo() AgentRunFailureInfoable
 	GetInitiatedBy() InvestigationIdentitySetable
 	GetLastModifiedDateTime() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
-	GetMessages() []InvestigationMessageable
 	GetStartedDateTime() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	GetStatus() *LongRunningOperationStatus
 	GetStatusDetail() *string
@@ -436,7 +386,6 @@ type AgentRunable interface {
 	SetFailureInfo(value AgentRunFailureInfoable)
 	SetInitiatedBy(value InvestigationIdentitySetable)
 	SetLastModifiedDateTime(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
-	SetMessages(value []InvestigationMessageable)
 	SetStartedDateTime(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
 	SetStatus(value *LongRunningOperationStatus)
 	SetStatusDetail(value *string)

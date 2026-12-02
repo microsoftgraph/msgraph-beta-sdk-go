@@ -16,12 +16,16 @@ const (
 	SHA1_HASHALGORITHMS = 1
 	// SHA-2 Hash Algorithm.
 	SHA2_HASHALGORITHMS = 2
+	// SHA-384 Hash Algorithm.
+	SHA384_HASHALGORITHMS = 4
+	// SHA-512 Hash Algorithm.
+	SHA512_HASHALGORITHMS = 8
 )
 
 func (i HashAlgorithms) String() string {
 	var values []string
-	options := []string{"sha1", "sha2"}
-	for p := 0; p < 2; p++ {
+	options := []string{"sha1", "sha2", "sha384", "sha512"}
+	for p := 0; p < 4; p++ {
 		mantis := HashAlgorithms(int(math.Pow(2, float64(p))))
 		if i&mantis == mantis {
 			values = append(values, options[p])
@@ -39,6 +43,10 @@ func ParseHashAlgorithms(v string) (any, error) {
 			result |= SHA1_HASHALGORITHMS
 		case "sha2":
 			result |= SHA2_HASHALGORITHMS
+		case "sha384":
+			result |= SHA384_HASHALGORITHMS
+		case "sha512":
+			result |= SHA512_HASHALGORITHMS
 		default:
 			return nil, nil
 		}

@@ -402,6 +402,16 @@ func (m *Calendar) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896
 		}
 		return nil
 	}
+	res["sharingLevel"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetEnumValue(ParseSharingLevelOfDetails)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetSharingLevel(val.(*SharingLevelOfDetails))
+		}
+		return nil
+	}
 	res["singleValueExtendedProperties"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetCollectionOfObjectValues(CreateSingleValueLegacyExtendedPropertyFromDiscriminatorValue)
 		if err != nil {
@@ -534,6 +544,19 @@ func (m *Calendar) GetOwner() EmailAddressable {
 	}
 	if val != nil {
 		return val.(EmailAddressable)
+	}
+	return nil
+}
+
+// GetSharingLevel gets the sharingLevel property value. The effective level of calendar event information visible to the current share recipient. This value doesn't indicate edit or delegate rights. The canViewPrivateItems property controls visibility of private event details separately. Read-only.
+// returns a *SharingLevelOfDetails when successful
+func (m *Calendar) GetSharingLevel() *SharingLevelOfDetails {
+	val, err := m.GetBackingStore().Get("sharingLevel")
+	if err != nil {
+		panic(err)
+	}
+	if val != nil {
+		return val.(*SharingLevelOfDetails)
 	}
 	return nil
 }
@@ -699,6 +722,13 @@ func (m *Calendar) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c01
 	}
 	{
 		err = writer.WriteObjectValue("owner", m.GetOwner())
+		if err != nil {
+			return err
+		}
+	}
+	if m.GetSharingLevel() != nil {
+		cast := (*m.GetSharingLevel()).String()
+		err = writer.WriteStringValue("sharingLevel", &cast)
 		if err != nil {
 			return err
 		}
@@ -878,6 +908,14 @@ func (m *Calendar) SetOwner(value EmailAddressable) {
 	}
 }
 
+// SetSharingLevel sets the sharingLevel property value. The effective level of calendar event information visible to the current share recipient. This value doesn't indicate edit or delegate rights. The canViewPrivateItems property controls visibility of private event details separately. Read-only.
+func (m *Calendar) SetSharingLevel(value *SharingLevelOfDetails) {
+	err := m.GetBackingStore().Set("sharingLevel", value)
+	if err != nil {
+		panic(err)
+	}
+}
+
 // SetSingleValueExtendedProperties sets the singleValueExtendedProperties property value. The collection of single-value extended properties defined for the calendar. Read-only. Nullable.
 func (m *Calendar) SetSingleValueExtendedProperties(value []SingleValueLegacyExtendedPropertyable) {
 	err := m.GetBackingStore().Set("singleValueExtendedProperties", value)
@@ -909,6 +947,7 @@ type Calendarable interface {
 	GetMultiValueExtendedProperties() []MultiValueLegacyExtendedPropertyable
 	GetName() *string
 	GetOwner() EmailAddressable
+	GetSharingLevel() *SharingLevelOfDetails
 	GetSingleValueExtendedProperties() []SingleValueLegacyExtendedPropertyable
 	SetAllowedOnlineMeetingProviders(value []OnlineMeetingProviderType)
 	SetCalendarGroupId(value *string)
@@ -930,5 +969,6 @@ type Calendarable interface {
 	SetMultiValueExtendedProperties(value []MultiValueLegacyExtendedPropertyable)
 	SetName(value *string)
 	SetOwner(value EmailAddressable)
+	SetSharingLevel(value *SharingLevelOfDetails)
 	SetSingleValueExtendedProperties(value []SingleValueLegacyExtendedPropertyable)
 }

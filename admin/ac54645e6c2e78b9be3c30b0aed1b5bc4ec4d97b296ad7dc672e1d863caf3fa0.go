@@ -23,7 +23,7 @@ type ResourcePolicyDeletedItemsAssignmentsResourcePolicyAssignmentUniqueNameItem
 	Options []i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestOption
 }
 
-// ResourcePolicyDeletedItemsAssignmentsResourcePolicyAssignmentUniqueNameItemRequestBuilderGetQueryParameters get assignments from admin
+// ResourcePolicyDeletedItemsAssignmentsResourcePolicyAssignmentUniqueNameItemRequestBuilderGetQueryParameters the deleted assignments retained for 30 days, during which they can be restored.
 type ResourcePolicyDeletedItemsAssignmentsResourcePolicyAssignmentUniqueNameItemRequestBuilderGetQueryParameters struct {
 	// Expand related entities
 	Expand []string "uriparametername:\"%24expand\""
@@ -81,7 +81,7 @@ func (m *ResourcePolicyDeletedItemsAssignmentsResourcePolicyAssignmentUniqueName
 	return nil
 }
 
-// Get get assignments from admin
+// Get the deleted assignments retained for 30 days, during which they can be restored.
 // returns a ResourcePolicyAssignmentable when successful
 // returns a ODataError error when the service returns a 4XX or 5XX status code
 func (m *ResourcePolicyDeletedItemsAssignmentsResourcePolicyAssignmentUniqueNameItemRequestBuilder) Get(ctx context.Context, requestConfiguration *ResourcePolicyDeletedItemsAssignmentsResourcePolicyAssignmentUniqueNameItemRequestBuilderGetRequestConfiguration) (ie233ee762e29b4ba6970aa2a2efce4b7fde11697ca9ea81099d0f8269309c1be.ResourcePolicyAssignmentable, error) {
@@ -141,7 +141,7 @@ func (m *ResourcePolicyDeletedItemsAssignmentsResourcePolicyAssignmentUniqueName
 	return requestInfo, nil
 }
 
-// ToGetRequestInformation get assignments from admin
+// ToGetRequestInformation the deleted assignments retained for 30 days, during which they can be restored.
 // returns a *RequestInformation when successful
 func (m *ResourcePolicyDeletedItemsAssignmentsResourcePolicyAssignmentUniqueNameItemRequestBuilder) ToGetRequestInformation(ctx context.Context, requestConfiguration *ResourcePolicyDeletedItemsAssignmentsResourcePolicyAssignmentUniqueNameItemRequestBuilderGetRequestConfiguration) (*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
 	requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.GET, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)

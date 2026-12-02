@@ -11,10 +11,11 @@ const (
 	MEDIUM_SEVERITY
 	HIGH_SEVERITY
 	UNKNOWNFUTUREVALUE_SEVERITY
+	INFORMATIONAL_SEVERITY
 )
 
 func (i Severity) String() string {
-	return []string{"none", "low", "medium", "high", "unknownFutureValue"}[i]
+	return []string{"none", "low", "medium", "high", "unknownFutureValue", "informational"}[i]
 }
 
 func ParseSeverity(v string) (any, error) {
@@ -30,6 +31,8 @@ func ParseSeverity(v string) (any, error) {
 		result = HIGH_SEVERITY
 	case "unknownFutureValue":
 		result = UNKNOWNFUTUREVALUE_SEVERITY
+	case "informational":
+		result = INFORMATIONAL_SEVERITY
 	default:
 		return nil, nil
 	}

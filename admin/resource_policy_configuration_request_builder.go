@@ -23,7 +23,7 @@ type ResourcePolicyConfigurationRequestBuilderDeleteRequestConfiguration struct 
 	Options []i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestOption
 }
 
-// ResourcePolicyConfigurationRequestBuilderGetQueryParameters get configuration from admin
+// ResourcePolicyConfigurationRequestBuilderGetQueryParameters read the tenant-wide resourcePolicyConfiguration singleton.
 type ResourcePolicyConfigurationRequestBuilderGetQueryParameters struct {
 	// Expand related entities
 	Expand []string "uriparametername:\"%24expand\""
@@ -81,9 +81,12 @@ func (m *ResourcePolicyConfigurationRequestBuilder) Delete(ctx context.Context, 
 	return nil
 }
 
-// Get get configuration from admin
+// Get read the tenant-wide resourcePolicyConfiguration singleton.
 // returns a ResourcePolicyConfigurationable when successful
 // returns a ODataError error when the service returns a 4XX or 5XX status code
+// [Find more info here]
+//
+// [Find more info here]: https://learn.microsoft.com/graph/api/resourcepolicyconfiguration-get?view=graph-rest-beta
 func (m *ResourcePolicyConfigurationRequestBuilder) Get(ctx context.Context, requestConfiguration *ResourcePolicyConfigurationRequestBuilderGetRequestConfiguration) (ie233ee762e29b4ba6970aa2a2efce4b7fde11697ca9ea81099d0f8269309c1be.ResourcePolicyConfigurationable, error) {
 	requestInfo, err := m.ToGetRequestInformation(ctx, requestConfiguration)
 	if err != nil {
@@ -108,9 +111,12 @@ func (m *ResourcePolicyConfigurationRequestBuilder) GetFederatedIdentityCredenti
 	return NewResourcePolicyConfigurationGetFederatedIdentityCredentialSubjectWithAppIdRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter, appId)
 }
 
-// Patch update the navigation property configuration in admin
+// Patch update the tenant-wide resourcePolicyConfiguration singleton. Retrieve the current configuration and supply its @odata.etag value in the If-Match header to protect against concurrent changes. A stale ETag causes 412 Precondition Failed; retrieve the latest configuration before retrying the update. When configuring the singleton for the first time, the initial GET response represents the default configuration and has no ETag.
 // returns a ResourcePolicyConfigurationable when successful
 // returns a ODataError error when the service returns a 4XX or 5XX status code
+// [Find more info here]
+//
+// [Find more info here]: https://learn.microsoft.com/graph/api/resourcepolicyconfiguration-update?view=graph-rest-beta
 func (m *ResourcePolicyConfigurationRequestBuilder) Patch(ctx context.Context, body ie233ee762e29b4ba6970aa2a2efce4b7fde11697ca9ea81099d0f8269309c1be.ResourcePolicyConfigurationable, requestConfiguration *ResourcePolicyConfigurationRequestBuilderPatchRequestConfiguration) (ie233ee762e29b4ba6970aa2a2efce4b7fde11697ca9ea81099d0f8269309c1be.ResourcePolicyConfigurationable, error) {
 	requestInfo, err := m.ToPatchRequestInformation(ctx, body, requestConfiguration)
 	if err != nil {
@@ -141,7 +147,7 @@ func (m *ResourcePolicyConfigurationRequestBuilder) ToDeleteRequestInformation(c
 	return requestInfo, nil
 }
 
-// ToGetRequestInformation get configuration from admin
+// ToGetRequestInformation read the tenant-wide resourcePolicyConfiguration singleton.
 // returns a *RequestInformation when successful
 func (m *ResourcePolicyConfigurationRequestBuilder) ToGetRequestInformation(ctx context.Context, requestConfiguration *ResourcePolicyConfigurationRequestBuilderGetRequestConfiguration) (*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
 	requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.GET, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)
@@ -156,7 +162,7 @@ func (m *ResourcePolicyConfigurationRequestBuilder) ToGetRequestInformation(ctx 
 	return requestInfo, nil
 }
 
-// ToPatchRequestInformation update the navigation property configuration in admin
+// ToPatchRequestInformation update the tenant-wide resourcePolicyConfiguration singleton. Retrieve the current configuration and supply its @odata.etag value in the If-Match header to protect against concurrent changes. A stale ETag causes 412 Precondition Failed; retrieve the latest configuration before retrying the update. When configuring the singleton for the first time, the initial GET response represents the default configuration and has no ETag.
 // returns a *RequestInformation when successful
 func (m *ResourcePolicyConfigurationRequestBuilder) ToPatchRequestInformation(ctx context.Context, body ie233ee762e29b4ba6970aa2a2efce4b7fde11697ca9ea81099d0f8269309c1be.ResourcePolicyConfigurationable, requestConfiguration *ResourcePolicyConfigurationRequestBuilderPatchRequestConfiguration) (*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
 	requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.PATCH, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)

@@ -23,7 +23,7 @@ type VirtualEndpointProvisioningPoliciesItemAssignmentsItemUserSettingsPersisten
 	Options []i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestOption
 }
 
-// VirtualEndpointProvisioningPoliciesItemAssignmentsItemUserSettingsPersistenceDetailUserProfileSnapshotsCloudPcUserProfileSnapshotItemRequestBuilderGetQueryParameters get userProfileSnapshots from deviceManagement
+// VirtualEndpointProvisioningPoliciesItemAssignmentsItemUserSettingsPersistenceDetailUserProfileSnapshotsCloudPcUserProfileSnapshotItemRequestBuilderGetQueryParameters the collection of point-in-time snapshots of user settings persistence cloud profiles for this assignment. Snapshots are created either automatically by the background service based on snapshotConfiguration, or manually triggered by an IT admin via the bulkCreateUserProfileSnapshot action.
 type VirtualEndpointProvisioningPoliciesItemAssignmentsItemUserSettingsPersistenceDetailUserProfileSnapshotsCloudPcUserProfileSnapshotItemRequestBuilderGetQueryParameters struct {
 	// Expand related entities
 	Expand []string "uriparametername:\"%24expand\""
@@ -81,7 +81,7 @@ func (m *VirtualEndpointProvisioningPoliciesItemAssignmentsItemUserSettingsPersi
 	return nil
 }
 
-// Get get userProfileSnapshots from deviceManagement
+// Get the collection of point-in-time snapshots of user settings persistence cloud profiles for this assignment. Snapshots are created either automatically by the background service based on snapshotConfiguration, or manually triggered by an IT admin via the bulkCreateUserProfileSnapshot action.
 // returns a CloudPcUserProfileSnapshotable when successful
 // returns a ODataError error when the service returns a 4XX or 5XX status code
 func (m *VirtualEndpointProvisioningPoliciesItemAssignmentsItemUserSettingsPersistenceDetailUserProfileSnapshotsCloudPcUserProfileSnapshotItemRequestBuilder) Get(ctx context.Context, requestConfiguration *VirtualEndpointProvisioningPoliciesItemAssignmentsItemUserSettingsPersistenceDetailUserProfileSnapshotsCloudPcUserProfileSnapshotItemRequestBuilderGetRequestConfiguration) (ie233ee762e29b4ba6970aa2a2efce4b7fde11697ca9ea81099d0f8269309c1be.CloudPcUserProfileSnapshotable, error) {
@@ -141,7 +141,7 @@ func (m *VirtualEndpointProvisioningPoliciesItemAssignmentsItemUserSettingsPersi
 	return requestInfo, nil
 }
 
-// ToGetRequestInformation get userProfileSnapshots from deviceManagement
+// ToGetRequestInformation the collection of point-in-time snapshots of user settings persistence cloud profiles for this assignment. Snapshots are created either automatically by the background service based on snapshotConfiguration, or manually triggered by an IT admin via the bulkCreateUserProfileSnapshot action.
 // returns a *RequestInformation when successful
 func (m *VirtualEndpointProvisioningPoliciesItemAssignmentsItemUserSettingsPersistenceDetailUserProfileSnapshotsCloudPcUserProfileSnapshotItemRequestBuilder) ToGetRequestInformation(ctx context.Context, requestConfiguration *VirtualEndpointProvisioningPoliciesItemAssignmentsItemUserSettingsPersistenceDetailUserProfileSnapshotsCloudPcUserProfileSnapshotItemRequestBuilderGetRequestConfiguration) (*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
 	requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.GET, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)

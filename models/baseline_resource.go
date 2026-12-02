@@ -104,6 +104,16 @@ func (m *BaselineResource) GetFieldDeserializers() map[string]func(i878a80d2330e
 		}
 		return nil
 	}
+	res["resourceVersion"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetInt32Value()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetResourceVersion(val)
+		}
+		return nil
+	}
 	return res
 }
 
@@ -146,6 +156,19 @@ func (m *BaselineResource) GetResourceType() *string {
 	return nil
 }
 
+// GetResourceVersion gets the resourceVersion property value. The processing framework for this resource. A missing value or 0 identifies a DSC-based resource; 1 identifies a V2-framework resource. Set this property to 1 for resources that require the V2 framework.
+// returns a *int32 when successful
+func (m *BaselineResource) GetResourceVersion() *int32 {
+	val, err := m.GetBackingStore().Get("resourceVersion")
+	if err != nil {
+		panic(err)
+	}
+	if val != nil {
+		return val.(*int32)
+	}
+	return nil
+}
+
 // Serialize serializes information the current object
 func (m *BaselineResource) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
 	{
@@ -168,6 +191,12 @@ func (m *BaselineResource) Serialize(writer i878a80d2330e89d26896388a3f487eef27b
 	}
 	{
 		err := writer.WriteStringValue("resourceType", m.GetResourceType())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteInt32Value("resourceVersion", m.GetResourceVersion())
 		if err != nil {
 			return err
 		}
@@ -226,6 +255,14 @@ func (m *BaselineResource) SetResourceType(value *string) {
 	}
 }
 
+// SetResourceVersion sets the resourceVersion property value. The processing framework for this resource. A missing value or 0 identifies a DSC-based resource; 1 identifies a V2-framework resource. Set this property to 1 for resources that require the V2 framework.
+func (m *BaselineResource) SetResourceVersion(value *int32) {
+	err := m.GetBackingStore().Set("resourceVersion", value)
+	if err != nil {
+		panic(err)
+	}
+}
+
 type BaselineResourceable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.AdditionalDataHolder
 	ie8677ce2c7e1b4c22e9c3827ecd078d41185424dd9eeb92b7d971ed2d49a392e.BackedModel
@@ -235,9 +272,11 @@ type BaselineResourceable interface {
 	GetOdataType() *string
 	GetProperties() OpenComplexDictionaryTypeable
 	GetResourceType() *string
+	GetResourceVersion() *int32
 	SetBackingStore(value ie8677ce2c7e1b4c22e9c3827ecd078d41185424dd9eeb92b7d971ed2d49a392e.BackingStore)
 	SetDisplayName(value *string)
 	SetOdataType(value *string)
 	SetProperties(value OpenComplexDictionaryTypeable)
 	SetResourceType(value *string)
+	SetResourceVersion(value *int32)
 }
