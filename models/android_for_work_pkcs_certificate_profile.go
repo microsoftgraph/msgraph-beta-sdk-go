@@ -101,6 +101,16 @@ func (m *AndroidForWorkPkcsCertificateProfile) GetFieldDeserializers() map[strin
 		}
 		return nil
 	}
+	res["keyAlgorithm"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetEnumValue(ParseCertificateProfileKeyAlgorithm)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetKeyAlgorithm(val.(*CertificateProfileKeyAlgorithm))
+		}
+		return nil
+	}
 	res["managedDeviceCertificateStates"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetCollectionOfObjectValues(CreateManagedDeviceCertificateStateFromDiscriminatorValue)
 		if err != nil {
@@ -128,6 +138,19 @@ func (m *AndroidForWorkPkcsCertificateProfile) GetFieldDeserializers() map[strin
 		return nil
 	}
 	return res
+}
+
+// GetKeyAlgorithm gets the keyAlgorithm property value. Key algorithm requested for the certificate. If omitted, the service uses RSA for backward compatibility. The value cannot be changed after creation.
+// returns a *CertificateProfileKeyAlgorithm when successful
+func (m *AndroidForWorkPkcsCertificateProfile) GetKeyAlgorithm() *CertificateProfileKeyAlgorithm {
+	val, err := m.GetBackingStore().Get("keyAlgorithm")
+	if err != nil {
+		panic(err)
+	}
+	if val != nil {
+		return val.(*CertificateProfileKeyAlgorithm)
+	}
+	return nil
 }
 
 // GetManagedDeviceCertificateStates gets the managedDeviceCertificateStates property value. Certificate state for devices. This collection can contain a maximum of 2147483647 elements.
@@ -180,6 +203,13 @@ func (m *AndroidForWorkPkcsCertificateProfile) Serialize(writer i878a80d2330e89d
 			return err
 		}
 	}
+	if m.GetKeyAlgorithm() != nil {
+		cast := (*m.GetKeyAlgorithm()).String()
+		err = writer.WriteStringValue("keyAlgorithm", &cast)
+		if err != nil {
+			return err
+		}
+	}
 	if m.GetManagedDeviceCertificateStates() != nil {
 		cast := make([]i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, len(m.GetManagedDeviceCertificateStates()))
 		for i, v := range m.GetManagedDeviceCertificateStates() {
@@ -225,6 +255,14 @@ func (m *AndroidForWorkPkcsCertificateProfile) SetCertificationAuthorityName(val
 	}
 }
 
+// SetKeyAlgorithm sets the keyAlgorithm property value. Key algorithm requested for the certificate. If omitted, the service uses RSA for backward compatibility. The value cannot be changed after creation.
+func (m *AndroidForWorkPkcsCertificateProfile) SetKeyAlgorithm(value *CertificateProfileKeyAlgorithm) {
+	err := m.GetBackingStore().Set("keyAlgorithm", value)
+	if err != nil {
+		panic(err)
+	}
+}
+
 // SetManagedDeviceCertificateStates sets the managedDeviceCertificateStates property value. Certificate state for devices. This collection can contain a maximum of 2147483647 elements.
 func (m *AndroidForWorkPkcsCertificateProfile) SetManagedDeviceCertificateStates(value []ManagedDeviceCertificateStateable) {
 	err := m.GetBackingStore().Set("managedDeviceCertificateStates", value)
@@ -247,11 +285,13 @@ type AndroidForWorkPkcsCertificateProfileable interface {
 	GetCertificateTemplateName() *string
 	GetCertificationAuthority() *string
 	GetCertificationAuthorityName() *string
+	GetKeyAlgorithm() *CertificateProfileKeyAlgorithm
 	GetManagedDeviceCertificateStates() []ManagedDeviceCertificateStateable
 	GetSubjectAlternativeNameFormatString() *string
 	SetCertificateTemplateName(value *string)
 	SetCertificationAuthority(value *string)
 	SetCertificationAuthorityName(value *string)
+	SetKeyAlgorithm(value *CertificateProfileKeyAlgorithm)
 	SetManagedDeviceCertificateStates(value []ManagedDeviceCertificateStateable)
 	SetSubjectAlternativeNameFormatString(value *string)
 }

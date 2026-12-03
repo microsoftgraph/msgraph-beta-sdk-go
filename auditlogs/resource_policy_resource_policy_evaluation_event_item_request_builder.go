@@ -15,7 +15,7 @@ type ResourcePolicyResourcePolicyEvaluationEventItemRequestBuilder struct {
 	i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.BaseRequestBuilder
 }
 
-// ResourcePolicyResourcePolicyEvaluationEventItemRequestBuilderGetQueryParameters get resourcePolicy from auditLogs
+// ResourcePolicyResourcePolicyEvaluationEventItemRequestBuilderGetQueryParameters get a resourcePolicyEvaluationEvent object that represents an Entra Resource Policy (ERP) evaluation audit event. Events are retained for seven days with Microsoft Entra ID Free and 30 days with Microsoft Entra ID P1 or P2.
 type ResourcePolicyResourcePolicyEvaluationEventItemRequestBuilderGetQueryParameters struct {
 	// Expand related entities
 	Expand []string "uriparametername:\"%24expand\""
@@ -48,9 +48,12 @@ func NewResourcePolicyResourcePolicyEvaluationEventItemRequestBuilder(rawUrl str
 	return NewResourcePolicyResourcePolicyEvaluationEventItemRequestBuilderInternal(urlParams, requestAdapter)
 }
 
-// Get get resourcePolicy from auditLogs
+// Get get a resourcePolicyEvaluationEvent object that represents an Entra Resource Policy (ERP) evaluation audit event. Events are retained for seven days with Microsoft Entra ID Free and 30 days with Microsoft Entra ID P1 or P2.
 // returns a ResourcePolicyEvaluationEventable when successful
 // returns a ODataError error when the service returns a 4XX or 5XX status code
+// [Find more info here]
+//
+// [Find more info here]: https://learn.microsoft.com/graph/api/resourcepolicyevaluationevent-get?view=graph-rest-beta
 func (m *ResourcePolicyResourcePolicyEvaluationEventItemRequestBuilder) Get(ctx context.Context, requestConfiguration *ResourcePolicyResourcePolicyEvaluationEventItemRequestBuilderGetRequestConfiguration) (ie233ee762e29b4ba6970aa2a2efce4b7fde11697ca9ea81099d0f8269309c1be.ResourcePolicyEvaluationEventable, error) {
 	requestInfo, err := m.ToGetRequestInformation(ctx, requestConfiguration)
 	if err != nil {
@@ -69,7 +72,7 @@ func (m *ResourcePolicyResourcePolicyEvaluationEventItemRequestBuilder) Get(ctx 
 	return res.(ie233ee762e29b4ba6970aa2a2efce4b7fde11697ca9ea81099d0f8269309c1be.ResourcePolicyEvaluationEventable), nil
 }
 
-// ToGetRequestInformation get resourcePolicy from auditLogs
+// ToGetRequestInformation get a resourcePolicyEvaluationEvent object that represents an Entra Resource Policy (ERP) evaluation audit event. Events are retained for seven days with Microsoft Entra ID Free and 30 days with Microsoft Entra ID P1 or P2.
 // returns a *RequestInformation when successful
 func (m *ResourcePolicyResourcePolicyEvaluationEventItemRequestBuilder) ToGetRequestInformation(ctx context.Context, requestConfiguration *ResourcePolicyResourcePolicyEvaluationEventItemRequestBuilderGetRequestConfiguration) (*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
 	requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.GET, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)

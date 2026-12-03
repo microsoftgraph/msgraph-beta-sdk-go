@@ -26,7 +26,7 @@ func CreateCloudPCUserSettingsPersistenceDetailFromDiscriminatorValue(parseNode 
 	return NewCloudPCUserSettingsPersistenceDetail(), nil
 }
 
-// GetAutoCleanupDetail gets the autoCleanupDetail property value. The autoCleanupDetail property
+// GetAutoCleanupDetail gets the autoCleanupDetail property value. The specific settings which enables auto cleanup inactive detached profiles for user settings persistence. The default value is null
 // returns a CloudPCUserSettingsPersistenceAutoCleanupDetailable when successful
 func (m *CloudPCUserSettingsPersistenceDetail) GetAutoCleanupDetail() CloudPCUserSettingsPersistenceAutoCleanupDetailable {
 	val, err := m.GetBackingStore().Get("autoCleanupDetail")
@@ -115,7 +115,7 @@ func (m *CloudPCUserSettingsPersistenceDetail) GetGracePeriodEndDateTime() *i336
 	return nil
 }
 
-// GetSnapshotConfiguration gets the snapshotConfiguration property value. The snapshotConfiguration property
+// GetSnapshotConfiguration gets the snapshotConfiguration property value. The specific settings for automatic snapshots of user settings persistence profiles. The default value is null.
 // returns a CloudPcUserSettingsPersistenceSnapshotConfigurationable when successful
 func (m *CloudPCUserSettingsPersistenceDetail) GetSnapshotConfiguration() CloudPcUserSettingsPersistenceSnapshotConfigurationable {
 	val, err := m.GetBackingStore().Get("snapshotConfiguration")
@@ -128,7 +128,7 @@ func (m *CloudPCUserSettingsPersistenceDetail) GetSnapshotConfiguration() CloudP
 	return nil
 }
 
-// GetStorageConfiguration gets the storageConfiguration property value. The storageConfiguration property
+// GetStorageConfiguration gets the storageConfiguration property value. Configures the storage behavior for persisted user settings. When storageSizingType is fixed, allocatedStorageSizeCategory determines the hard storage cap. When dynamic, allocatedStorageSizeCategory represents the maximum the profile can grow to based on usage. Only applicable for sharedByEntraGroup provisioning policies.
 // returns a CloudPcStorageConfigurationable when successful
 func (m *CloudPCUserSettingsPersistenceDetail) GetStorageConfiguration() CloudPcStorageConfigurationable {
 	val, err := m.GetBackingStore().Get("storageConfiguration")
@@ -141,7 +141,7 @@ func (m *CloudPCUserSettingsPersistenceDetail) GetStorageConfiguration() CloudPc
 	return nil
 }
 
-// GetUserProfileSnapshots gets the userProfileSnapshots property value. The userProfileSnapshots property
+// GetUserProfileSnapshots gets the userProfileSnapshots property value. The collection of point-in-time snapshots of user settings persistence cloud profiles for this assignment. Snapshots are created either automatically by the background service based on snapshotConfiguration, or manually triggered by an IT admin via the bulkCreateUserProfileSnapshot action.
 // returns a []CloudPcUserProfileSnapshotable when successful
 func (m *CloudPCUserSettingsPersistenceDetail) GetUserProfileSnapshots() []CloudPcUserProfileSnapshotable {
 	val, err := m.GetBackingStore().Get("userProfileSnapshots")
@@ -199,7 +199,7 @@ func (m *CloudPCUserSettingsPersistenceDetail) Serialize(writer i878a80d2330e89d
 	return nil
 }
 
-// SetAutoCleanupDetail sets the autoCleanupDetail property value. The autoCleanupDetail property
+// SetAutoCleanupDetail sets the autoCleanupDetail property value. The specific settings which enables auto cleanup inactive detached profiles for user settings persistence. The default value is null
 func (m *CloudPCUserSettingsPersistenceDetail) SetAutoCleanupDetail(value CloudPCUserSettingsPersistenceAutoCleanupDetailable) {
 	err := m.GetBackingStore().Set("autoCleanupDetail", value)
 	if err != nil {
@@ -215,7 +215,7 @@ func (m *CloudPCUserSettingsPersistenceDetail) SetGracePeriodEndDateTime(value *
 	}
 }
 
-// SetSnapshotConfiguration sets the snapshotConfiguration property value. The snapshotConfiguration property
+// SetSnapshotConfiguration sets the snapshotConfiguration property value. The specific settings for automatic snapshots of user settings persistence profiles. The default value is null.
 func (m *CloudPCUserSettingsPersistenceDetail) SetSnapshotConfiguration(value CloudPcUserSettingsPersistenceSnapshotConfigurationable) {
 	err := m.GetBackingStore().Set("snapshotConfiguration", value)
 	if err != nil {
@@ -223,7 +223,7 @@ func (m *CloudPCUserSettingsPersistenceDetail) SetSnapshotConfiguration(value Cl
 	}
 }
 
-// SetStorageConfiguration sets the storageConfiguration property value. The storageConfiguration property
+// SetStorageConfiguration sets the storageConfiguration property value. Configures the storage behavior for persisted user settings. When storageSizingType is fixed, allocatedStorageSizeCategory determines the hard storage cap. When dynamic, allocatedStorageSizeCategory represents the maximum the profile can grow to based on usage. Only applicable for sharedByEntraGroup provisioning policies.
 func (m *CloudPCUserSettingsPersistenceDetail) SetStorageConfiguration(value CloudPcStorageConfigurationable) {
 	err := m.GetBackingStore().Set("storageConfiguration", value)
 	if err != nil {
@@ -231,7 +231,7 @@ func (m *CloudPCUserSettingsPersistenceDetail) SetStorageConfiguration(value Clo
 	}
 }
 
-// SetUserProfileSnapshots sets the userProfileSnapshots property value. The userProfileSnapshots property
+// SetUserProfileSnapshots sets the userProfileSnapshots property value. The collection of point-in-time snapshots of user settings persistence cloud profiles for this assignment. Snapshots are created either automatically by the background service based on snapshotConfiguration, or manually triggered by an IT admin via the bulkCreateUserProfileSnapshot action.
 func (m *CloudPCUserSettingsPersistenceDetail) SetUserProfileSnapshots(value []CloudPcUserProfileSnapshotable) {
 	err := m.GetBackingStore().Set("userProfileSnapshots", value)
 	if err != nil {

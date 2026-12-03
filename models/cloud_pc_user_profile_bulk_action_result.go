@@ -67,7 +67,7 @@ func (m *CloudPcUserProfileBulkActionResult) GetBackingStore() ie8677ce2c7e1b4c2
 	return m.backingStore
 }
 
-// GetFailedCount gets the failedCount property value. The failedCount property
+// GetFailedCount gets the failedCount property value. Indicates the number of input IDs that the backend service rejected during input validation, which prevented the corresponding operations from starting. Read-only.
 // returns a *int32 when successful
 func (m *CloudPcUserProfileBulkActionResult) GetFailedCount() *int32 {
 	val, err := m.GetBackingStore().Get("failedCount")
@@ -130,7 +130,7 @@ func (m *CloudPcUserProfileBulkActionResult) GetOdataType() *string {
 	return nil
 }
 
-// GetTotalCount gets the totalCount property value. The totalCount property
+// GetTotalCount gets the totalCount property value. Indicates the total number of distinct input IDs the service attempted to act on. Read-Only.
 // returns a *int32 when successful
 func (m *CloudPcUserProfileBulkActionResult) GetTotalCount() *int32 {
 	val, err := m.GetBackingStore().Get("totalCount")
@@ -185,7 +185,7 @@ func (m *CloudPcUserProfileBulkActionResult) SetBackingStore(value ie8677ce2c7e1
 	m.backingStore = value
 }
 
-// SetFailedCount sets the failedCount property value. The failedCount property
+// SetFailedCount sets the failedCount property value. Indicates the number of input IDs that the backend service rejected during input validation, which prevented the corresponding operations from starting. Read-only.
 func (m *CloudPcUserProfileBulkActionResult) SetFailedCount(value *int32) {
 	err := m.GetBackingStore().Set("failedCount", value)
 	if err != nil {
@@ -201,7 +201,7 @@ func (m *CloudPcUserProfileBulkActionResult) SetOdataType(value *string) {
 	}
 }
 
-// SetTotalCount sets the totalCount property value. The totalCount property
+// SetTotalCount sets the totalCount property value. Indicates the total number of distinct input IDs the service attempted to act on. Read-Only.
 func (m *CloudPcUserProfileBulkActionResult) SetTotalCount(value *int32) {
 	err := m.GetBackingStore().Set("totalCount", value)
 	if err != nil {

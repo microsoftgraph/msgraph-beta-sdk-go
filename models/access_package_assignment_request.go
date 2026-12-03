@@ -318,6 +318,22 @@ func (m *AccessPackageAssignmentRequest) GetFieldDeserializers() map[string]func
 		}
 		return nil
 	}
+	res["resourceRoleRiskAnalysisResults"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetCollectionOfObjectValues(CreateResourceRoleRiskAnalysisResultFromDiscriminatorValue)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			res := make([]ResourceRoleRiskAnalysisResultable, len(val))
+			for i, v := range val {
+				if v != nil {
+					res[i] = v.(ResourceRoleRiskAnalysisResultable)
+				}
+			}
+			m.SetResourceRoleRiskAnalysisResults(res)
+		}
+		return nil
+	}
 	res["schedule"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetObjectValue(CreateRequestScheduleFromDiscriminatorValue)
 		if err != nil {
@@ -447,6 +463,19 @@ func (m *AccessPackageAssignmentRequest) GetRequestType() *string {
 	}
 	if val != nil {
 		return val.(*string)
+	}
+	return nil
+}
+
+// GetResourceRoleRiskAnalysisResults gets the resourceRoleRiskAnalysisResults property value. Risk analysis results grouped by resource role for this request. Inclusion depends on the caller and read operation. Read-only. Not nullable when included.
+// returns a []ResourceRoleRiskAnalysisResultable when successful
+func (m *AccessPackageAssignmentRequest) GetResourceRoleRiskAnalysisResults() []ResourceRoleRiskAnalysisResultable {
+	val, err := m.GetBackingStore().Get("resourceRoleRiskAnalysisResults")
+	if err != nil {
+		panic(err)
+	}
+	if val != nil {
+		return val.([]ResourceRoleRiskAnalysisResultable)
 	}
 	return nil
 }
@@ -603,6 +632,18 @@ func (m *AccessPackageAssignmentRequest) Serialize(writer i878a80d2330e89d268963
 			return err
 		}
 	}
+	if m.GetResourceRoleRiskAnalysisResults() != nil {
+		cast := make([]i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, len(m.GetResourceRoleRiskAnalysisResults()))
+		for i, v := range m.GetResourceRoleRiskAnalysisResults() {
+			if v != nil {
+				cast[i] = v.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable)
+			}
+		}
+		err = writer.WriteCollectionOfObjectValues("resourceRoleRiskAnalysisResults", cast)
+		if err != nil {
+			return err
+		}
+	}
 	{
 		err = writer.WriteObjectValue("schedule", m.GetSchedule())
 		if err != nil {
@@ -752,6 +793,14 @@ func (m *AccessPackageAssignmentRequest) SetRequestType(value *string) {
 	}
 }
 
+// SetResourceRoleRiskAnalysisResults sets the resourceRoleRiskAnalysisResults property value. Risk analysis results grouped by resource role for this request. Inclusion depends on the caller and read operation. Read-only. Not nullable when included.
+func (m *AccessPackageAssignmentRequest) SetResourceRoleRiskAnalysisResults(value []ResourceRoleRiskAnalysisResultable) {
+	err := m.GetBackingStore().Set("resourceRoleRiskAnalysisResults", value)
+	if err != nil {
+		panic(err)
+	}
+}
+
 // SetSchedule sets the schedule property value. The range of dates that access is to be assigned to the requestor. Read-only.
 func (m *AccessPackageAssignmentRequest) SetSchedule(value RequestScheduleable) {
 	err := m.GetBackingStore().Set("schedule", value)
@@ -787,6 +836,7 @@ type AccessPackageAssignmentRequestable interface {
 	GetRequestState() *string
 	GetRequestStatus() *string
 	GetRequestType() *string
+	GetResourceRoleRiskAnalysisResults() []ResourceRoleRiskAnalysisResultable
 	GetSchedule() RequestScheduleable
 	GetVerifiedCredentialsData() []VerifiedCredentialDataable
 	SetAccessPackage(value AccessPackageable)
@@ -805,6 +855,7 @@ type AccessPackageAssignmentRequestable interface {
 	SetRequestState(value *string)
 	SetRequestStatus(value *string)
 	SetRequestType(value *string)
+	SetResourceRoleRiskAnalysisResults(value []ResourceRoleRiskAnalysisResultable)
 	SetSchedule(value RequestScheduleable)
 	SetVerifiedCredentialsData(value []VerifiedCredentialDataable)
 }

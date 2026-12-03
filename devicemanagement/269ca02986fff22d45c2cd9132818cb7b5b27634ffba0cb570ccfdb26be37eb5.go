@@ -38,9 +38,12 @@ func NewVirtualEndpointProvisioningPoliciesItemAssignmentsItemUserSettingsPersis
 	return NewVirtualEndpointProvisioningPoliciesItemAssignmentsItemUserSettingsPersistenceDetailBulkExportUserProfileSnapshotRequestBuilderInternal(urlParams, requestAdapter)
 }
 
-// Post invoke action bulkExportUserProfileSnapshot
+// Post export selected snapshots to a customer-managed Azure storage account as a long-running operation. This action is bound to the cloudPCUserSettingsPersistenceDetail entity. Use Get subscriptions and Get storage accounts to discover available storage accounts before you export the snapshots.
 // returns a CloudPcUserProfileBulkActionResultable when successful
 // returns a ODataError error when the service returns a 4XX or 5XX status code
+// [Find more info here]
+//
+// [Find more info here]: https://learn.microsoft.com/graph/api/cloudpcusersettingspersistencedetail-bulkexportuserprofilesnapshot?view=graph-rest-beta
 func (m *VirtualEndpointProvisioningPoliciesItemAssignmentsItemUserSettingsPersistenceDetailBulkExportUserProfileSnapshotRequestBuilder) Post(ctx context.Context, body VirtualEndpointProvisioningPoliciesItemAssignmentsItemUserSettingsPersistenceDetailBulkExportUserProfileSnapshotPostRequestBodyable, requestConfiguration *VirtualEndpointProvisioningPoliciesItemAssignmentsItemUserSettingsPersistenceDetailBulkExportUserProfileSnapshotRequestBuilderPostRequestConfiguration) (ie233ee762e29b4ba6970aa2a2efce4b7fde11697ca9ea81099d0f8269309c1be.CloudPcUserProfileBulkActionResultable, error) {
 	requestInfo, err := m.ToPostRequestInformation(ctx, body, requestConfiguration)
 	if err != nil {
@@ -59,7 +62,7 @@ func (m *VirtualEndpointProvisioningPoliciesItemAssignmentsItemUserSettingsPersi
 	return res.(ie233ee762e29b4ba6970aa2a2efce4b7fde11697ca9ea81099d0f8269309c1be.CloudPcUserProfileBulkActionResultable), nil
 }
 
-// ToPostRequestInformation invoke action bulkExportUserProfileSnapshot
+// ToPostRequestInformation export selected snapshots to a customer-managed Azure storage account as a long-running operation. This action is bound to the cloudPCUserSettingsPersistenceDetail entity. Use Get subscriptions and Get storage accounts to discover available storage accounts before you export the snapshots.
 // returns a *RequestInformation when successful
 func (m *VirtualEndpointProvisioningPoliciesItemAssignmentsItemUserSettingsPersistenceDetailBulkExportUserProfileSnapshotRequestBuilder) ToPostRequestInformation(ctx context.Context, body VirtualEndpointProvisioningPoliciesItemAssignmentsItemUserSettingsPersistenceDetailBulkExportUserProfileSnapshotPostRequestBodyable, requestConfiguration *VirtualEndpointProvisioningPoliciesItemAssignmentsItemUserSettingsPersistenceDetailBulkExportUserProfileSnapshotRequestBuilderPostRequestConfiguration) (*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
 	requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.POST, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)

@@ -23,7 +23,7 @@ type ResourcePolicyBuiltInDefinitionsItemPreviousVersionsResourcePolicyDefinitio
 	Options []i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestOption
 }
 
-// ResourcePolicyBuiltInDefinitionsItemPreviousVersionsResourcePolicyDefinitionVersionVersionItemRequestBuilderGetQueryParameters get previousVersions from admin
+// ResourcePolicyBuiltInDefinitionsItemPreviousVersionsResourcePolicyDefinitionVersionVersionItemRequestBuilderGetQueryParameters the previous versions of an active customer-authored or built-in definition. Read-only. Supports $expand.
 type ResourcePolicyBuiltInDefinitionsItemPreviousVersionsResourcePolicyDefinitionVersionVersionItemRequestBuilderGetQueryParameters struct {
 	// Expand related entities
 	Expand []string "uriparametername:\"%24expand\""
@@ -81,7 +81,7 @@ func (m *ResourcePolicyBuiltInDefinitionsItemPreviousVersionsResourcePolicyDefin
 	return nil
 }
 
-// Get get previousVersions from admin
+// Get the previous versions of an active customer-authored or built-in definition. Read-only. Supports $expand.
 // returns a ResourcePolicyDefinitionVersionable when successful
 // returns a ODataError error when the service returns a 4XX or 5XX status code
 func (m *ResourcePolicyBuiltInDefinitionsItemPreviousVersionsResourcePolicyDefinitionVersionVersionItemRequestBuilder) Get(ctx context.Context, requestConfiguration *ResourcePolicyBuiltInDefinitionsItemPreviousVersionsResourcePolicyDefinitionVersionVersionItemRequestBuilderGetRequestConfiguration) (ie233ee762e29b4ba6970aa2a2efce4b7fde11697ca9ea81099d0f8269309c1be.ResourcePolicyDefinitionVersionable, error) {
@@ -135,7 +135,7 @@ func (m *ResourcePolicyBuiltInDefinitionsItemPreviousVersionsResourcePolicyDefin
 	return requestInfo, nil
 }
 
-// ToGetRequestInformation get previousVersions from admin
+// ToGetRequestInformation the previous versions of an active customer-authored or built-in definition. Read-only. Supports $expand.
 // returns a *RequestInformation when successful
 func (m *ResourcePolicyBuiltInDefinitionsItemPreviousVersionsResourcePolicyDefinitionVersionVersionItemRequestBuilder) ToGetRequestInformation(ctx context.Context, requestConfiguration *ResourcePolicyBuiltInDefinitionsItemPreviousVersionsResourcePolicyDefinitionVersionVersionItemRequestBuilderGetRequestConfiguration) (*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
 	requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.GET, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)

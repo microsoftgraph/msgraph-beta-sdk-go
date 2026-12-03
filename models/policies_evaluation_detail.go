@@ -54,7 +54,7 @@ func (m *PoliciesEvaluationDetail) GetAppliedPolicyEffects() *PolicyEffects {
 	return nil
 }
 
-// GetAssignedPolicyDisplayName gets the assignedPolicyDisplayName property value. The assignedPolicyDisplayName property
+// GetAssignedPolicyDisplayName gets the assignedPolicyDisplayName property value. The display name of the evaluated policy definition. Read-only.
 // returns a *string when successful
 func (m *PoliciesEvaluationDetail) GetAssignedPolicyDisplayName() *string {
 	val, err := m.GetBackingStore().Get("assignedPolicyDisplayName")
@@ -67,7 +67,7 @@ func (m *PoliciesEvaluationDetail) GetAssignedPolicyDisplayName() *string {
 	return nil
 }
 
-// GetAssignmentUniqueName gets the assignmentUniqueName property value. The assignmentUniqueName property
+// GetAssignmentUniqueName gets the assignmentUniqueName property value. The unique name of the evaluated assignment. Read-only.
 // returns a *string when successful
 func (m *PoliciesEvaluationDetail) GetAssignmentUniqueName() *string {
 	val, err := m.GetBackingStore().Get("assignmentUniqueName")
@@ -86,7 +86,7 @@ func (m *PoliciesEvaluationDetail) GetBackingStore() ie8677ce2c7e1b4c22e9c3827ec
 	return m.backingStore
 }
 
-// GetEnforcementMode gets the enforcementMode property value. The enforcementMode property
+// GetEnforcementMode gets the enforcementMode property value. The enforcement mode of the evaluated assignment. Null for inline policy evaluations. Read-only. The possible values are: doNotEnforce, enforce, unknownFutureValue.
 // returns a *EnforcementMode when successful
 func (m *PoliciesEvaluationDetail) GetEnforcementMode() *EnforcementMode {
 	val, err := m.GetBackingStore().Get("enforcementMode")
@@ -99,7 +99,7 @@ func (m *PoliciesEvaluationDetail) GetEnforcementMode() *EnforcementMode {
 	return nil
 }
 
-// GetErrorDetails gets the errorDetails property value. The errorDetails property
+// GetErrorDetails gets the errorDetails property value. The loading or evaluation errors for this policy, or null when there are no errors. Read-only.
 // returns a PolicyEvaluationErrorDetailable when successful
 func (m *PoliciesEvaluationDetail) GetErrorDetails() PolicyEvaluationErrorDetailable {
 	val, err := m.GetBackingStore().Get("errorDetails")
@@ -208,7 +208,7 @@ func (m *PoliciesEvaluationDetail) GetOdataType() *string {
 	return nil
 }
 
-// GetReasons gets the reasons property value. The reasons property
+// GetReasons gets the reasons property value. The client-facing reasons supplied by a successfully evaluated noncompliant policy. Returned only when detailed results are requested and the policy supplies reasons. Read-only.
 // returns a []string when successful
 func (m *PoliciesEvaluationDetail) GetReasons() []string {
 	val, err := m.GetBackingStore().Get("reasons")
@@ -261,7 +261,7 @@ func (m *PoliciesEvaluationDetail) SetAppliedPolicyEffects(value *PolicyEffects)
 	}
 }
 
-// SetAssignedPolicyDisplayName sets the assignedPolicyDisplayName property value. The assignedPolicyDisplayName property
+// SetAssignedPolicyDisplayName sets the assignedPolicyDisplayName property value. The display name of the evaluated policy definition. Read-only.
 func (m *PoliciesEvaluationDetail) SetAssignedPolicyDisplayName(value *string) {
 	err := m.GetBackingStore().Set("assignedPolicyDisplayName", value)
 	if err != nil {
@@ -269,7 +269,7 @@ func (m *PoliciesEvaluationDetail) SetAssignedPolicyDisplayName(value *string) {
 	}
 }
 
-// SetAssignmentUniqueName sets the assignmentUniqueName property value. The assignmentUniqueName property
+// SetAssignmentUniqueName sets the assignmentUniqueName property value. The unique name of the evaluated assignment. Read-only.
 func (m *PoliciesEvaluationDetail) SetAssignmentUniqueName(value *string) {
 	err := m.GetBackingStore().Set("assignmentUniqueName", value)
 	if err != nil {
@@ -282,7 +282,7 @@ func (m *PoliciesEvaluationDetail) SetBackingStore(value ie8677ce2c7e1b4c22e9c38
 	m.backingStore = value
 }
 
-// SetEnforcementMode sets the enforcementMode property value. The enforcementMode property
+// SetEnforcementMode sets the enforcementMode property value. The enforcement mode of the evaluated assignment. Null for inline policy evaluations. Read-only. The possible values are: doNotEnforce, enforce, unknownFutureValue.
 func (m *PoliciesEvaluationDetail) SetEnforcementMode(value *EnforcementMode) {
 	err := m.GetBackingStore().Set("enforcementMode", value)
 	if err != nil {
@@ -290,7 +290,7 @@ func (m *PoliciesEvaluationDetail) SetEnforcementMode(value *EnforcementMode) {
 	}
 }
 
-// SetErrorDetails sets the errorDetails property value. The errorDetails property
+// SetErrorDetails sets the errorDetails property value. The loading or evaluation errors for this policy, or null when there are no errors. Read-only.
 func (m *PoliciesEvaluationDetail) SetErrorDetails(value PolicyEvaluationErrorDetailable) {
 	err := m.GetBackingStore().Set("errorDetails", value)
 	if err != nil {
@@ -306,7 +306,7 @@ func (m *PoliciesEvaluationDetail) SetOdataType(value *string) {
 	}
 }
 
-// SetReasons sets the reasons property value. The reasons property
+// SetReasons sets the reasons property value. The client-facing reasons supplied by a successfully evaluated noncompliant policy. Returned only when detailed results are requested and the policy supplies reasons. Read-only.
 func (m *PoliciesEvaluationDetail) SetReasons(value []string) {
 	err := m.GetBackingStore().Set("reasons", value)
 	if err != nil {

@@ -42,6 +42,12 @@ func (m *ConfigurationManagementRequestBuilder) ConfigurationSnapshots() *Config
 	return NewConfigurationManagementConfigurationSnapshotsRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
 }
 
+// ConfigurationTemplates provides operations to manage the configurationTemplates property of the microsoft.graph.configurationManagement entity.
+// returns a *ConfigurationManagementConfigurationTemplatesRequestBuilder when successful
+func (m *ConfigurationManagementRequestBuilder) ConfigurationTemplates() *ConfigurationManagementConfigurationTemplatesRequestBuilder {
+	return NewConfigurationManagementConfigurationTemplatesRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+}
+
 // NewConfigurationManagementRequestBuilderInternal instantiates a new ConfigurationManagementRequestBuilder and sets the default values.
 func NewConfigurationManagementRequestBuilderInternal(pathParameters map[string]string, requestAdapter i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestAdapter) *ConfigurationManagementRequestBuilder {
 	m := &ConfigurationManagementRequestBuilder{

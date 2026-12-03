@@ -472,6 +472,8 @@ func CreateEntityFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487
 					return NewAuthenticationEventsPolicy(), nil
 				case "#microsoft.graph.authenticationFailure":
 					return NewAuthenticationFailure(), nil
+				case "#microsoft.graph.authenticationFeatureTogglePolicy":
+					return NewAuthenticationFeatureTogglePolicy(), nil
 				case "#microsoft.graph.authenticationFlowsPolicy":
 					return NewAuthenticationFlowsPolicy(), nil
 				case "#microsoft.graph.authenticationListener":
@@ -736,6 +738,8 @@ func CreateEntityFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487
 					return NewChromeOSOnboardingSettings(), nil
 				case "#microsoft.graph.claimsMappingPolicy":
 					return NewClaimsMappingPolicy(), nil
+				case "#microsoft.graph.classificationGradingJobResponse":
+					return NewClassificationGradingJobResponse(), nil
 				case "#microsoft.graph.classificationJobResponse":
 					return NewClassificationJobResponse(), nil
 				case "#microsoft.graph.cloudAppSecurityProfile":
@@ -882,6 +886,8 @@ func CreateEntityFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487
 					return NewConfigurationMonitoringResult(), nil
 				case "#microsoft.graph.configurationSnapshotJob":
 					return NewConfigurationSnapshotJob(), nil
+				case "#microsoft.graph.configurationTemplate":
+					return NewConfigurationTemplate(), nil
 				case "#microsoft.graph.connectedOrganization":
 					return NewConnectedOrganization(), nil
 				case "#microsoft.graph.connectionOperation":
@@ -1916,8 +1922,6 @@ func CreateEntityFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487
 					return NewInvalidLicenseAlertIncident(), nil
 				case "#microsoft.graph.investigationInput":
 					return NewInvestigationInput(), nil
-				case "#microsoft.graph.investigationMessage":
-					return NewInvestigationMessage(), nil
 				case "#microsoft.graph.investigationOutput":
 					return NewInvestigationOutput(), nil
 				case "#microsoft.graph.investigationSession":
@@ -2854,6 +2858,10 @@ func CreateEntityFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487
 					return NewPublicKeyInfrastructureRoot(), nil
 				case "#microsoft.graph.publishedResource":
 					return NewPublishedResource(), nil
+				case "#microsoft.graph.pullPrintPrinter":
+					return NewPullPrintPrinter(), nil
+				case "#microsoft.graph.pullPrintPrinterCreateOperation":
+					return NewPullPrintPrinterCreateOperation(), nil
 				case "#microsoft.graph.purchaseInvoiceLine":
 					return NewPurchaseInvoiceLine(), nil
 				case "#microsoft.graph.qrCode":
@@ -3936,6 +3944,10 @@ func CreateEntityFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487
 					return NewWindowsMicrosoftEdgeApp(), nil
 				case "#microsoft.graph.windowsMobileMSI":
 					return NewWindowsMobileMSI(), nil
+				case "#microsoft.graph.windowsMsiProductCodeDiscovery":
+					return NewWindowsMsiProductCodeDiscovery(), nil
+				case "#microsoft.graph.windowsPackageFullNameDiscovery":
+					return NewWindowsPackageFullNameDiscovery(), nil
 				case "#microsoft.graph.windowsPhone81AppX":
 					return NewWindowsPhone81AppX(), nil
 				case "#microsoft.graph.windowsPhone81AppXBundle":
@@ -3978,10 +3990,16 @@ func CreateEntityFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487
 					return NewWindowsQualityUpdateProfileAssignment(), nil
 				case "#microsoft.graph.windowsRestoreDeviceEnrollmentConfiguration":
 					return NewWindowsRestoreDeviceEnrollmentConfiguration(), nil
+				case "#microsoft.graph.windowsRestrictedSoftware":
+					return NewWindowsRestrictedSoftware(), nil
 				case "#microsoft.graph.windowsSetting":
 					return NewWindowsSetting(), nil
 				case "#microsoft.graph.windowsSettingInstance":
 					return NewWindowsSettingInstance(), nil
+				case "#microsoft.graph.windowsSoftwareCompliancePolicy":
+					return NewWindowsSoftwareCompliancePolicy(), nil
+				case "#microsoft.graph.windowsSoftwareDiscovery":
+					return NewWindowsSoftwareDiscovery(), nil
 				case "#microsoft.graph.windowsStoreApp":
 					return NewWindowsStoreApp(), nil
 				case "#microsoft.graph.windowsUniversalAppX":

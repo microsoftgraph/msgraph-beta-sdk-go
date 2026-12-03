@@ -224,6 +224,16 @@ func (m *AndroidWorkProfileGeneralDeviceConfiguration) GetFieldDeserializers() m
 		}
 		return nil
 	}
+	res["workAccountSetupConfigAuthenticationType"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetEnumValue(ParseAndroidWorkProfileWorkAccountSetupConfigAuthenticationType)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetWorkAccountSetupConfigAuthenticationType(val.(*AndroidWorkProfileWorkAccountSetupConfigAuthenticationType))
+		}
+		return nil
+	}
 	res["workProfileAccountUse"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetEnumValue(ParseAndroidWorkProfileAccountUse)
 		if err != nil {
@@ -725,6 +735,19 @@ func (m *AndroidWorkProfileGeneralDeviceConfiguration) GetVpnEnableAlwaysOnLockd
 	}
 	if val != nil {
 		return val.(*bool)
+	}
+	return nil
+}
+
+// GetWorkAccountSetupConfigAuthenticationType gets the workAccountSetupConfigAuthenticationType property value. Indicates the authentication requirement for the user's Google Workspace account on an Android Work Profile device.
+// returns a *AndroidWorkProfileWorkAccountSetupConfigAuthenticationType when successful
+func (m *AndroidWorkProfileGeneralDeviceConfiguration) GetWorkAccountSetupConfigAuthenticationType() *AndroidWorkProfileWorkAccountSetupConfigAuthenticationType {
+	val, err := m.GetBackingStore().Get("workAccountSetupConfigAuthenticationType")
+	if err != nil {
+		panic(err)
+	}
+	if val != nil {
+		return val.(*AndroidWorkProfileWorkAccountSetupConfigAuthenticationType)
 	}
 	return nil
 }
@@ -1249,6 +1272,13 @@ func (m *AndroidWorkProfileGeneralDeviceConfiguration) Serialize(writer i878a80d
 			return err
 		}
 	}
+	if m.GetWorkAccountSetupConfigAuthenticationType() != nil {
+		cast := (*m.GetWorkAccountSetupConfigAuthenticationType()).String()
+		err = writer.WriteStringValue("workAccountSetupConfigAuthenticationType", &cast)
+		if err != nil {
+			return err
+		}
+	}
 	if m.GetWorkProfileAccountUse() != nil {
 		cast := (*m.GetWorkProfileAccountUse()).String()
 		err = writer.WriteStringValue("workProfileAccountUse", &cast)
@@ -1577,6 +1607,14 @@ func (m *AndroidWorkProfileGeneralDeviceConfiguration) SetVpnEnableAlwaysOnLockd
 	}
 }
 
+// SetWorkAccountSetupConfigAuthenticationType sets the workAccountSetupConfigAuthenticationType property value. Indicates the authentication requirement for the user's Google Workspace account on an Android Work Profile device.
+func (m *AndroidWorkProfileGeneralDeviceConfiguration) SetWorkAccountSetupConfigAuthenticationType(value *AndroidWorkProfileWorkAccountSetupConfigAuthenticationType) {
+	err := m.GetBackingStore().Set("workAccountSetupConfigAuthenticationType", value)
+	if err != nil {
+		panic(err)
+	}
+}
+
 // SetWorkProfileAccountUse sets the workProfileAccountUse property value. An enum representing possible values for account use in work profile.
 func (m *AndroidWorkProfileGeneralDeviceConfiguration) SetWorkProfileAccountUse(value *AndroidWorkProfileAccountUse) {
 	err := m.GetBackingStore().Set("workProfileAccountUse", value)
@@ -1852,6 +1890,7 @@ type AndroidWorkProfileGeneralDeviceConfigurationable interface {
 	GetSecurityRequireVerifyApps() *bool
 	GetVpnAlwaysOnPackageIdentifier() *string
 	GetVpnEnableAlwaysOnLockdownMode() *bool
+	GetWorkAccountSetupConfigAuthenticationType() *AndroidWorkProfileWorkAccountSetupConfigAuthenticationType
 	GetWorkProfileAccountUse() *AndroidWorkProfileAccountUse
 	GetWorkProfileAllowAppInstallsFromUnknownSources() *bool
 	GetWorkProfileAllowWidgets() *bool
@@ -1900,6 +1939,7 @@ type AndroidWorkProfileGeneralDeviceConfigurationable interface {
 	SetSecurityRequireVerifyApps(value *bool)
 	SetVpnAlwaysOnPackageIdentifier(value *string)
 	SetVpnEnableAlwaysOnLockdownMode(value *bool)
+	SetWorkAccountSetupConfigAuthenticationType(value *AndroidWorkProfileWorkAccountSetupConfigAuthenticationType)
 	SetWorkProfileAccountUse(value *AndroidWorkProfileAccountUse)
 	SetWorkProfileAllowAppInstallsFromUnknownSources(value *bool)
 	SetWorkProfileAllowWidgets(value *bool)

@@ -26,6 +26,19 @@ func CreateChatFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487ee
 	return NewChat(), nil
 }
 
+// GetChannelMigrationDetails gets the channelMigrationDetails property value. The channelMigrationDetails property
+// returns a ChatToChannelMigrationDetailsable when successful
+func (m *Chat) GetChannelMigrationDetails() ChatToChannelMigrationDetailsable {
+	val, err := m.GetBackingStore().Get("channelMigrationDetails")
+	if err != nil {
+		panic(err)
+	}
+	if val != nil {
+		return val.(ChatToChannelMigrationDetailsable)
+	}
+	return nil
+}
+
 // GetChatType gets the chatType property value. The chatType property
 // returns a *ChatType when successful
 func (m *Chat) GetChatType() *ChatType {
@@ -69,6 +82,16 @@ func (m *Chat) GetCreatedDateTime() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16
 // returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error when successful
 func (m *Chat) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 	res := m.Entity.GetFieldDeserializers()
+	res["channelMigrationDetails"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetObjectValue(CreateChatToChannelMigrationDetailsFromDiscriminatorValue)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetChannelMigrationDetails(val.(ChatToChannelMigrationDetailsable))
+		}
+		return nil
+	}
 	res["chatType"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetEnumValue(ParseChatType)
 		if err != nil {
@@ -570,6 +593,12 @@ func (m *Chat) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c49
 	if err != nil {
 		return err
 	}
+	{
+		err = writer.WriteObjectValue("channelMigrationDetails", m.GetChannelMigrationDetails())
+		if err != nil {
+			return err
+		}
+	}
 	if m.GetChatType() != nil {
 		cast := (*m.GetChatType()).String()
 		err = writer.WriteStringValue("chatType", &cast)
@@ -749,6 +778,14 @@ func (m *Chat) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c49
 	return nil
 }
 
+// SetChannelMigrationDetails sets the channelMigrationDetails property value. The channelMigrationDetails property
+func (m *Chat) SetChannelMigrationDetails(value ChatToChannelMigrationDetailsable) {
+	err := m.GetBackingStore().Set("channelMigrationDetails", value)
+	if err != nil {
+		panic(err)
+	}
+}
+
 // SetChatType sets the chatType property value. The chatType property
 func (m *Chat) SetChatType(value *ChatType) {
 	err := m.GetBackingStore().Set("chatType", value)
@@ -920,6 +957,7 @@ func (m *Chat) SetWebUrl(value *string) {
 type Chatable interface {
 	Entityable
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
+	GetChannelMigrationDetails() ChatToChannelMigrationDetailsable
 	GetChatType() *ChatType
 	GetCreatedBy() IdentitySetable
 	GetCreatedDateTime() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
@@ -941,6 +979,7 @@ type Chatable interface {
 	GetTopic() *string
 	GetViewpoint() ChatViewpointable
 	GetWebUrl() *string
+	SetChannelMigrationDetails(value ChatToChannelMigrationDetailsable)
 	SetChatType(value *ChatType)
 	SetCreatedBy(value IdentitySetable)
 	SetCreatedDateTime(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)

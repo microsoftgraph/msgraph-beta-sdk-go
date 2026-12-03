@@ -107,6 +107,32 @@ func (m *WindowsUpdateForBusinessConfiguration) GetDeadlineForQualityUpdatesInDa
 	return nil
 }
 
+// GetDeadlineGracePeriodForFeatureUpdatesInDays gets the deadlineGracePeriodForFeatureUpdatesInDays property value. Number of days after the feature update deadline until restarts occur automatically, with valid range from 0 to 7 days. Returned by default. Query parameters are not supported.
+// returns a *int32 when successful
+func (m *WindowsUpdateForBusinessConfiguration) GetDeadlineGracePeriodForFeatureUpdatesInDays() *int32 {
+	val, err := m.GetBackingStore().Get("deadlineGracePeriodForFeatureUpdatesInDays")
+	if err != nil {
+		panic(err)
+	}
+	if val != nil {
+		return val.(*int32)
+	}
+	return nil
+}
+
+// GetDeadlineGracePeriodForQualityUpdatesInDays gets the deadlineGracePeriodForQualityUpdatesInDays property value. Number of days after the quality update deadline until restarts occur automatically, with valid range from 0 to 7 days. Returned by default. Query parameters are not supported.
+// returns a *int32 when successful
+func (m *WindowsUpdateForBusinessConfiguration) GetDeadlineGracePeriodForQualityUpdatesInDays() *int32 {
+	val, err := m.GetBackingStore().Get("deadlineGracePeriodForQualityUpdatesInDays")
+	if err != nil {
+		panic(err)
+	}
+	if val != nil {
+		return val.(*int32)
+	}
+	return nil
+}
+
 // GetDeadlineGracePeriodInDays gets the deadlineGracePeriodInDays property value. Number of days after deadline until restarts occur automatically with valid range from 0 to 7 days. Returned by default. Query parameters are not supported.
 // returns a *int32 when successful
 func (m *WindowsUpdateForBusinessConfiguration) GetDeadlineGracePeriodInDays() *int32 {
@@ -340,6 +366,26 @@ func (m *WindowsUpdateForBusinessConfiguration) GetFieldDeserializers() map[stri
 		}
 		return nil
 	}
+	res["deadlineGracePeriodForFeatureUpdatesInDays"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetInt32Value()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetDeadlineGracePeriodForFeatureUpdatesInDays(val)
+		}
+		return nil
+	}
+	res["deadlineGracePeriodForQualityUpdatesInDays"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetInt32Value()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetDeadlineGracePeriodForQualityUpdatesInDays(val)
+		}
+		return nil
+	}
 	res["deadlineGracePeriodInDays"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetInt32Value()
 		if err != nil {
@@ -497,6 +543,26 @@ func (m *WindowsUpdateForBusinessConfiguration) GetFieldDeserializers() map[stri
 		}
 		if val != nil {
 			m.SetPostponeRebootUntilAfterDeadline(val)
+		}
+		return nil
+	}
+	res["postponeRebootUntilAfterDeadlineForFeatureUpdates"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetEnumValue(ParseEnablement)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetPostponeRebootUntilAfterDeadlineForFeatureUpdates(val.(*Enablement))
+		}
+		return nil
+	}
+	res["postponeRebootUntilAfterDeadlineForQualityUpdates"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetEnumValue(ParseEnablement)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetPostponeRebootUntilAfterDeadlineForQualityUpdates(val.(*Enablement))
 		}
 		return nil
 	}
@@ -678,6 +744,32 @@ func (m *WindowsUpdateForBusinessConfiguration) GetPostponeRebootUntilAfterDeadl
 	}
 	if val != nil {
 		return val.(*bool)
+	}
+	return nil
+}
+
+// GetPostponeRebootUntilAfterDeadlineForFeatureUpdates gets the postponeRebootUntilAfterDeadlineForFeatureUpdates property value. Possible values of a property
+// returns a *Enablement when successful
+func (m *WindowsUpdateForBusinessConfiguration) GetPostponeRebootUntilAfterDeadlineForFeatureUpdates() *Enablement {
+	val, err := m.GetBackingStore().Get("postponeRebootUntilAfterDeadlineForFeatureUpdates")
+	if err != nil {
+		panic(err)
+	}
+	if val != nil {
+		return val.(*Enablement)
+	}
+	return nil
+}
+
+// GetPostponeRebootUntilAfterDeadlineForQualityUpdates gets the postponeRebootUntilAfterDeadlineForQualityUpdates property value. Possible values of a property
+// returns a *Enablement when successful
+func (m *WindowsUpdateForBusinessConfiguration) GetPostponeRebootUntilAfterDeadlineForQualityUpdates() *Enablement {
+	val, err := m.GetBackingStore().Get("postponeRebootUntilAfterDeadlineForQualityUpdates")
+	if err != nil {
+		panic(err)
+	}
+	if val != nil {
+		return val.(*Enablement)
 	}
 	return nil
 }
@@ -910,6 +1002,18 @@ func (m *WindowsUpdateForBusinessConfiguration) Serialize(writer i878a80d2330e89
 		}
 	}
 	{
+		err = writer.WriteInt32Value("deadlineGracePeriodForFeatureUpdatesInDays", m.GetDeadlineGracePeriodForFeatureUpdatesInDays())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err = writer.WriteInt32Value("deadlineGracePeriodForQualityUpdatesInDays", m.GetDeadlineGracePeriodForQualityUpdatesInDays())
+		if err != nil {
+			return err
+		}
+	}
+	{
 		err = writer.WriteInt32Value("deadlineGracePeriodInDays", m.GetDeadlineGracePeriodInDays())
 		if err != nil {
 			return err
@@ -996,6 +1100,20 @@ func (m *WindowsUpdateForBusinessConfiguration) Serialize(writer i878a80d2330e89
 	}
 	{
 		err = writer.WriteBoolValue("postponeRebootUntilAfterDeadline", m.GetPostponeRebootUntilAfterDeadline())
+		if err != nil {
+			return err
+		}
+	}
+	if m.GetPostponeRebootUntilAfterDeadlineForFeatureUpdates() != nil {
+		cast := (*m.GetPostponeRebootUntilAfterDeadlineForFeatureUpdates()).String()
+		err = writer.WriteStringValue("postponeRebootUntilAfterDeadlineForFeatureUpdates", &cast)
+		if err != nil {
+			return err
+		}
+	}
+	if m.GetPostponeRebootUntilAfterDeadlineForQualityUpdates() != nil {
+		cast := (*m.GetPostponeRebootUntilAfterDeadlineForQualityUpdates()).String()
+		err = writer.WriteStringValue("postponeRebootUntilAfterDeadlineForQualityUpdates", &cast)
 		if err != nil {
 			return err
 		}
@@ -1134,6 +1252,22 @@ func (m *WindowsUpdateForBusinessConfiguration) SetDeadlineForQualityUpdatesInDa
 	}
 }
 
+// SetDeadlineGracePeriodForFeatureUpdatesInDays sets the deadlineGracePeriodForFeatureUpdatesInDays property value. Number of days after the feature update deadline until restarts occur automatically, with valid range from 0 to 7 days. Returned by default. Query parameters are not supported.
+func (m *WindowsUpdateForBusinessConfiguration) SetDeadlineGracePeriodForFeatureUpdatesInDays(value *int32) {
+	err := m.GetBackingStore().Set("deadlineGracePeriodForFeatureUpdatesInDays", value)
+	if err != nil {
+		panic(err)
+	}
+}
+
+// SetDeadlineGracePeriodForQualityUpdatesInDays sets the deadlineGracePeriodForQualityUpdatesInDays property value. Number of days after the quality update deadline until restarts occur automatically, with valid range from 0 to 7 days. Returned by default. Query parameters are not supported.
+func (m *WindowsUpdateForBusinessConfiguration) SetDeadlineGracePeriodForQualityUpdatesInDays(value *int32) {
+	err := m.GetBackingStore().Set("deadlineGracePeriodForQualityUpdatesInDays", value)
+	if err != nil {
+		panic(err)
+	}
+}
+
 // SetDeadlineGracePeriodInDays sets the deadlineGracePeriodInDays property value. Number of days after deadline until restarts occur automatically with valid range from 0 to 7 days. Returned by default. Query parameters are not supported.
 func (m *WindowsUpdateForBusinessConfiguration) SetDeadlineGracePeriodInDays(value *int32) {
 	err := m.GetBackingStore().Set("deadlineGracePeriodInDays", value)
@@ -1262,6 +1396,22 @@ func (m *WindowsUpdateForBusinessConfiguration) SetPostponeRebootUntilAfterDeadl
 	}
 }
 
+// SetPostponeRebootUntilAfterDeadlineForFeatureUpdates sets the postponeRebootUntilAfterDeadlineForFeatureUpdates property value. Possible values of a property
+func (m *WindowsUpdateForBusinessConfiguration) SetPostponeRebootUntilAfterDeadlineForFeatureUpdates(value *Enablement) {
+	err := m.GetBackingStore().Set("postponeRebootUntilAfterDeadlineForFeatureUpdates", value)
+	if err != nil {
+		panic(err)
+	}
+}
+
+// SetPostponeRebootUntilAfterDeadlineForQualityUpdates sets the postponeRebootUntilAfterDeadlineForQualityUpdates property value. Possible values of a property
+func (m *WindowsUpdateForBusinessConfiguration) SetPostponeRebootUntilAfterDeadlineForQualityUpdates(value *Enablement) {
+	err := m.GetBackingStore().Set("postponeRebootUntilAfterDeadlineForQualityUpdates", value)
+	if err != nil {
+		panic(err)
+	}
+}
+
 // SetPrereleaseFeatures sets the prereleaseFeatures property value. Possible values for pre-release features.
 func (m *WindowsUpdateForBusinessConfiguration) SetPrereleaseFeatures(value *PrereleaseFeatures) {
 	err := m.GetBackingStore().Set("prereleaseFeatures", value)
@@ -1383,6 +1533,8 @@ type WindowsUpdateForBusinessConfigurationable interface {
 	GetBusinessReadyUpdatesOnly() *WindowsUpdateType
 	GetDeadlineForFeatureUpdatesInDays() *int32
 	GetDeadlineForQualityUpdatesInDays() *int32
+	GetDeadlineGracePeriodForFeatureUpdatesInDays() *int32
+	GetDeadlineGracePeriodForQualityUpdatesInDays() *int32
 	GetDeadlineGracePeriodInDays() *int32
 	GetDeliveryOptimizationMode() *WindowsDeliveryOptimizationMode
 	GetDriversExcluded() *bool
@@ -1399,6 +1551,8 @@ type WindowsUpdateForBusinessConfigurationable interface {
 	GetInstallationSchedule() WindowsUpdateInstallScheduleTypeable
 	GetMicrosoftUpdateServiceAllowed() *bool
 	GetPostponeRebootUntilAfterDeadline() *bool
+	GetPostponeRebootUntilAfterDeadlineForFeatureUpdates() *Enablement
+	GetPostponeRebootUntilAfterDeadlineForQualityUpdates() *Enablement
 	GetPrereleaseFeatures() *PrereleaseFeatures
 	GetQualityUpdatesDeferralPeriodInDays() *int32
 	GetQualityUpdatesPaused() *bool
@@ -1419,6 +1573,8 @@ type WindowsUpdateForBusinessConfigurationable interface {
 	SetBusinessReadyUpdatesOnly(value *WindowsUpdateType)
 	SetDeadlineForFeatureUpdatesInDays(value *int32)
 	SetDeadlineForQualityUpdatesInDays(value *int32)
+	SetDeadlineGracePeriodForFeatureUpdatesInDays(value *int32)
+	SetDeadlineGracePeriodForQualityUpdatesInDays(value *int32)
 	SetDeadlineGracePeriodInDays(value *int32)
 	SetDeliveryOptimizationMode(value *WindowsDeliveryOptimizationMode)
 	SetDriversExcluded(value *bool)
@@ -1435,6 +1591,8 @@ type WindowsUpdateForBusinessConfigurationable interface {
 	SetInstallationSchedule(value WindowsUpdateInstallScheduleTypeable)
 	SetMicrosoftUpdateServiceAllowed(value *bool)
 	SetPostponeRebootUntilAfterDeadline(value *bool)
+	SetPostponeRebootUntilAfterDeadlineForFeatureUpdates(value *Enablement)
+	SetPostponeRebootUntilAfterDeadlineForQualityUpdates(value *Enablement)
 	SetPrereleaseFeatures(value *PrereleaseFeatures)
 	SetQualityUpdatesDeferralPeriodInDays(value *int32)
 	SetQualityUpdatesPaused(value *bool)

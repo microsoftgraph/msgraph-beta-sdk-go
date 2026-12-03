@@ -152,6 +152,16 @@ func (m *AndroidManagedStoreAccountEnterpriseSettings) GetFieldDeserializers() m
 		}
 		return nil
 	}
+	res["googleEnterpriseId"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetStringValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetGoogleEnterpriseId(val)
+		}
+		return nil
+	}
 	res["lastAppSyncDateTime"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetTimeValue()
 		if err != nil {
@@ -245,6 +255,19 @@ func (m *AndroidManagedStoreAccountEnterpriseSettings) GetFieldDeserializers() m
 		return nil
 	}
 	return res
+}
+
+// GetGoogleEnterpriseId gets the googleEnterpriseId property value. The Google enterprise identifier associated with the tenant's Managed Google Play binding. Read-only.
+// returns a *string when successful
+func (m *AndroidManagedStoreAccountEnterpriseSettings) GetGoogleEnterpriseId() *string {
+	val, err := m.GetBackingStore().Get("googleEnterpriseId")
+	if err != nil {
+		panic(err)
+	}
+	if val != nil {
+		return val.(*string)
+	}
+	return nil
 }
 
 // GetLastAppSyncDateTime gets the lastAppSyncDateTime property value. Last completion time for app sync
@@ -488,6 +511,14 @@ func (m *AndroidManagedStoreAccountEnterpriseSettings) SetEnrollmentTarget(value
 	}
 }
 
+// SetGoogleEnterpriseId sets the googleEnterpriseId property value. The Google enterprise identifier associated with the tenant's Managed Google Play binding. Read-only.
+func (m *AndroidManagedStoreAccountEnterpriseSettings) SetGoogleEnterpriseId(value *string) {
+	err := m.GetBackingStore().Set("googleEnterpriseId", value)
+	if err != nil {
+		panic(err)
+	}
+}
+
 // SetLastAppSyncDateTime sets the lastAppSyncDateTime property value. Last completion time for app sync
 func (m *AndroidManagedStoreAccountEnterpriseSettings) SetLastAppSyncDateTime(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time) {
 	err := m.GetBackingStore().Set("lastAppSyncDateTime", value)
@@ -560,6 +591,7 @@ type AndroidManagedStoreAccountEnterpriseSettingsable interface {
 	GetCompanyCodes() []AndroidEnrollmentCompanyCodeable
 	GetDeviceOwnerManagementEnabled() *bool
 	GetEnrollmentTarget() *AndroidManagedStoreAccountEnrollmentTarget
+	GetGoogleEnterpriseId() *string
 	GetLastAppSyncDateTime() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	GetLastAppSyncStatus() *AndroidManagedStoreAccountAppSyncStatus
 	GetLastModifiedDateTime() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
@@ -573,6 +605,7 @@ type AndroidManagedStoreAccountEnterpriseSettingsable interface {
 	SetCompanyCodes(value []AndroidEnrollmentCompanyCodeable)
 	SetDeviceOwnerManagementEnabled(value *bool)
 	SetEnrollmentTarget(value *AndroidManagedStoreAccountEnrollmentTarget)
+	SetGoogleEnterpriseId(value *string)
 	SetLastAppSyncDateTime(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
 	SetLastAppSyncStatus(value *AndroidManagedStoreAccountAppSyncStatus)
 	SetLastModifiedDateTime(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)

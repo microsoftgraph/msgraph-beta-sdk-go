@@ -138,6 +138,12 @@ func (m *ConfigurationManagementConfigurationMonitorsConfigurationMonitorItemReq
 	return res.(ie233ee762e29b4ba6970aa2a2efce4b7fde11697ca9ea81099d0f8269309c1be.ConfigurationMonitorable), nil
 }
 
+// Template provides operations to manage the template property of the microsoft.graph.configurationMonitor entity.
+// returns a *ConfigurationManagementConfigurationMonitorsItemTemplateRequestBuilder when successful
+func (m *ConfigurationManagementConfigurationMonitorsConfigurationMonitorItemRequestBuilder) Template() *ConfigurationManagementConfigurationMonitorsItemTemplateRequestBuilder {
+	return NewConfigurationManagementConfigurationMonitorsItemTemplateRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+}
+
 // ToDeleteRequestInformation delete a configurationMonitor object permanently. When deleted, the configurationMonitor data can't be restored.
 // returns a *RequestInformation when successful
 func (m *ConfigurationManagementConfigurationMonitorsConfigurationMonitorItemRequestBuilder) ToDeleteRequestInformation(ctx context.Context, requestConfiguration *ConfigurationManagementConfigurationMonitorsConfigurationMonitorItemRequestBuilderDeleteRequestConfiguration) (*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {

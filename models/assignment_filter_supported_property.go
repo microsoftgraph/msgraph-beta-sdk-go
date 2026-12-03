@@ -48,6 +48,32 @@ func (m *AssignmentFilterSupportedProperty) GetBackingStore() ie8677ce2c7e1b4c22
 	return m.backingStore
 }
 
+// GetDataSourceEntity gets the dataSourceEntity property value. The data platform entity used to source the property.
+// returns a *string when successful
+func (m *AssignmentFilterSupportedProperty) GetDataSourceEntity() *string {
+	val, err := m.GetBackingStore().Get("dataSourceEntity")
+	if err != nil {
+		panic(err)
+	}
+	if val != nil {
+		return val.(*string)
+	}
+	return nil
+}
+
+// GetDataSourceProperty gets the dataSourceProperty property value. The data platform property or expression used to source the property.
+// returns a *string when successful
+func (m *AssignmentFilterSupportedProperty) GetDataSourceProperty() *string {
+	val, err := m.GetBackingStore().Get("dataSourceProperty")
+	if err != nil {
+		panic(err)
+	}
+	if val != nil {
+		return val.(*string)
+	}
+	return nil
+}
+
 // GetDataType gets the dataType property value. The data type of the property.
 // returns a *string when successful
 func (m *AssignmentFilterSupportedProperty) GetDataType() *string {
@@ -78,6 +104,26 @@ func (m *AssignmentFilterSupportedProperty) GetEvaluationSource() *AssignmentFil
 // returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error when successful
 func (m *AssignmentFilterSupportedProperty) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 	res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
+	res["dataSourceEntity"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetStringValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetDataSourceEntity(val)
+		}
+		return nil
+	}
+	res["dataSourceProperty"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetStringValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetDataSourceProperty(val)
+		}
+		return nil
+	}
 	res["dataType"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetStringValue()
 		if err != nil {
@@ -324,6 +370,22 @@ func (m *AssignmentFilterSupportedProperty) SetBackingStore(value ie8677ce2c7e1b
 	m.backingStore = value
 }
 
+// SetDataSourceEntity sets the dataSourceEntity property value. The data platform entity used to source the property.
+func (m *AssignmentFilterSupportedProperty) SetDataSourceEntity(value *string) {
+	err := m.GetBackingStore().Set("dataSourceEntity", value)
+	if err != nil {
+		panic(err)
+	}
+}
+
+// SetDataSourceProperty sets the dataSourceProperty property value. The data platform property or expression used to source the property.
+func (m *AssignmentFilterSupportedProperty) SetDataSourceProperty(value *string) {
+	err := m.GetBackingStore().Set("dataSourceProperty", value)
+	if err != nil {
+		panic(err)
+	}
+}
+
 // SetDataType sets the dataType property value. The data type of the property.
 func (m *AssignmentFilterSupportedProperty) SetDataType(value *string) {
 	err := m.GetBackingStore().Set("dataType", value)
@@ -393,6 +455,8 @@ type AssignmentFilterSupportedPropertyable interface {
 	ie8677ce2c7e1b4c22e9c3827ecd078d41185424dd9eeb92b7d971ed2d49a392e.BackedModel
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
 	GetBackingStore() ie8677ce2c7e1b4c22e9c3827ecd078d41185424dd9eeb92b7d971ed2d49a392e.BackingStore
+	GetDataSourceEntity() *string
+	GetDataSourceProperty() *string
 	GetDataType() *string
 	GetEvaluationSource() *AssignmentFilterPropertyEvaluationSource
 	GetIsCollection() *bool
@@ -402,6 +466,8 @@ type AssignmentFilterSupportedPropertyable interface {
 	GetSupportedOperators() []AssignmentFilterOperator
 	GetSupportedValues() []string
 	SetBackingStore(value ie8677ce2c7e1b4c22e9c3827ecd078d41185424dd9eeb92b7d971ed2d49a392e.BackingStore)
+	SetDataSourceEntity(value *string)
+	SetDataSourceProperty(value *string)
 	SetDataType(value *string)
 	SetEvaluationSource(value *AssignmentFilterPropertyEvaluationSource)
 	SetIsCollection(value *bool)

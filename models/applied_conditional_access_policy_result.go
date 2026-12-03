@@ -18,10 +18,11 @@ const (
 	REPORTONLYINTERRUPTED_APPLIEDCONDITIONALACCESSPOLICYRESULT
 	NOTAPPLIEDALLAPPSEXCLUSION_APPLIEDCONDITIONALACCESSPOLICYRESULT
 	REPORTONLYNOTAPPLIEDALLAPPSEXCLUSION_APPLIEDCONDITIONALACCESSPOLICYRESULT
+	NOTENOUGHINFORMATION_APPLIEDCONDITIONALACCESSPOLICYRESULT
 )
 
 func (i AppliedConditionalAccessPolicyResult) String() string {
-	return []string{"success", "failure", "notApplied", "notEnabled", "unknown", "unknownFutureValue", "reportOnlySuccess", "reportOnlyFailure", "reportOnlyNotApplied", "reportOnlyInterrupted", "notAppliedAllAppsExclusion", "reportOnlyNotAppliedAllAppsExclusion"}[i]
+	return []string{"success", "failure", "notApplied", "notEnabled", "unknown", "unknownFutureValue", "reportOnlySuccess", "reportOnlyFailure", "reportOnlyNotApplied", "reportOnlyInterrupted", "notAppliedAllAppsExclusion", "reportOnlyNotAppliedAllAppsExclusion", "notEnoughInformation"}[i]
 }
 
 func ParseAppliedConditionalAccessPolicyResult(v string) (any, error) {
@@ -51,6 +52,8 @@ func ParseAppliedConditionalAccessPolicyResult(v string) (any, error) {
 		result = NOTAPPLIEDALLAPPSEXCLUSION_APPLIEDCONDITIONALACCESSPOLICYRESULT
 	case "reportOnlyNotAppliedAllAppsExclusion":
 		result = REPORTONLYNOTAPPLIEDALLAPPSEXCLUSION_APPLIEDCONDITIONALACCESSPOLICYRESULT
+	case "notEnoughInformation":
+		result = NOTENOUGHINFORMATION_APPLIEDCONDITIONALACCESSPOLICYRESULT
 	default:
 		return nil, nil
 	}

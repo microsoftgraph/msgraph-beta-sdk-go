@@ -15,7 +15,7 @@ type ResourcePolicyBuiltInDefinitionsResourcePolicyDefinitionUniqueNameItemReque
 	i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.BaseRequestBuilder
 }
 
-// ResourcePolicyBuiltInDefinitionsResourcePolicyDefinitionUniqueNameItemRequestBuilderGetQueryParameters get builtInDefinitions from admin
+// ResourcePolicyBuiltInDefinitionsResourcePolicyDefinitionUniqueNameItemRequestBuilderGetQueryParameters the read-only Microsoft-authored policy definitions available to the tenant. Built-in definitions and their previous versions can't be created, updated, or deleted by callers.
 type ResourcePolicyBuiltInDefinitionsResourcePolicyDefinitionUniqueNameItemRequestBuilderGetQueryParameters struct {
 	// Expand related entities
 	Expand []string "uriparametername:\"%24expand\""
@@ -54,7 +54,7 @@ func NewResourcePolicyBuiltInDefinitionsResourcePolicyDefinitionUniqueNameItemRe
 	return NewResourcePolicyBuiltInDefinitionsResourcePolicyDefinitionUniqueNameItemRequestBuilderInternal(urlParams, requestAdapter)
 }
 
-// Get get builtInDefinitions from admin
+// Get the read-only Microsoft-authored policy definitions available to the tenant. Built-in definitions and their previous versions can't be created, updated, or deleted by callers.
 // returns a ResourcePolicyDefinitionable when successful
 // returns a ODataError error when the service returns a 4XX or 5XX status code
 func (m *ResourcePolicyBuiltInDefinitionsResourcePolicyDefinitionUniqueNameItemRequestBuilder) Get(ctx context.Context, requestConfiguration *ResourcePolicyBuiltInDefinitionsResourcePolicyDefinitionUniqueNameItemRequestBuilderGetRequestConfiguration) (ie233ee762e29b4ba6970aa2a2efce4b7fde11697ca9ea81099d0f8269309c1be.ResourcePolicyDefinitionable, error) {
@@ -87,7 +87,7 @@ func (m *ResourcePolicyBuiltInDefinitionsResourcePolicyDefinitionUniqueNameItemR
 	return NewResourcePolicyBuiltInDefinitionsItemRestoreRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
 }
 
-// ToGetRequestInformation get builtInDefinitions from admin
+// ToGetRequestInformation the read-only Microsoft-authored policy definitions available to the tenant. Built-in definitions and their previous versions can't be created, updated, or deleted by callers.
 // returns a *RequestInformation when successful
 func (m *ResourcePolicyBuiltInDefinitionsResourcePolicyDefinitionUniqueNameItemRequestBuilder) ToGetRequestInformation(ctx context.Context, requestConfiguration *ResourcePolicyBuiltInDefinitionsResourcePolicyDefinitionUniqueNameItemRequestBuilderGetRequestConfiguration) (*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
 	requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.GET, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)

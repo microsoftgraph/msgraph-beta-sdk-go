@@ -23,7 +23,7 @@ type ResourcePolicyAssignmentsResourcePolicyAssignmentUniqueNameItemRequestBuild
 	Options []i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestOption
 }
 
-// ResourcePolicyAssignmentsResourcePolicyAssignmentUniqueNameItemRequestBuilderGetQueryParameters get assignments from admin
+// ResourcePolicyAssignmentsResourcePolicyAssignmentUniqueNameItemRequestBuilderGetQueryParameters the policy assignments in the tenant.
 type ResourcePolicyAssignmentsResourcePolicyAssignmentUniqueNameItemRequestBuilderGetQueryParameters struct {
 	// Expand related entities
 	Expand []string "uriparametername:\"%24expand\""
@@ -81,7 +81,7 @@ func (m *ResourcePolicyAssignmentsResourcePolicyAssignmentUniqueNameItemRequestB
 	return nil
 }
 
-// Get get assignments from admin
+// Get the policy assignments in the tenant.
 // returns a ResourcePolicyAssignmentable when successful
 // returns a ODataError error when the service returns a 4XX or 5XX status code
 func (m *ResourcePolicyAssignmentsResourcePolicyAssignmentUniqueNameItemRequestBuilder) Get(ctx context.Context, requestConfiguration *ResourcePolicyAssignmentsResourcePolicyAssignmentUniqueNameItemRequestBuilderGetRequestConfiguration) (ie233ee762e29b4ba6970aa2a2efce4b7fde11697ca9ea81099d0f8269309c1be.ResourcePolicyAssignmentable, error) {
@@ -141,7 +141,7 @@ func (m *ResourcePolicyAssignmentsResourcePolicyAssignmentUniqueNameItemRequestB
 	return requestInfo, nil
 }
 
-// ToGetRequestInformation get assignments from admin
+// ToGetRequestInformation the policy assignments in the tenant.
 // returns a *RequestInformation when successful
 func (m *ResourcePolicyAssignmentsResourcePolicyAssignmentUniqueNameItemRequestBuilder) ToGetRequestInformation(ctx context.Context, requestConfiguration *ResourcePolicyAssignmentsResourcePolicyAssignmentUniqueNameItemRequestBuilderGetRequestConfiguration) (*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
 	requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.GET, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)

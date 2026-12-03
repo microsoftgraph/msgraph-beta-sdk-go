@@ -37,8 +37,11 @@ func NewVirtualEndpointProvisioningPoliciesItemAssignmentsItemUserSettingsPersis
 	return NewVirtualEndpointProvisioningPoliciesItemAssignmentsItemUserSettingsPersistenceDetailUserProfileSnapshotsItemRestoreRequestBuilderInternal(urlParams, requestAdapter)
 }
 
-// Post invoke action restore
+// Post restore a user settings persistence profile from the bound snapshot as a long-running operation. This action is bound to a single cloudPcUserProfileSnapshot entity, identified by its id in the URL. This API overwrites the current profile data with the snapshot's data. Restore can happen within the same policy or across different policies.
 // returns a ODataError error when the service returns a 4XX or 5XX status code
+// [Find more info here]
+//
+// [Find more info here]: https://learn.microsoft.com/graph/api/cloudpcuserprofilesnapshot-restore?view=graph-rest-beta
 func (m *VirtualEndpointProvisioningPoliciesItemAssignmentsItemUserSettingsPersistenceDetailUserProfileSnapshotsItemRestoreRequestBuilder) Post(ctx context.Context, body VirtualEndpointProvisioningPoliciesItemAssignmentsItemUserSettingsPersistenceDetailUserProfileSnapshotsItemRestorePostRequestBodyable, requestConfiguration *VirtualEndpointProvisioningPoliciesItemAssignmentsItemUserSettingsPersistenceDetailUserProfileSnapshotsItemRestoreRequestBuilderPostRequestConfiguration) error {
 	requestInfo, err := m.ToPostRequestInformation(ctx, body, requestConfiguration)
 	if err != nil {
@@ -54,7 +57,7 @@ func (m *VirtualEndpointProvisioningPoliciesItemAssignmentsItemUserSettingsPersi
 	return nil
 }
 
-// ToPostRequestInformation invoke action restore
+// ToPostRequestInformation restore a user settings persistence profile from the bound snapshot as a long-running operation. This action is bound to a single cloudPcUserProfileSnapshot entity, identified by its id in the URL. This API overwrites the current profile data with the snapshot's data. Restore can happen within the same policy or across different policies.
 // returns a *RequestInformation when successful
 func (m *VirtualEndpointProvisioningPoliciesItemAssignmentsItemUserSettingsPersistenceDetailUserProfileSnapshotsItemRestoreRequestBuilder) ToPostRequestInformation(ctx context.Context, body VirtualEndpointProvisioningPoliciesItemAssignmentsItemUserSettingsPersistenceDetailUserProfileSnapshotsItemRestorePostRequestBodyable, requestConfiguration *VirtualEndpointProvisioningPoliciesItemAssignmentsItemUserSettingsPersistenceDetailUserProfileSnapshotsItemRestoreRequestBuilderPostRequestConfiguration) (*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
 	requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.POST, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)

@@ -15,7 +15,7 @@ type ResourcePolicyDefinitionsItemAssignmentsRequestBuilder struct {
 	i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.BaseRequestBuilder
 }
 
-// ResourcePolicyDefinitionsItemAssignmentsRequestBuilderGetQueryParameters get assignments from admin
+// ResourcePolicyDefinitionsItemAssignmentsRequestBuilderGetQueryParameters the assignments for this definition. Read-only. Supports $expand.
 type ResourcePolicyDefinitionsItemAssignmentsRequestBuilderGetQueryParameters struct {
 	// Include count of items
 	Count *bool "uriparametername:\"%24count\""
@@ -79,7 +79,7 @@ func (m *ResourcePolicyDefinitionsItemAssignmentsRequestBuilder) Count() *Resour
 	return NewResourcePolicyDefinitionsItemAssignmentsCountRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
 }
 
-// Get get assignments from admin
+// Get the assignments for this definition. Read-only. Supports $expand.
 // returns a ResourcePolicyAssignmentCollectionResponseable when successful
 // returns a ODataError error when the service returns a 4XX or 5XX status code
 func (m *ResourcePolicyDefinitionsItemAssignmentsRequestBuilder) Get(ctx context.Context, requestConfiguration *ResourcePolicyDefinitionsItemAssignmentsRequestBuilderGetRequestConfiguration) (ie233ee762e29b4ba6970aa2a2efce4b7fde11697ca9ea81099d0f8269309c1be.ResourcePolicyAssignmentCollectionResponseable, error) {
@@ -100,7 +100,7 @@ func (m *ResourcePolicyDefinitionsItemAssignmentsRequestBuilder) Get(ctx context
 	return res.(ie233ee762e29b4ba6970aa2a2efce4b7fde11697ca9ea81099d0f8269309c1be.ResourcePolicyAssignmentCollectionResponseable), nil
 }
 
-// ToGetRequestInformation get assignments from admin
+// ToGetRequestInformation the assignments for this definition. Read-only. Supports $expand.
 // returns a *RequestInformation when successful
 func (m *ResourcePolicyDefinitionsItemAssignmentsRequestBuilder) ToGetRequestInformation(ctx context.Context, requestConfiguration *ResourcePolicyDefinitionsItemAssignmentsRequestBuilderGetRequestConfiguration) (*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
 	requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.GET, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)

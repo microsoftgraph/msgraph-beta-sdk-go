@@ -35,6 +35,8 @@ func CreateJobResponseBaseFromDiscriminatorValue(parseNode i878a80d2330e89d26896
 			}
 			if mappingValue != nil {
 				switch *mappingValue {
+				case "#microsoft.graph.classificationGradingJobResponse":
+					return NewClassificationGradingJobResponse(), nil
 				case "#microsoft.graph.classificationJobResponse":
 					return NewClassificationJobResponse(), nil
 				case "#microsoft.graph.dlpEvaluatePoliciesJobResponse":

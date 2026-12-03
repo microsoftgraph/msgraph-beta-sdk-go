@@ -13,10 +13,12 @@ const (
 	SIZE2048_KEYSIZE
 	// 4096 Bits.
 	SIZE4096_KEYSIZE
+	// 3072 Bits.
+	SIZE3072_KEYSIZE
 )
 
 func (i KeySize) String() string {
-	return []string{"size1024", "size2048", "size4096"}[i]
+	return []string{"size1024", "size2048", "size4096", "size3072"}[i]
 }
 
 func ParseKeySize(v string) (any, error) {
@@ -28,6 +30,8 @@ func ParseKeySize(v string) (any, error) {
 		result = SIZE2048_KEYSIZE
 	case "size4096":
 		result = SIZE4096_KEYSIZE
+	case "size3072":
+		result = SIZE3072_KEYSIZE
 	default:
 		return nil, nil
 	}

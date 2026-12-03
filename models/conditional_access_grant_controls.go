@@ -60,7 +60,7 @@ func (m *ConditionalAccessGrantControls) GetBackingStore() ie8677ce2c7e1b4c22e9c
 	return m.backingStore
 }
 
-// GetBuiltInControls gets the builtInControls property value. List of values of built-in controls required by the policy. Possible values: block, mfa, compliantDevice, domainJoinedDevice, approvedApplication, compliantApplication, passwordChange, unknownFutureValue, riskRemediation. Use the Prefer: include-unknown-enum-members request header to get the following value in this evolvable enum: riskRemediation.
+// GetBuiltInControls gets the builtInControls property value. List of values of built-in controls required by the policy. Possible values: block, mfa, compliantDevice, domainJoinedDevice, approvedApplication, compliantApplication, passwordChange, unknownFutureValue, riskRemediation, verifiedID. Use the Prefer: include-unknown-enum-members request header to get the following values in this evolvable enum: riskRemediation, verifiedID.
 // returns a []ConditionalAccessGrantControl when successful
 func (m *ConditionalAccessGrantControls) GetBuiltInControls() []ConditionalAccessGrantControl {
 	val, err := m.GetBackingStore().Get("builtInControls")
@@ -278,7 +278,7 @@ func (m *ConditionalAccessGrantControls) SetBackingStore(value ie8677ce2c7e1b4c2
 	m.backingStore = value
 }
 
-// SetBuiltInControls sets the builtInControls property value. List of values of built-in controls required by the policy. Possible values: block, mfa, compliantDevice, domainJoinedDevice, approvedApplication, compliantApplication, passwordChange, unknownFutureValue, riskRemediation. Use the Prefer: include-unknown-enum-members request header to get the following value in this evolvable enum: riskRemediation.
+// SetBuiltInControls sets the builtInControls property value. List of values of built-in controls required by the policy. Possible values: block, mfa, compliantDevice, domainJoinedDevice, approvedApplication, compliantApplication, passwordChange, unknownFutureValue, riskRemediation, verifiedID. Use the Prefer: include-unknown-enum-members request header to get the following values in this evolvable enum: riskRemediation, verifiedID.
 func (m *ConditionalAccessGrantControls) SetBuiltInControls(value []ConditionalAccessGrantControl) {
 	err := m.GetBackingStore().Set("builtInControls", value)
 	if err != nil {

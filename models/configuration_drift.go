@@ -122,6 +122,16 @@ func (m *ConfigurationDrift) GetFieldDeserializers() map[string]func(i878a80d233
 		}
 		return nil
 	}
+	res["resourceVersion"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetInt32Value()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetResourceVersion(val)
+		}
+		return nil
+	}
 	res["status"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetEnumValue(ParseDriftStatus)
 		if err != nil {
@@ -193,6 +203,19 @@ func (m *ConfigurationDrift) GetResourceType() *string {
 	}
 	if val != nil {
 		return val.(*string)
+	}
+	return nil
+}
+
+// GetResourceVersion gets the resourceVersion property value. The processing framework for the baseline resource. A missing value or 0 identifies a DSC-based resource; 1 identifies a V2-framework resource.
+// returns a *int32 when successful
+func (m *ConfigurationDrift) GetResourceVersion() *int32 {
+	val, err := m.GetBackingStore().Get("resourceVersion")
+	if err != nil {
+		panic(err)
+	}
+	if val != nil {
+		return val.(*int32)
 	}
 	return nil
 }
@@ -293,6 +316,14 @@ func (m *ConfigurationDrift) SetResourceType(value *string) {
 	}
 }
 
+// SetResourceVersion sets the resourceVersion property value. The processing framework for the baseline resource. A missing value or 0 identifies a DSC-based resource; 1 identifies a V2-framework resource.
+func (m *ConfigurationDrift) SetResourceVersion(value *int32) {
+	err := m.GetBackingStore().Set("resourceVersion", value)
+	if err != nil {
+		panic(err)
+	}
+}
+
 // SetStatus sets the status property value. The status property
 func (m *ConfigurationDrift) SetStatus(value *DriftStatus) {
 	err := m.GetBackingStore().Set("status", value)
@@ -318,6 +349,7 @@ type ConfigurationDriftable interface {
 	GetMonitorId() *string
 	GetResourceInstanceIdentifier() OpenComplexDictionaryTypeable
 	GetResourceType() *string
+	GetResourceVersion() *int32
 	GetStatus() *DriftStatus
 	GetTenantId() *string
 	SetBaselineResourceDisplayName(value *string)
@@ -326,6 +358,7 @@ type ConfigurationDriftable interface {
 	SetMonitorId(value *string)
 	SetResourceInstanceIdentifier(value OpenComplexDictionaryTypeable)
 	SetResourceType(value *string)
+	SetResourceVersion(value *int32)
 	SetStatus(value *DriftStatus)
 	SetTenantId(value *string)
 }

@@ -60,6 +60,8 @@ func CreateDeviceCompliancePolicyFromDiscriminatorValue(parseNode i878a80d2330e8
 					return NewWindows81CompliancePolicy(), nil
 				case "#microsoft.graph.windowsPhone81CompliancePolicy":
 					return NewWindowsPhone81CompliancePolicy(), nil
+				case "#microsoft.graph.windowsSoftwareCompliancePolicy":
+					return NewWindowsSoftwareCompliancePolicy(), nil
 				}
 			}
 		}

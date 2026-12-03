@@ -27,7 +27,7 @@ func CreateCloudPcUserProfileSnapshotCreateBulkActionResultFromDiscriminatorValu
 	return NewCloudPcUserProfileSnapshotCreateBulkActionResult(), nil
 }
 
-// GetFailedCloudProfileIds gets the failedCloudProfileIds property value. The failedCloudProfileIds property
+// GetFailedCloudProfileIds gets the failedCloudProfileIds property value. Indicates the cloud profile IDs that were rejected by the backend service due to input validation and did not launch. The collection is always present but is empty when no cloud profile IDs failed. Read-Only.
 // returns a []string when successful
 func (m *CloudPcUserProfileSnapshotCreateBulkActionResult) GetFailedCloudProfileIds() []string {
 	val, err := m.GetBackingStore().Get("failedCloudProfileIds")
@@ -78,7 +78,7 @@ func (m *CloudPcUserProfileSnapshotCreateBulkActionResult) Serialize(writer i878
 	return nil
 }
 
-// SetFailedCloudProfileIds sets the failedCloudProfileIds property value. The failedCloudProfileIds property
+// SetFailedCloudProfileIds sets the failedCloudProfileIds property value. Indicates the cloud profile IDs that were rejected by the backend service due to input validation and did not launch. The collection is always present but is empty when no cloud profile IDs failed. Read-Only.
 func (m *CloudPcUserProfileSnapshotCreateBulkActionResult) SetFailedCloudProfileIds(value []string) {
 	err := m.GetBackingStore().Set("failedCloudProfileIds", value)
 	if err != nil {

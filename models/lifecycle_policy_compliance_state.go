@@ -10,10 +10,11 @@ const (
 	WARNING_LIFECYCLEPOLICYCOMPLIANCESTATE
 	WARNINGNOTIFY_LIFECYCLEPOLICYCOMPLIANCESTATE
 	NONCOMPLIANT_LIFECYCLEPOLICYCOMPLIANCESTATE
+	UNKNOWNFUTUREVALUE_LIFECYCLEPOLICYCOMPLIANCESTATE
 )
 
 func (i LifecyclePolicyComplianceState) String() string {
-	return []string{"compliant", "warning", "warningNotify", "nonCompliant"}[i]
+	return []string{"compliant", "warning", "warningNotify", "nonCompliant", "unknownFutureValue"}[i]
 }
 
 func ParseLifecyclePolicyComplianceState(v string) (any, error) {
@@ -27,6 +28,8 @@ func ParseLifecyclePolicyComplianceState(v string) (any, error) {
 		result = WARNINGNOTIFY_LIFECYCLEPOLICYCOMPLIANCESTATE
 	case "nonCompliant":
 		result = NONCOMPLIANT_LIFECYCLEPOLICYCOMPLIANCESTATE
+	case "unknownFutureValue":
+		result = UNKNOWNFUTUREVALUE_LIFECYCLEPOLICYCOMPLIANCESTATE
 	default:
 		return nil, nil
 	}

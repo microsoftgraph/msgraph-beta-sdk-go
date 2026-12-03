@@ -41,7 +41,7 @@ func (m *PolicyEvaluationDetail) GetAdditionalData() map[string]any {
 	return val.(map[string]any)
 }
 
-// GetApplicabilityEvaluationError gets the applicabilityEvaluationError property value. The applicabilityEvaluationError property
+// GetApplicabilityEvaluationError gets the applicabilityEvaluationError property value. The applicability check error, if any, truncated to 256 characters.
 // returns a *string when successful
 func (m *PolicyEvaluationDetail) GetApplicabilityEvaluationError() *string {
 	val, err := m.GetBackingStore().Get("applicabilityEvaluationError")
@@ -67,7 +67,7 @@ func (m *PolicyEvaluationDetail) GetAppliedPolicyEffects() *PolicyEffect {
 	return nil
 }
 
-// GetAssignedPolicyDisplayName gets the assignedPolicyDisplayName property value. The assignedPolicyDisplayName property
+// GetAssignedPolicyDisplayName gets the assignedPolicyDisplayName property value. The display name of the assigned policy.
 // returns a *string when successful
 func (m *PolicyEvaluationDetail) GetAssignedPolicyDisplayName() *string {
 	val, err := m.GetBackingStore().Get("assignedPolicyDisplayName")
@@ -80,7 +80,7 @@ func (m *PolicyEvaluationDetail) GetAssignedPolicyDisplayName() *string {
 	return nil
 }
 
-// GetAssignmentUniqueName gets the assignmentUniqueName property value. The assignmentUniqueName property
+// GetAssignmentUniqueName gets the assignmentUniqueName property value. The unique name of the policy assignment.
 // returns a *string when successful
 func (m *PolicyEvaluationDetail) GetAssignmentUniqueName() *string {
 	val, err := m.GetBackingStore().Get("assignmentUniqueName")
@@ -99,7 +99,7 @@ func (m *PolicyEvaluationDetail) GetBackingStore() ie8677ce2c7e1b4c22e9c3827ecd0
 	return m.backingStore
 }
 
-// GetEvaluationError gets the evaluationError property value. The evaluationError property
+// GetEvaluationError gets the evaluationError property value. The effect evaluation error, if any, truncated to 256 characters.
 // returns a *string when successful
 func (m *PolicyEvaluationDetail) GetEvaluationError() *string {
 	val, err := m.GetBackingStore().Get("evaluationError")
@@ -112,7 +112,7 @@ func (m *PolicyEvaluationDetail) GetEvaluationError() *string {
 	return nil
 }
 
-// GetFetchDetails gets the fetchDetails property value. The fetchDetails property
+// GetFetchDetails gets the fetchDetails property value. The details of side-channel Microsoft Graph reads performed during evaluation. Currently emitted as an empty collection.
 // returns a []FetchDetailable when successful
 func (m *PolicyEvaluationDetail) GetFetchDetails() []FetchDetailable {
 	val, err := m.GetBackingStore().Get("fetchDetails")
@@ -268,7 +268,7 @@ func (m *PolicyEvaluationDetail) GetFieldDeserializers() map[string]func(i878a80
 	return res
 }
 
-// GetIsApplicable gets the isApplicable property value. The isApplicable property
+// GetIsApplicable gets the isApplicable property value. When true, the policy applies to the request. Not nullable.
 // returns a *bool when successful
 func (m *PolicyEvaluationDetail) GetIsApplicable() *bool {
 	val, err := m.GetBackingStore().Get("isApplicable")
@@ -281,7 +281,7 @@ func (m *PolicyEvaluationDetail) GetIsApplicable() *bool {
 	return nil
 }
 
-// GetIsCompliant gets the isCompliant property value. The isCompliant property
+// GetIsCompliant gets the isCompliant property value. When true, the request complies with the policy. Not nullable.
 // returns a *bool when successful
 func (m *PolicyEvaluationDetail) GetIsCompliant() *bool {
 	val, err := m.GetBackingStore().Get("isCompliant")
@@ -294,7 +294,7 @@ func (m *PolicyEvaluationDetail) GetIsCompliant() *bool {
 	return nil
 }
 
-// GetIsEnforced gets the isEnforced property value. The isEnforced property
+// GetIsEnforced gets the isEnforced property value. When true, the policy assignment uses the Enforce enforcement mode. This value doesn't indicate whether the request was denied. Not nullable.
 // returns a *bool when successful
 func (m *PolicyEvaluationDetail) GetIsEnforced() *bool {
 	val, err := m.GetBackingStore().Get("isEnforced")
@@ -320,7 +320,7 @@ func (m *PolicyEvaluationDetail) GetOdataType() *string {
 	return nil
 }
 
-// GetPolicyLoadingError gets the policyLoadingError property value. The policyLoadingError property
+// GetPolicyLoadingError gets the policyLoadingError property value. The policy loading error, if any, truncated to 256 characters.
 // returns a *string when successful
 func (m *PolicyEvaluationDetail) GetPolicyLoadingError() *string {
 	val, err := m.GetBackingStore().Get("policyLoadingError")
@@ -333,7 +333,7 @@ func (m *PolicyEvaluationDetail) GetPolicyLoadingError() *string {
 	return nil
 }
 
-// GetPolicyMessage gets the policyMessage property value. The policyMessage property
+// GetPolicyMessage gets the policyMessage property value. The policy message, such as a deny reason, truncated to 256 characters.
 // returns a *string when successful
 func (m *PolicyEvaluationDetail) GetPolicyMessage() *string {
 	val, err := m.GetBackingStore().Get("policyMessage")
@@ -346,7 +346,7 @@ func (m *PolicyEvaluationDetail) GetPolicyMessage() *string {
 	return nil
 }
 
-// GetPolicyVersion gets the policyVersion property value. The policyVersion property
+// GetPolicyVersion gets the policyVersion property value. The version of the policy, in major.minor.patch format.
 // returns a *string when successful
 func (m *PolicyEvaluationDetail) GetPolicyVersion() *string {
 	val, err := m.GetBackingStore().Get("policyVersion")
@@ -463,7 +463,7 @@ func (m *PolicyEvaluationDetail) SetAdditionalData(value map[string]any) {
 	}
 }
 
-// SetApplicabilityEvaluationError sets the applicabilityEvaluationError property value. The applicabilityEvaluationError property
+// SetApplicabilityEvaluationError sets the applicabilityEvaluationError property value. The applicability check error, if any, truncated to 256 characters.
 func (m *PolicyEvaluationDetail) SetApplicabilityEvaluationError(value *string) {
 	err := m.GetBackingStore().Set("applicabilityEvaluationError", value)
 	if err != nil {
@@ -479,7 +479,7 @@ func (m *PolicyEvaluationDetail) SetAppliedPolicyEffects(value *PolicyEffect) {
 	}
 }
 
-// SetAssignedPolicyDisplayName sets the assignedPolicyDisplayName property value. The assignedPolicyDisplayName property
+// SetAssignedPolicyDisplayName sets the assignedPolicyDisplayName property value. The display name of the assigned policy.
 func (m *PolicyEvaluationDetail) SetAssignedPolicyDisplayName(value *string) {
 	err := m.GetBackingStore().Set("assignedPolicyDisplayName", value)
 	if err != nil {
@@ -487,7 +487,7 @@ func (m *PolicyEvaluationDetail) SetAssignedPolicyDisplayName(value *string) {
 	}
 }
 
-// SetAssignmentUniqueName sets the assignmentUniqueName property value. The assignmentUniqueName property
+// SetAssignmentUniqueName sets the assignmentUniqueName property value. The unique name of the policy assignment.
 func (m *PolicyEvaluationDetail) SetAssignmentUniqueName(value *string) {
 	err := m.GetBackingStore().Set("assignmentUniqueName", value)
 	if err != nil {
@@ -500,7 +500,7 @@ func (m *PolicyEvaluationDetail) SetBackingStore(value ie8677ce2c7e1b4c22e9c3827
 	m.backingStore = value
 }
 
-// SetEvaluationError sets the evaluationError property value. The evaluationError property
+// SetEvaluationError sets the evaluationError property value. The effect evaluation error, if any, truncated to 256 characters.
 func (m *PolicyEvaluationDetail) SetEvaluationError(value *string) {
 	err := m.GetBackingStore().Set("evaluationError", value)
 	if err != nil {
@@ -508,7 +508,7 @@ func (m *PolicyEvaluationDetail) SetEvaluationError(value *string) {
 	}
 }
 
-// SetFetchDetails sets the fetchDetails property value. The fetchDetails property
+// SetFetchDetails sets the fetchDetails property value. The details of side-channel Microsoft Graph reads performed during evaluation. Currently emitted as an empty collection.
 func (m *PolicyEvaluationDetail) SetFetchDetails(value []FetchDetailable) {
 	err := m.GetBackingStore().Set("fetchDetails", value)
 	if err != nil {
@@ -516,7 +516,7 @@ func (m *PolicyEvaluationDetail) SetFetchDetails(value []FetchDetailable) {
 	}
 }
 
-// SetIsApplicable sets the isApplicable property value. The isApplicable property
+// SetIsApplicable sets the isApplicable property value. When true, the policy applies to the request. Not nullable.
 func (m *PolicyEvaluationDetail) SetIsApplicable(value *bool) {
 	err := m.GetBackingStore().Set("isApplicable", value)
 	if err != nil {
@@ -524,7 +524,7 @@ func (m *PolicyEvaluationDetail) SetIsApplicable(value *bool) {
 	}
 }
 
-// SetIsCompliant sets the isCompliant property value. The isCompliant property
+// SetIsCompliant sets the isCompliant property value. When true, the request complies with the policy. Not nullable.
 func (m *PolicyEvaluationDetail) SetIsCompliant(value *bool) {
 	err := m.GetBackingStore().Set("isCompliant", value)
 	if err != nil {
@@ -532,7 +532,7 @@ func (m *PolicyEvaluationDetail) SetIsCompliant(value *bool) {
 	}
 }
 
-// SetIsEnforced sets the isEnforced property value. The isEnforced property
+// SetIsEnforced sets the isEnforced property value. When true, the policy assignment uses the Enforce enforcement mode. This value doesn't indicate whether the request was denied. Not nullable.
 func (m *PolicyEvaluationDetail) SetIsEnforced(value *bool) {
 	err := m.GetBackingStore().Set("isEnforced", value)
 	if err != nil {
@@ -548,7 +548,7 @@ func (m *PolicyEvaluationDetail) SetOdataType(value *string) {
 	}
 }
 
-// SetPolicyLoadingError sets the policyLoadingError property value. The policyLoadingError property
+// SetPolicyLoadingError sets the policyLoadingError property value. The policy loading error, if any, truncated to 256 characters.
 func (m *PolicyEvaluationDetail) SetPolicyLoadingError(value *string) {
 	err := m.GetBackingStore().Set("policyLoadingError", value)
 	if err != nil {
@@ -556,7 +556,7 @@ func (m *PolicyEvaluationDetail) SetPolicyLoadingError(value *string) {
 	}
 }
 
-// SetPolicyMessage sets the policyMessage property value. The policyMessage property
+// SetPolicyMessage sets the policyMessage property value. The policy message, such as a deny reason, truncated to 256 characters.
 func (m *PolicyEvaluationDetail) SetPolicyMessage(value *string) {
 	err := m.GetBackingStore().Set("policyMessage", value)
 	if err != nil {
@@ -564,7 +564,7 @@ func (m *PolicyEvaluationDetail) SetPolicyMessage(value *string) {
 	}
 }
 
-// SetPolicyVersion sets the policyVersion property value. The policyVersion property
+// SetPolicyVersion sets the policyVersion property value. The version of the policy, in major.minor.patch format.
 func (m *PolicyEvaluationDetail) SetPolicyVersion(value *string) {
 	err := m.GetBackingStore().Set("policyVersion", value)
 	if err != nil {

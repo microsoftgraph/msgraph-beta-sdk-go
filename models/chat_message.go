@@ -277,16 +277,6 @@ func (m *ChatMessage) GetFieldDeserializers() map[string]func(i878a80d2330e89d26
 		}
 		return nil
 	}
-	res["hasReplies"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetBoolValue()
-		if err != nil {
-			return err
-		}
-		if val != nil {
-			m.SetHasReplies(val)
-		}
-		return nil
-	}
 	res["hostedContents"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetCollectionOfObjectValues(CreateChatMessageHostedContentFromDiscriminatorValue)
 		if err != nil {
@@ -382,6 +372,16 @@ func (m *ChatMessage) GetFieldDeserializers() map[string]func(i878a80d2330e89d26
 		}
 		if val != nil {
 			m.SetMessageType(val.(*ChatMessageType))
+		}
+		return nil
+	}
+	res["migrationDetails"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetObjectValue(CreateMigrationDetailsFromDiscriminatorValue)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetMigrationDetails(val.(MigrationDetailsable))
 		}
 		return nil
 	}
@@ -493,19 +493,6 @@ func (m *ChatMessage) GetFrom() ChatMessageFromIdentitySetable {
 	return nil
 }
 
-// GetHasReplies gets the hasReplies property value. The hasReplies property
-// returns a *bool when successful
-func (m *ChatMessage) GetHasReplies() *bool {
-	val, err := m.GetBackingStore().Get("hasReplies")
-	if err != nil {
-		panic(err)
-	}
-	if val != nil {
-		return val.(*bool)
-	}
-	return nil
-}
-
 // GetHostedContents gets the hostedContents property value. Content in a message hosted by Microsoft Teams - for example, images or code snippets.
 // returns a []ChatMessageHostedContentable when successful
 func (m *ChatMessage) GetHostedContents() []ChatMessageHostedContentable {
@@ -606,6 +593,19 @@ func (m *ChatMessage) GetMessageType() *ChatMessageType {
 	}
 	if val != nil {
 		return val.(*ChatMessageType)
+	}
+	return nil
+}
+
+// GetMigrationDetails gets the migrationDetails property value. The migrationDetails property
+// returns a MigrationDetailsable when successful
+func (m *ChatMessage) GetMigrationDetails() MigrationDetailsable {
+	val, err := m.GetBackingStore().Get("migrationDetails")
+	if err != nil {
+		panic(err)
+	}
+	if val != nil {
+		return val.(MigrationDetailsable)
 	}
 	return nil
 }
@@ -792,12 +792,6 @@ func (m *ChatMessage) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6
 			return err
 		}
 	}
-	{
-		err = writer.WriteBoolValue("hasReplies", m.GetHasReplies())
-		if err != nil {
-			return err
-		}
-	}
 	if m.GetHostedContents() != nil {
 		cast := make([]i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, len(m.GetHostedContents()))
 		for i, v := range m.GetHostedContents() {
@@ -862,6 +856,12 @@ func (m *ChatMessage) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6
 	if m.GetMessageType() != nil {
 		cast := (*m.GetMessageType()).String()
 		err = writer.WriteStringValue("messageType", &cast)
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err = writer.WriteObjectValue("migrationDetails", m.GetMigrationDetails())
 		if err != nil {
 			return err
 		}
@@ -1009,14 +1009,6 @@ func (m *ChatMessage) SetFrom(value ChatMessageFromIdentitySetable) {
 	}
 }
 
-// SetHasReplies sets the hasReplies property value. The hasReplies property
-func (m *ChatMessage) SetHasReplies(value *bool) {
-	err := m.GetBackingStore().Set("hasReplies", value)
-	if err != nil {
-		panic(err)
-	}
-}
-
 // SetHostedContents sets the hostedContents property value. Content in a message hosted by Microsoft Teams - for example, images or code snippets.
 func (m *ChatMessage) SetHostedContents(value []ChatMessageHostedContentable) {
 	err := m.GetBackingStore().Set("hostedContents", value)
@@ -1076,6 +1068,14 @@ func (m *ChatMessage) SetMessageHistory(value []ChatMessageHistoryItemable) {
 // SetMessageType sets the messageType property value. The messageType property
 func (m *ChatMessage) SetMessageType(value *ChatMessageType) {
 	err := m.GetBackingStore().Set("messageType", value)
+	if err != nil {
+		panic(err)
+	}
+}
+
+// SetMigrationDetails sets the migrationDetails property value. The migrationDetails property
+func (m *ChatMessage) SetMigrationDetails(value MigrationDetailsable) {
+	err := m.GetBackingStore().Set("migrationDetails", value)
 	if err != nil {
 		panic(err)
 	}
@@ -1158,7 +1158,6 @@ type ChatMessageable interface {
 	GetEtag() *string
 	GetEventDetail() EventMessageDetailable
 	GetFrom() ChatMessageFromIdentitySetable
-	GetHasReplies() *bool
 	GetHostedContents() []ChatMessageHostedContentable
 	GetImportance() *ChatMessageImportance
 	GetLastEditedDateTime() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
@@ -1167,6 +1166,7 @@ type ChatMessageable interface {
 	GetMentions() []ChatMessageMentionable
 	GetMessageHistory() []ChatMessageHistoryItemable
 	GetMessageType() *ChatMessageType
+	GetMigrationDetails() MigrationDetailsable
 	GetOnBehalfOf() ChatMessageFromIdentitySetable
 	GetPolicyViolation() ChatMessagePolicyViolationable
 	GetReactions() []ChatMessageReactionable
@@ -1185,7 +1185,6 @@ type ChatMessageable interface {
 	SetEtag(value *string)
 	SetEventDetail(value EventMessageDetailable)
 	SetFrom(value ChatMessageFromIdentitySetable)
-	SetHasReplies(value *bool)
 	SetHostedContents(value []ChatMessageHostedContentable)
 	SetImportance(value *ChatMessageImportance)
 	SetLastEditedDateTime(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
@@ -1194,6 +1193,7 @@ type ChatMessageable interface {
 	SetMentions(value []ChatMessageMentionable)
 	SetMessageHistory(value []ChatMessageHistoryItemable)
 	SetMessageType(value *ChatMessageType)
+	SetMigrationDetails(value MigrationDetailsable)
 	SetOnBehalfOf(value ChatMessageFromIdentitySetable)
 	SetPolicyViolation(value ChatMessagePolicyViolationable)
 	SetReactions(value []ChatMessageReactionable)

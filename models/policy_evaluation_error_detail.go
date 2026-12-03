@@ -41,7 +41,7 @@ func (m *PolicyEvaluationErrorDetail) GetAdditionalData() map[string]any {
 	return val.(map[string]any)
 }
 
-// GetApplicabilityEvaluationError gets the applicabilityEvaluationError property value. The applicabilityEvaluationError property
+// GetApplicabilityEvaluationError gets the applicabilityEvaluationError property value. The error from evaluating policy applicability, or null when no applicability error occurred.
 // returns a *string when successful
 func (m *PolicyEvaluationErrorDetail) GetApplicabilityEvaluationError() *string {
 	val, err := m.GetBackingStore().Get("applicabilityEvaluationError")
@@ -60,7 +60,7 @@ func (m *PolicyEvaluationErrorDetail) GetBackingStore() ie8677ce2c7e1b4c22e9c382
 	return m.backingStore
 }
 
-// GetEffectEvaluationError gets the effectEvaluationError property value. The effectEvaluationError property
+// GetEffectEvaluationError gets the effectEvaluationError property value. The error from evaluating the policy effect, or null when no effect evaluation error occurred.
 // returns a *string when successful
 func (m *PolicyEvaluationErrorDetail) GetEffectEvaluationError() *string {
 	val, err := m.GetBackingStore().Get("effectEvaluationError")
@@ -133,7 +133,7 @@ func (m *PolicyEvaluationErrorDetail) GetOdataType() *string {
 	return nil
 }
 
-// GetPolicyLoadingError gets the policyLoadingError property value. The policyLoadingError property
+// GetPolicyLoadingError gets the policyLoadingError property value. The error from loading the policy, or null when no loading error occurred.
 // returns a *string when successful
 func (m *PolicyEvaluationErrorDetail) GetPolicyLoadingError() *string {
 	val, err := m.GetBackingStore().Get("policyLoadingError")
@@ -189,7 +189,7 @@ func (m *PolicyEvaluationErrorDetail) SetAdditionalData(value map[string]any) {
 	}
 }
 
-// SetApplicabilityEvaluationError sets the applicabilityEvaluationError property value. The applicabilityEvaluationError property
+// SetApplicabilityEvaluationError sets the applicabilityEvaluationError property value. The error from evaluating policy applicability, or null when no applicability error occurred.
 func (m *PolicyEvaluationErrorDetail) SetApplicabilityEvaluationError(value *string) {
 	err := m.GetBackingStore().Set("applicabilityEvaluationError", value)
 	if err != nil {
@@ -202,7 +202,7 @@ func (m *PolicyEvaluationErrorDetail) SetBackingStore(value ie8677ce2c7e1b4c22e9
 	m.backingStore = value
 }
 
-// SetEffectEvaluationError sets the effectEvaluationError property value. The effectEvaluationError property
+// SetEffectEvaluationError sets the effectEvaluationError property value. The error from evaluating the policy effect, or null when no effect evaluation error occurred.
 func (m *PolicyEvaluationErrorDetail) SetEffectEvaluationError(value *string) {
 	err := m.GetBackingStore().Set("effectEvaluationError", value)
 	if err != nil {
@@ -218,7 +218,7 @@ func (m *PolicyEvaluationErrorDetail) SetOdataType(value *string) {
 	}
 }
 
-// SetPolicyLoadingError sets the policyLoadingError property value. The policyLoadingError property
+// SetPolicyLoadingError sets the policyLoadingError property value. The error from loading the policy, or null when no loading error occurred.
 func (m *PolicyEvaluationErrorDetail) SetPolicyLoadingError(value *string) {
 	err := m.GetBackingStore().Set("policyLoadingError", value)
 	if err != nil {

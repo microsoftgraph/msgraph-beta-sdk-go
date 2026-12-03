@@ -80,6 +80,19 @@ func (m *MacOSScepCertificateProfile) GetDeploymentChannel() *AppleDeploymentCha
 	return nil
 }
 
+// GetEccCurve gets the eccCurve property value. Elliptic curve requested when keyAlgorithm is ecc. The property must be null for RSA certificates.
+// returns a *EccCurve when successful
+func (m *MacOSScepCertificateProfile) GetEccCurve() *EccCurve {
+	val, err := m.GetBackingStore().Get("eccCurve")
+	if err != nil {
+		panic(err)
+	}
+	if val != nil {
+		return val.(*EccCurve)
+	}
+	return nil
+}
+
 // GetExtendedKeyUsages gets the extendedKeyUsages property value. Extended Key Usage (EKU) settings. This collection can contain a maximum of 500 elements.
 // returns a []ExtendedKeyUsageable when successful
 func (m *MacOSScepCertificateProfile) GetExtendedKeyUsages() []ExtendedKeyUsageable {
@@ -143,6 +156,16 @@ func (m *MacOSScepCertificateProfile) GetFieldDeserializers() map[string]func(i8
 		}
 		return nil
 	}
+	res["eccCurve"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetEnumValue(ParseEccCurve)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetEccCurve(val.(*EccCurve))
+		}
+		return nil
+	}
 	res["extendedKeyUsages"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetCollectionOfObjectValues(CreateExtendedKeyUsageFromDiscriminatorValue)
 		if err != nil {
@@ -166,6 +189,16 @@ func (m *MacOSScepCertificateProfile) GetFieldDeserializers() map[string]func(i8
 		}
 		if val != nil {
 			m.SetHashAlgorithm(val.(*HashAlgorithms))
+		}
+		return nil
+	}
+	res["keyAlgorithm"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetEnumValue(ParseCertificateProfileKeyAlgorithm)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetKeyAlgorithm(val.(*CertificateProfileKeyAlgorithm))
 		}
 		return nil
 	}
@@ -267,7 +300,20 @@ func (m *MacOSScepCertificateProfile) GetHashAlgorithm() *HashAlgorithms {
 	return nil
 }
 
-// GetKeySize gets the keySize property value. Key Size Options.
+// GetKeyAlgorithm gets the keyAlgorithm property value. Key algorithm requested for the certificate. If omitted, the service uses RSA for backward compatibility. The value cannot be changed after creation.
+// returns a *CertificateProfileKeyAlgorithm when successful
+func (m *MacOSScepCertificateProfile) GetKeyAlgorithm() *CertificateProfileKeyAlgorithm {
+	val, err := m.GetBackingStore().Get("keyAlgorithm")
+	if err != nil {
+		panic(err)
+	}
+	if val != nil {
+		return val.(*CertificateProfileKeyAlgorithm)
+	}
+	return nil
+}
+
+// GetKeySize gets the keySize property value. SCEP Key Size. Possible values are: size1024, size2048, size4096.
 // returns a *KeySize when successful
 func (m *MacOSScepCertificateProfile) GetKeySize() *KeySize {
 	val, err := m.GetBackingStore().Get("keySize")
@@ -396,6 +442,13 @@ func (m *MacOSScepCertificateProfile) Serialize(writer i878a80d2330e89d26896388a
 			return err
 		}
 	}
+	if m.GetEccCurve() != nil {
+		cast := (*m.GetEccCurve()).String()
+		err = writer.WriteStringValue("eccCurve", &cast)
+		if err != nil {
+			return err
+		}
+	}
 	if m.GetExtendedKeyUsages() != nil {
 		cast := make([]i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, len(m.GetExtendedKeyUsages()))
 		for i, v := range m.GetExtendedKeyUsages() {
@@ -411,6 +464,13 @@ func (m *MacOSScepCertificateProfile) Serialize(writer i878a80d2330e89d26896388a
 	if m.GetHashAlgorithm() != nil {
 		cast := (*m.GetHashAlgorithm()).String()
 		err = writer.WriteStringValue("hashAlgorithm", &cast)
+		if err != nil {
+			return err
+		}
+	}
+	if m.GetKeyAlgorithm() != nil {
+		cast := (*m.GetKeyAlgorithm()).String()
+		err = writer.WriteStringValue("keyAlgorithm", &cast)
 		if err != nil {
 			return err
 		}
@@ -500,6 +560,14 @@ func (m *MacOSScepCertificateProfile) SetDeploymentChannel(value *AppleDeploymen
 	}
 }
 
+// SetEccCurve sets the eccCurve property value. Elliptic curve requested when keyAlgorithm is ecc. The property must be null for RSA certificates.
+func (m *MacOSScepCertificateProfile) SetEccCurve(value *EccCurve) {
+	err := m.GetBackingStore().Set("eccCurve", value)
+	if err != nil {
+		panic(err)
+	}
+}
+
 // SetExtendedKeyUsages sets the extendedKeyUsages property value. Extended Key Usage (EKU) settings. This collection can contain a maximum of 500 elements.
 func (m *MacOSScepCertificateProfile) SetExtendedKeyUsages(value []ExtendedKeyUsageable) {
 	err := m.GetBackingStore().Set("extendedKeyUsages", value)
@@ -516,7 +584,15 @@ func (m *MacOSScepCertificateProfile) SetHashAlgorithm(value *HashAlgorithms) {
 	}
 }
 
-// SetKeySize sets the keySize property value. Key Size Options.
+// SetKeyAlgorithm sets the keyAlgorithm property value. Key algorithm requested for the certificate. If omitted, the service uses RSA for backward compatibility. The value cannot be changed after creation.
+func (m *MacOSScepCertificateProfile) SetKeyAlgorithm(value *CertificateProfileKeyAlgorithm) {
+	err := m.GetBackingStore().Set("keyAlgorithm", value)
+	if err != nil {
+		panic(err)
+	}
+}
+
+// SetKeySize sets the keySize property value. SCEP Key Size. Possible values are: size1024, size2048, size4096.
 func (m *MacOSScepCertificateProfile) SetKeySize(value *KeySize) {
 	err := m.GetBackingStore().Set("keySize", value)
 	if err != nil {
@@ -579,8 +655,10 @@ type MacOSScepCertificateProfileable interface {
 	GetCertificateStore() *CertificateStore
 	GetCustomSubjectAlternativeNames() []CustomSubjectAlternativeNameable
 	GetDeploymentChannel() *AppleDeploymentChannel
+	GetEccCurve() *EccCurve
 	GetExtendedKeyUsages() []ExtendedKeyUsageable
 	GetHashAlgorithm() *HashAlgorithms
+	GetKeyAlgorithm() *CertificateProfileKeyAlgorithm
 	GetKeySize() *KeySize
 	GetKeyUsage() *KeyUsages
 	GetManagedDeviceCertificateStates() []ManagedDeviceCertificateStateable
@@ -592,8 +670,10 @@ type MacOSScepCertificateProfileable interface {
 	SetCertificateStore(value *CertificateStore)
 	SetCustomSubjectAlternativeNames(value []CustomSubjectAlternativeNameable)
 	SetDeploymentChannel(value *AppleDeploymentChannel)
+	SetEccCurve(value *EccCurve)
 	SetExtendedKeyUsages(value []ExtendedKeyUsageable)
 	SetHashAlgorithm(value *HashAlgorithms)
+	SetKeyAlgorithm(value *CertificateProfileKeyAlgorithm)
 	SetKeySize(value *KeySize)
 	SetKeyUsage(value *KeyUsages)
 	SetManagedDeviceCertificateStates(value []ManagedDeviceCertificateStateable)
