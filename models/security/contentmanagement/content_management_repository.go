@@ -27,7 +27,7 @@ func CreateContentManagementRepositoryFromDiscriminatorValue(parseNode i878a80d2
 	return NewContentManagementRepository(), nil
 }
 
-// GetContentTypes gets the contentTypes property value. Content kinds this repository is configured to deploy. The possible values are: customDetection, unknownFutureValue, defenderWorkbook. Use the Prefer: include-unknown-enum-members request header to get defenderWorkbook.
+// GetContentTypes gets the contentTypes property value. Content kinds this repository is configured to deploy. The possible values are: customDetection, unknownFutureValue, defenderWorkbook, defenderAutomationRule, defenderAutomationPlaybook, defenderAutomationIntegration. Use the Prefer: include-unknown-enum-members request header to get the following value or values in this evolvable enum: defenderWorkbook, defenderAutomationRule, defenderAutomationPlaybook, defenderAutomationIntegration.
 // returns a []RepositoryContentType when successful
 func (m *ContentManagementRepository) GetContentTypes() []RepositoryContentType {
 	val, err := m.GetBackingStore().Get("contentTypes")
@@ -368,7 +368,7 @@ func (m *ContentManagementRepository) Serialize(writer i878a80d2330e89d26896388a
 	return nil
 }
 
-// SetContentTypes sets the contentTypes property value. Content kinds this repository is configured to deploy. The possible values are: customDetection, unknownFutureValue, defenderWorkbook. Use the Prefer: include-unknown-enum-members request header to get defenderWorkbook.
+// SetContentTypes sets the contentTypes property value. Content kinds this repository is configured to deploy. The possible values are: customDetection, unknownFutureValue, defenderWorkbook, defenderAutomationRule, defenderAutomationPlaybook, defenderAutomationIntegration. Use the Prefer: include-unknown-enum-members request header to get the following value or values in this evolvable enum: defenderWorkbook, defenderAutomationRule, defenderAutomationPlaybook, defenderAutomationIntegration.
 func (m *ContentManagementRepository) SetContentTypes(value []RepositoryContentType) {
 	err := m.GetBackingStore().Set("contentTypes", value)
 	if err != nil {

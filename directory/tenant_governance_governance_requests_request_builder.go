@@ -111,7 +111,7 @@ func (m *TenantGovernanceGovernanceRequestsRequestBuilder) Get(ctx context.Conte
 	return res.(ie233ee762e29b4ba6970aa2a2efce4b7fde11697ca9ea81099d0f8269309c1be.GovernanceRequestCollectionResponseable), nil
 }
 
-// Post create a new governanceRequest to establish a governance relationship with a governed tenant. The governed tenant can then accept or reject the request.
+// Post create a governanceRequest to establish a governance relationship with a governed tenant or request renewal of an active relationship. The governed tenant can then accept or reject the request.
 // returns a GovernanceRequestable when successful
 // returns a ODataError error when the service returns a 4XX or 5XX status code
 // [Find more info here]
@@ -150,7 +150,7 @@ func (m *TenantGovernanceGovernanceRequestsRequestBuilder) ToGetRequestInformati
 	return requestInfo, nil
 }
 
-// ToPostRequestInformation create a new governanceRequest to establish a governance relationship with a governed tenant. The governed tenant can then accept or reject the request.
+// ToPostRequestInformation create a governanceRequest to establish a governance relationship with a governed tenant or request renewal of an active relationship. The governed tenant can then accept or reject the request.
 // returns a *RequestInformation when successful
 func (m *TenantGovernanceGovernanceRequestsRequestBuilder) ToPostRequestInformation(ctx context.Context, body ie233ee762e29b4ba6970aa2a2efce4b7fde11697ca9ea81099d0f8269309c1be.GovernanceRequestable, requestConfiguration *TenantGovernanceGovernanceRequestsRequestBuilderPostRequestConfiguration) (*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
 	requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.POST, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)

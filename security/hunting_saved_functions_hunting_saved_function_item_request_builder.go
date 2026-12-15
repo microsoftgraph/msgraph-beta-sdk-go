@@ -23,7 +23,7 @@ type HuntingSavedFunctionsHuntingSavedFunctionItemRequestBuilderDeleteRequestCon
 	Options []i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestOption
 }
 
-// HuntingSavedFunctionsHuntingSavedFunctionItemRequestBuilderGetQueryParameters get huntingSavedFunctions from security
+// HuntingSavedFunctionsHuntingSavedFunctionItemRequestBuilderGetQueryParameters saved advanced hunting functions accessible to the caller. Application-only callers can access only shared organizational functions.
 type HuntingSavedFunctionsHuntingSavedFunctionItemRequestBuilderGetQueryParameters struct {
 	// Expand related entities
 	Expand []string "uriparametername:\"%24expand\""
@@ -81,7 +81,7 @@ func (m *HuntingSavedFunctionsHuntingSavedFunctionItemRequestBuilder) Delete(ctx
 	return nil
 }
 
-// Get get huntingSavedFunctions from security
+// Get saved advanced hunting functions accessible to the caller. Application-only callers can access only shared organizational functions.
 // returns a HuntingSavedFunctionable when successful
 // returns a ODataError error when the service returns a 4XX or 5XX status code
 func (m *HuntingSavedFunctionsHuntingSavedFunctionItemRequestBuilder) Get(ctx context.Context, requestConfiguration *HuntingSavedFunctionsHuntingSavedFunctionItemRequestBuilderGetRequestConfiguration) (i084fa7ab3bba802bf5cc3b408e230cc64c167a57976e0d42c37e17154afd5b78.HuntingSavedFunctionable, error) {
@@ -135,7 +135,7 @@ func (m *HuntingSavedFunctionsHuntingSavedFunctionItemRequestBuilder) ToDeleteRe
 	return requestInfo, nil
 }
 
-// ToGetRequestInformation get huntingSavedFunctions from security
+// ToGetRequestInformation saved advanced hunting functions accessible to the caller. Application-only callers can access only shared organizational functions.
 // returns a *RequestInformation when successful
 func (m *HuntingSavedFunctionsHuntingSavedFunctionItemRequestBuilder) ToGetRequestInformation(ctx context.Context, requestConfiguration *HuntingSavedFunctionsHuntingSavedFunctionItemRequestBuilderGetRequestConfiguration) (*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
 	requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.GET, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)

@@ -23,7 +23,7 @@ type ItemCommunicationsRequestBuilderDeleteRequestConfiguration struct {
 	Options []i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestOption
 }
 
-// ItemCommunicationsRequestBuilderGetQueryParameters the user's communications settings on Teams.
+// ItemCommunicationsRequestBuilderGetQueryParameters the user's communications settings on Teams. The userCloudCommunication resource is deprecated and will stop returning data on December 31, 2026. For administrative scenarios, use Get-CsUserCallingSettings to view delegates and delegators instead.
 type ItemCommunicationsRequestBuilderGetQueryParameters struct {
 	// Expand related entities
 	Expand []string "uriparametername:\"%24expand\""
@@ -87,7 +87,7 @@ func (m *ItemCommunicationsRequestBuilder) Delete(ctx context.Context, requestCo
 	return nil
 }
 
-// Get the user's communications settings on Teams.
+// Get the user's communications settings on Teams. The userCloudCommunication resource is deprecated and will stop returning data on December 31, 2026. For administrative scenarios, use Get-CsUserCallingSettings to view delegates and delegators instead.
 // returns a UserCloudCommunicationable when successful
 // returns a ODataError error when the service returns a 4XX or 5XX status code
 func (m *ItemCommunicationsRequestBuilder) Get(ctx context.Context, requestConfiguration *ItemCommunicationsRequestBuilderGetRequestConfiguration) (ie233ee762e29b4ba6970aa2a2efce4b7fde11697ca9ea81099d0f8269309c1be.UserCloudCommunicationable, error) {
@@ -141,7 +141,7 @@ func (m *ItemCommunicationsRequestBuilder) ToDeleteRequestInformation(ctx contex
 	return requestInfo, nil
 }
 
-// ToGetRequestInformation the user's communications settings on Teams.
+// ToGetRequestInformation the user's communications settings on Teams. The userCloudCommunication resource is deprecated and will stop returning data on December 31, 2026. For administrative scenarios, use Get-CsUserCallingSettings to view delegates and delegators instead.
 // returns a *RequestInformation when successful
 func (m *ItemCommunicationsRequestBuilder) ToGetRequestInformation(ctx context.Context, requestConfiguration *ItemCommunicationsRequestBuilderGetRequestConfiguration) (*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
 	requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.GET, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)

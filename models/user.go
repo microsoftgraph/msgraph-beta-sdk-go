@@ -397,7 +397,7 @@ func (m *User) GetCloudRealtimeCommunicationInfo() CloudRealtimeCommunicationInf
 	return nil
 }
 
-// GetCommunications gets the communications property value. The user's communications settings on Teams.
+// GetCommunications gets the communications property value. The user's communications settings on Teams. The userCloudCommunication resource is deprecated and will stop returning data on December 31, 2026. For administrative scenarios, use Get-CsUserCallingSettings to view delegates and delegators instead.
 // returns a UserCloudCommunicationable when successful
 func (m *User) GetCommunications() UserCloudCommunicationable {
 	val, err := m.GetBackingStore().Get("communications")
@@ -4102,7 +4102,7 @@ func (m *User) GetSolutions() UserSolutionRootable {
 	return nil
 }
 
-// GetSponsorOf gets the sponsorOf property value. Directory objects that this user sponsors, such as guest users, agent users, agent blueprints, agent blueprint principals, and agent identities. If the user is a member of a group that's a sponsor, the objects sponsored by that group are also included. Read-only. Nullable. Supports $filter, $count, $select, $expand, $top, and $skip.
+// GetSponsorOf gets the sponsorOf property value. Directory objects that this user sponsors, such as guest users, agent users, agent blueprints, agent blueprint principals, and agent identities. If the user is a member of a group that's a sponsor, the objects sponsored by that group are also included. Read-only. Nullable. Supports $filter, $count, $select, $expand, and $top.
 // returns a []DirectoryObjectable when successful
 func (m *User) GetSponsorOf() []DirectoryObjectable {
 	val, err := m.GetBackingStore().Get("sponsorOf")
@@ -5884,7 +5884,7 @@ func (m *User) SetCloudRealtimeCommunicationInfo(value CloudRealtimeCommunicatio
 	}
 }
 
-// SetCommunications sets the communications property value. The user's communications settings on Teams.
+// SetCommunications sets the communications property value. The user's communications settings on Teams. The userCloudCommunication resource is deprecated and will stop returning data on December 31, 2026. For administrative scenarios, use Get-CsUserCallingSettings to view delegates and delegators instead.
 func (m *User) SetCommunications(value UserCloudCommunicationable) {
 	err := m.GetBackingStore().Set("communications", value)
 	if err != nil {
@@ -6876,7 +6876,7 @@ func (m *User) SetSolutions(value UserSolutionRootable) {
 	}
 }
 
-// SetSponsorOf sets the sponsorOf property value. Directory objects that this user sponsors, such as guest users, agent users, agent blueprints, agent blueprint principals, and agent identities. If the user is a member of a group that's a sponsor, the objects sponsored by that group are also included. Read-only. Nullable. Supports $filter, $count, $select, $expand, $top, and $skip.
+// SetSponsorOf sets the sponsorOf property value. Directory objects that this user sponsors, such as guest users, agent users, agent blueprints, agent blueprint principals, and agent identities. If the user is a member of a group that's a sponsor, the objects sponsored by that group are also included. Read-only. Nullable. Supports $filter, $count, $select, $expand, and $top.
 func (m *User) SetSponsorOf(value []DirectoryObjectable) {
 	err := m.GetBackingStore().Set("sponsorOf", value)
 	if err != nil {

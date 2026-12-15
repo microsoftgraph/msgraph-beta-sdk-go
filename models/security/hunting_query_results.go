@@ -109,7 +109,7 @@ func (m *HuntingQueryResults) GetOdataType() *string {
 	return nil
 }
 
-// GetResults gets the results property value. The results of the hunting query.
+// GetResults gets the results property value. The rows returned by the query.
 // returns a []HuntingRowResultable when successful
 func (m *HuntingQueryResults) GetResults() []HuntingRowResultable {
 	val, err := m.GetBackingStore().Get("results")
@@ -122,7 +122,7 @@ func (m *HuntingQueryResults) GetResults() []HuntingRowResultable {
 	return nil
 }
 
-// GetSchema gets the schema property value. The schema for the response.
+// GetSchema gets the schema property value. The name and data type of each result column.
 // returns a []SinglePropertySchemaable when successful
 func (m *HuntingQueryResults) GetSchema() []SinglePropertySchemaable {
 	val, err := m.GetBackingStore().Get("schema")
@@ -197,7 +197,7 @@ func (m *HuntingQueryResults) SetOdataType(value *string) {
 	}
 }
 
-// SetResults sets the results property value. The results of the hunting query.
+// SetResults sets the results property value. The rows returned by the query.
 func (m *HuntingQueryResults) SetResults(value []HuntingRowResultable) {
 	err := m.GetBackingStore().Set("results", value)
 	if err != nil {
@@ -205,7 +205,7 @@ func (m *HuntingQueryResults) SetResults(value []HuntingRowResultable) {
 	}
 }
 
-// SetSchema sets the schema property value. The schema for the response.
+// SetSchema sets the schema property value. The name and data type of each result column.
 func (m *HuntingQueryResults) SetSchema(value []SinglePropertySchemaable) {
 	err := m.GetBackingStore().Set("schema", value)
 	if err != nil {
