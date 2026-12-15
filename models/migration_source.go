@@ -105,7 +105,7 @@ func (m *MigrationSource) GetOdataType() *string {
 	return nil
 }
 
-// GetTenantId gets the tenantId property value. The tenantId property
+// GetTenantId gets the tenantId property value. ID of the tenant that contains the source. Read-only.
 // returns a *string when successful
 func (m *MigrationSource) GetTenantId() *string {
 	val, err := m.GetBackingStore().Get("tenantId")
@@ -162,7 +162,7 @@ func (m *MigrationSource) SetOdataType(value *string) {
 	}
 }
 
-// SetTenantId sets the tenantId property value. The tenantId property
+// SetTenantId sets the tenantId property value. ID of the tenant that contains the source. Read-only.
 func (m *MigrationSource) SetTenantId(value *string) {
 	err := m.GetBackingStore().Set("tenantId", value)
 	if err != nil {

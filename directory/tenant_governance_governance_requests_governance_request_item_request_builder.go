@@ -111,7 +111,7 @@ func (m *TenantGovernanceGovernanceRequestsGovernanceRequestItemRequestBuilder) 
 	return NewTenantGovernanceGovernanceRequestsItemGovernancePolicyTemplateRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
 }
 
-// Patch update the status property of a governanceRequest to accept or reject the governance request. Only the governed tenant can update the request status.
+// Patch update the status property of a governanceRequest to accept or reject the governance request. Only the governed tenant can update the request status. Accepting an initial request creates a governance relationship. Accepting a renewal request renews the existing relationship. If the policy defines a lifetime, the relationship expiration is calculated from the time of acceptance, not the previous expiration. To read the expiration, get the governance relationship.
 // returns a GovernanceRequestable when successful
 // returns a ODataError error when the service returns a 4XX or 5XX status code
 // [Find more info here]
@@ -162,7 +162,7 @@ func (m *TenantGovernanceGovernanceRequestsGovernanceRequestItemRequestBuilder) 
 	return requestInfo, nil
 }
 
-// ToPatchRequestInformation update the status property of a governanceRequest to accept or reject the governance request. Only the governed tenant can update the request status.
+// ToPatchRequestInformation update the status property of a governanceRequest to accept or reject the governance request. Only the governed tenant can update the request status. Accepting an initial request creates a governance relationship. Accepting a renewal request renews the existing relationship. If the policy defines a lifetime, the relationship expiration is calculated from the time of acceptance, not the previous expiration. To read the expiration, get the governance relationship.
 // returns a *RequestInformation when successful
 func (m *TenantGovernanceGovernanceRequestsGovernanceRequestItemRequestBuilder) ToPatchRequestInformation(ctx context.Context, body ie233ee762e29b4ba6970aa2a2efce4b7fde11697ca9ea81099d0f8269309c1be.GovernanceRequestable, requestConfiguration *TenantGovernanceGovernanceRequestsGovernanceRequestItemRequestBuilderPatchRequestConfiguration) (*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
 	requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.PATCH, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)

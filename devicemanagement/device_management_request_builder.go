@@ -350,6 +350,12 @@ func (m *DeviceManagementRequestBuilder) DeviceEnrollmentConfigurations() *Devic
 	return NewDeviceEnrollmentConfigurationsRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
 }
 
+// DeviceESimStatuses provides operations to manage the deviceESimStatuses property of the microsoft.graph.deviceManagement entity.
+// returns a *DeviceESimStatusesRequestBuilder when successful
+func (m *DeviceManagementRequestBuilder) DeviceESimStatuses() *DeviceESimStatusesRequestBuilder {
+	return NewDeviceESimStatusesRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+}
+
 // DeviceHealthScripts provides operations to manage the deviceHealthScripts property of the microsoft.graph.deviceManagement entity.
 // returns a *DeviceHealthScriptsRequestBuilder when successful
 func (m *DeviceManagementRequestBuilder) DeviceHealthScripts() *DeviceHealthScriptsRequestBuilder {

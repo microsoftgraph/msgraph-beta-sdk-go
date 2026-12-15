@@ -113,6 +113,16 @@ func (m *PlaceExecutionResult) GetFieldDeserializers() map[string]func(i878a80d2
 		}
 		return nil
 	}
+	res["operationType"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetEnumValue(ParsePlaceOperationType)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetOperationType(val.(*PlaceOperationType))
+		}
+		return nil
+	}
 	res["succeededPlace"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetObjectValue(CreatePlaceFromDiscriminatorValue)
 		if err != nil {
@@ -120,6 +130,16 @@ func (m *PlaceExecutionResult) GetFieldDeserializers() map[string]func(i878a80d2
 		}
 		if val != nil {
 			m.SetSucceededPlace(val.(Placeable))
+		}
+		return nil
+	}
+	res["targetId"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetStringValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetTargetId(val)
 		}
 		return nil
 	}
@@ -139,6 +159,19 @@ func (m *PlaceExecutionResult) GetOdataType() *string {
 	return nil
 }
 
+// GetOperationType gets the operationType property value. The operationType property
+// returns a *PlaceOperationType when successful
+func (m *PlaceExecutionResult) GetOperationType() *PlaceOperationType {
+	val, err := m.GetBackingStore().Get("operationType")
+	if err != nil {
+		panic(err)
+	}
+	if val != nil {
+		return val.(*PlaceOperationType)
+	}
+	return nil
+}
+
 // GetSucceededPlace gets the succeededPlace property value. The succeededPlace property
 // returns a Placeable when successful
 func (m *PlaceExecutionResult) GetSucceededPlace() Placeable {
@@ -148,6 +181,19 @@ func (m *PlaceExecutionResult) GetSucceededPlace() Placeable {
 	}
 	if val != nil {
 		return val.(Placeable)
+	}
+	return nil
+}
+
+// GetTargetId gets the targetId property value. The targetId property
+// returns a *string when successful
+func (m *PlaceExecutionResult) GetTargetId() *string {
+	val, err := m.GetBackingStore().Get("targetId")
+	if err != nil {
+		panic(err)
+	}
+	if val != nil {
+		return val.(*string)
 	}
 	return nil
 }
@@ -230,9 +276,25 @@ func (m *PlaceExecutionResult) SetOdataType(value *string) {
 	}
 }
 
+// SetOperationType sets the operationType property value. The operationType property
+func (m *PlaceExecutionResult) SetOperationType(value *PlaceOperationType) {
+	err := m.GetBackingStore().Set("operationType", value)
+	if err != nil {
+		panic(err)
+	}
+}
+
 // SetSucceededPlace sets the succeededPlace property value. The succeededPlace property
 func (m *PlaceExecutionResult) SetSucceededPlace(value Placeable) {
 	err := m.GetBackingStore().Set("succeededPlace", value)
+	if err != nil {
+		panic(err)
+	}
+}
+
+// SetTargetId sets the targetId property value. The targetId property
+func (m *PlaceExecutionResult) SetTargetId(value *string) {
+	err := m.GetBackingStore().Set("targetId", value)
 	if err != nil {
 		panic(err)
 	}
@@ -246,10 +308,14 @@ type PlaceExecutionResultable interface {
 	GetChildren() []PlaceExecutionResultable
 	GetError() PublicErrorable
 	GetOdataType() *string
+	GetOperationType() *PlaceOperationType
 	GetSucceededPlace() Placeable
+	GetTargetId() *string
 	SetBackingStore(value ie8677ce2c7e1b4c22e9c3827ecd078d41185424dd9eeb92b7d971ed2d49a392e.BackingStore)
 	SetChildren(value []PlaceExecutionResultable)
 	SetError(value PublicErrorable)
 	SetOdataType(value *string)
+	SetOperationType(value *PlaceOperationType)
 	SetSucceededPlace(value Placeable)
+	SetTargetId(value *string)
 }

@@ -143,6 +143,22 @@ func (m *ConditionalAccessRoot) GetFieldDeserializers() map[string]func(i878a80d
 		}
 		return nil
 	}
+	res["plans"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetCollectionOfObjectValues(CreateConditionalAccessPolicyPlanFromDiscriminatorValue)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			res := make([]ConditionalAccessPolicyPlanable, len(val))
+			for i, v := range val {
+				if v != nil {
+					res[i] = v.(ConditionalAccessPolicyPlanable)
+				}
+			}
+			m.SetPlans(res)
+		}
+		return nil
+	}
 	res["policies"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetCollectionOfObjectValues(CreateConditionalAccessPolicyFromDiscriminatorValue)
 		if err != nil {
@@ -197,6 +213,19 @@ func (m *ConditionalAccessRoot) GetNamedLocations() []NamedLocationable {
 	}
 	if val != nil {
 		return val.([]NamedLocationable)
+	}
+	return nil
+}
+
+// GetPlans gets the plans property value. Read-only. Nullable. Returns a collection of Conditional Access policy plans.
+// returns a []ConditionalAccessPolicyPlanable when successful
+func (m *ConditionalAccessRoot) GetPlans() []ConditionalAccessPolicyPlanable {
+	val, err := m.GetBackingStore().Get("plans")
+	if err != nil {
+		panic(err)
+	}
+	if val != nil {
+		return val.([]ConditionalAccessPolicyPlanable)
 	}
 	return nil
 }
@@ -288,6 +317,18 @@ func (m *ConditionalAccessRoot) Serialize(writer i878a80d2330e89d26896388a3f487e
 			return err
 		}
 	}
+	if m.GetPlans() != nil {
+		cast := make([]i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, len(m.GetPlans()))
+		for i, v := range m.GetPlans() {
+			if v != nil {
+				cast[i] = v.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable)
+			}
+		}
+		err = writer.WriteCollectionOfObjectValues("plans", cast)
+		if err != nil {
+			return err
+		}
+	}
 	if m.GetPolicies() != nil {
 		cast := make([]i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, len(m.GetPolicies()))
 		for i, v := range m.GetPolicies() {
@@ -361,6 +402,14 @@ func (m *ConditionalAccessRoot) SetNamedLocations(value []NamedLocationable) {
 	}
 }
 
+// SetPlans sets the plans property value. Read-only. Nullable. Returns a collection of Conditional Access policy plans.
+func (m *ConditionalAccessRoot) SetPlans(value []ConditionalAccessPolicyPlanable) {
+	err := m.GetBackingStore().Set("plans", value)
+	if err != nil {
+		panic(err)
+	}
+}
+
 // SetPolicies sets the policies property value. Read-only. Nullable. Returns a collection of the specified Conditional Access policies.
 func (m *ConditionalAccessRoot) SetPolicies(value []ConditionalAccessPolicyable) {
 	err := m.GetBackingStore().Set("policies", value)
@@ -393,6 +442,7 @@ type ConditionalAccessRootable interface {
 	GetAuthenticationStrengths() AuthenticationStrengthRootable
 	GetDeletedItems() CaPoliciesDeletableRootable
 	GetNamedLocations() []NamedLocationable
+	GetPlans() []ConditionalAccessPolicyPlanable
 	GetPolicies() []ConditionalAccessPolicyable
 	GetSettings() ConditionalAccessSettingsable
 	GetTemplates() []ConditionalAccessTemplateable
@@ -401,6 +451,7 @@ type ConditionalAccessRootable interface {
 	SetAuthenticationStrengths(value AuthenticationStrengthRootable)
 	SetDeletedItems(value CaPoliciesDeletableRootable)
 	SetNamedLocations(value []NamedLocationable)
+	SetPlans(value []ConditionalAccessPolicyPlanable)
 	SetPolicies(value []ConditionalAccessPolicyable)
 	SetSettings(value ConditionalAccessSettingsable)
 	SetTemplates(value []ConditionalAccessTemplateable)

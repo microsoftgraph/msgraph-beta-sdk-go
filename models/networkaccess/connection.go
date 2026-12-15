@@ -390,6 +390,16 @@ func (m *Connection) GetFieldDeserializers() map[string]func(i878a80d2330e89d268
 		}
 		return nil
 	}
+	res["privateSourceIp"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetStringValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetPrivateSourceIp(val)
+		}
+		return nil
+	}
 	res["receivedBytes"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetInt64Value()
 		if err != nil {
@@ -587,6 +597,19 @@ func (m *Connection) GetPrivateAccessDetails() PrivateAccessDetailsable {
 	}
 	if val != nil {
 		return val.(PrivateAccessDetailsable)
+	}
+	return nil
+}
+
+// GetPrivateSourceIp gets the privateSourceIp property value. The privateSourceIp property
+// returns a *string when successful
+func (m *Connection) GetPrivateSourceIp() *string {
+	val, err := m.GetBackingStore().Get("privateSourceIp")
+	if err != nil {
+		panic(err)
+	}
+	if val != nil {
+		return val.(*string)
 	}
 	return nil
 }
@@ -872,6 +895,12 @@ func (m *Connection) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c
 		}
 	}
 	{
+		err = writer.WriteStringValue("privateSourceIp", m.GetPrivateSourceIp())
+		if err != nil {
+			return err
+		}
+	}
+	{
 		err = writer.WriteInt64Value("receivedBytes", m.GetReceivedBytes())
 		if err != nil {
 			return err
@@ -1101,6 +1130,14 @@ func (m *Connection) SetPrivateAccessDetails(value PrivateAccessDetailsable) {
 	}
 }
 
+// SetPrivateSourceIp sets the privateSourceIp property value. The privateSourceIp property
+func (m *Connection) SetPrivateSourceIp(value *string) {
+	err := m.GetBackingStore().Set("privateSourceIp", value)
+	if err != nil {
+		panic(err)
+	}
+}
+
 // SetReceivedBytes sets the receivedBytes property value. Accumulative bytes received.
 func (m *Connection) SetReceivedBytes(value *int64) {
 	err := m.GetBackingStore().Set("receivedBytes", value)
@@ -1219,6 +1256,7 @@ type Connectionable interface {
 	GetNetworkProtocol() *NetworkingProtocol
 	GetPopProcessingRegion() *string
 	GetPrivateAccessDetails() PrivateAccessDetailsable
+	GetPrivateSourceIp() *string
 	GetReceivedBytes() *int64
 	GetSentBytes() *int64
 	GetSourceIp() *string
@@ -1250,6 +1288,7 @@ type Connectionable interface {
 	SetNetworkProtocol(value *NetworkingProtocol)
 	SetPopProcessingRegion(value *string)
 	SetPrivateAccessDetails(value PrivateAccessDetailsable)
+	SetPrivateSourceIp(value *string)
 	SetReceivedBytes(value *int64)
 	SetSentBytes(value *int64)
 	SetSourceIp(value *string)

@@ -62,3 +62,9 @@ func NewConfigurationManagementRequestBuilder(rawUrl string, requestAdapter i2ae
 	urlParams["request-raw-url"] = rawUrl
 	return NewConfigurationManagementRequestBuilderInternal(urlParams, requestAdapter)
 }
+
+// ExternalTenants provides operations to manage the externalTenants property of the microsoft.graph.configurationManagement entity.
+// returns a *ConfigurationManagementExternalTenantsRequestBuilder when successful
+func (m *ConfigurationManagementRequestBuilder) ExternalTenants() *ConfigurationManagementExternalTenantsRequestBuilder {
+	return NewConfigurationManagementExternalTenantsRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+}

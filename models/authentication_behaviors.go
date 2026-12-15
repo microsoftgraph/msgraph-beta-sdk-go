@@ -73,6 +73,19 @@ func (m *AuthenticationBehaviors) GetCoopEnforcement() *bool {
 	return nil
 }
 
+// GetExtendRefreshTokenLifetime gets the extendRefreshTokenLifetime property value. If true, the maximum refresh token lifetime is unlimited. Every new refresh token issued from an older refresh token receives a fresh 90-day lifetime. If false, the maximum refresh token lifetime is 7 days. After 7 days from the issuance of the first refresh token, refresh tokens can no longer extend their lifetime through re-issuance because the original request timestamp is preserved. If this flag is not set, the default behavior depends on the type: For applications, the maximum lifetime of refresh tokens is unlimited. For Agent Identities, the maximum lifetime of refresh tokens is limited to 7 days.
+// returns a *bool when successful
+func (m *AuthenticationBehaviors) GetExtendRefreshTokenLifetime() *bool {
+	val, err := m.GetBackingStore().Get("extendRefreshTokenLifetime")
+	if err != nil {
+		panic(err)
+	}
+	if val != nil {
+		return val.(*bool)
+	}
+	return nil
+}
+
 // GetFieldDeserializers the deserialization information for the current model
 // returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error when successful
 func (m *AuthenticationBehaviors) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
@@ -94,6 +107,16 @@ func (m *AuthenticationBehaviors) GetFieldDeserializers() map[string]func(i878a8
 		}
 		if val != nil {
 			m.SetCoopEnforcement(val)
+		}
+		return nil
+	}
+	res["extendRefreshTokenLifetime"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetBoolValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetExtendRefreshTokenLifetime(val)
 		}
 		return nil
 	}
@@ -184,6 +207,12 @@ func (m *AuthenticationBehaviors) Serialize(writer i878a80d2330e89d26896388a3f48
 		}
 	}
 	{
+		err := writer.WriteBoolValue("extendRefreshTokenLifetime", m.GetExtendRefreshTokenLifetime())
+		if err != nil {
+			return err
+		}
+	}
+	{
 		err := writer.WriteStringValue("@odata.type", m.GetOdataType())
 		if err != nil {
 			return err
@@ -239,6 +268,14 @@ func (m *AuthenticationBehaviors) SetCoopEnforcement(value *bool) {
 	}
 }
 
+// SetExtendRefreshTokenLifetime sets the extendRefreshTokenLifetime property value. If true, the maximum refresh token lifetime is unlimited. Every new refresh token issued from an older refresh token receives a fresh 90-day lifetime. If false, the maximum refresh token lifetime is 7 days. After 7 days from the issuance of the first refresh token, refresh tokens can no longer extend their lifetime through re-issuance because the original request timestamp is preserved. If this flag is not set, the default behavior depends on the type: For applications, the maximum lifetime of refresh tokens is unlimited. For Agent Identities, the maximum lifetime of refresh tokens is limited to 7 days.
+func (m *AuthenticationBehaviors) SetExtendRefreshTokenLifetime(value *bool) {
+	err := m.GetBackingStore().Set("extendRefreshTokenLifetime", value)
+	if err != nil {
+		panic(err)
+	}
+}
+
 // SetOdataType sets the @odata.type property value. The OdataType property
 func (m *AuthenticationBehaviors) SetOdataType(value *string) {
 	err := m.GetBackingStore().Set("odataType", value)
@@ -270,12 +307,14 @@ type AuthenticationBehaviorsable interface {
 	GetBackingStore() ie8677ce2c7e1b4c22e9c3827ecd078d41185424dd9eeb92b7d971ed2d49a392e.BackingStore
 	GetBlockAzureADGraphAccess() *bool
 	GetCoopEnforcement() *bool
+	GetExtendRefreshTokenLifetime() *bool
 	GetOdataType() *string
 	GetRemoveUnverifiedEmailClaim() *bool
 	GetRequireClientServicePrincipal() *bool
 	SetBackingStore(value ie8677ce2c7e1b4c22e9c3827ecd078d41185424dd9eeb92b7d971ed2d49a392e.BackingStore)
 	SetBlockAzureADGraphAccess(value *bool)
 	SetCoopEnforcement(value *bool)
+	SetExtendRefreshTokenLifetime(value *bool)
 	SetOdataType(value *string)
 	SetRemoveUnverifiedEmailClaim(value *bool)
 	SetRequireClientServicePrincipal(value *bool)

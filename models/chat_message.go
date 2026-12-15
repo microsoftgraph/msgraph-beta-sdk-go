@@ -597,7 +597,7 @@ func (m *ChatMessage) GetMessageType() *ChatMessageType {
 	return nil
 }
 
-// GetMigrationDetails gets the migrationDetails property value. The migrationDetails property
+// GetMigrationDetails gets the migrationDetails property value. Details of a migration that this message took part in, such as when the message was copied to a channel because the chat that contained it was converted to a channel. null if the message wasn't migrated. Read-only.
 // returns a MigrationDetailsable when successful
 func (m *ChatMessage) GetMigrationDetails() MigrationDetailsable {
 	val, err := m.GetBackingStore().Get("migrationDetails")
@@ -1073,7 +1073,7 @@ func (m *ChatMessage) SetMessageType(value *ChatMessageType) {
 	}
 }
 
-// SetMigrationDetails sets the migrationDetails property value. The migrationDetails property
+// SetMigrationDetails sets the migrationDetails property value. Details of a migration that this message took part in, such as when the message was copied to a channel because the chat that contained it was converted to a channel. null if the message wasn't migrated. Read-only.
 func (m *ChatMessage) SetMigrationDetails(value MigrationDetailsable) {
 	err := m.GetBackingStore().Set("migrationDetails", value)
 	if err != nil {

@@ -720,6 +720,8 @@ func CreateEntityFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487
 					return NewChangeTrackedEntity(), nil
 				case "#microsoft.graph.channel":
 					return NewChannel(), nil
+				case "#microsoft.graph.channelJoinRequest":
+					return NewChannelJoinRequest(), nil
 				case "#microsoft.graph.chat":
 					return NewChat(), nil
 				case "#microsoft.graph.chatActivityStatistics":
@@ -866,6 +868,8 @@ func CreateEntityFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487
 					return NewCompanySubscription(), nil
 				case "#microsoft.graph.complianceManagementPartner":
 					return NewComplianceManagementPartner(), nil
+				case "#microsoft.graph.conditionalAccessPolicyRule":
+					return NewConditionalAccessPolicyRule(), nil
 				case "#microsoft.graph.conditionalAccessRoot":
 					return NewConditionalAccessRoot(), nil
 				case "#microsoft.graph.conditionalAccessSettings":
@@ -1200,6 +1204,8 @@ func CreateEntityFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487
 					return NewDeviceEnrollmentPlatformRestrictionsConfiguration(), nil
 				case "#microsoft.graph.deviceEnrollmentWindowsHelloForBusinessConfiguration":
 					return NewDeviceEnrollmentWindowsHelloForBusinessConfiguration(), nil
+				case "#microsoft.graph.deviceESimStatus":
+					return NewDeviceESimStatus(), nil
 				case "#microsoft.graph.deviceHealthScript":
 					return NewDeviceHealthScript(), nil
 				case "#microsoft.graph.deviceHealthScriptAssignment":
@@ -1606,6 +1612,12 @@ func CreateEntityFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487
 					return NewExternalAuthenticationMethod(), nil
 				case "#microsoft.graph.externalAuthenticationMethodConfiguration":
 					return NewExternalAuthenticationMethodConfiguration(), nil
+				case "#microsoft.graph.externalConfigurationDrift":
+					return NewExternalConfigurationDrift(), nil
+				case "#microsoft.graph.externalConfigurationMonitor":
+					return NewExternalConfigurationMonitor(), nil
+				case "#microsoft.graph.externalConfigurationMonitoringResult":
+					return NewExternalConfigurationMonitoringResult(), nil
 				case "#microsoft.graph.externalConnection":
 					return NewExternalConnection(), nil
 				case "#microsoft.graph.externalDomainName":
@@ -1630,6 +1642,8 @@ func CreateEntityFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487
 					return NewExternalOriginResourceConnector(), nil
 				case "#microsoft.graph.externalProfile":
 					return NewExternalProfile(), nil
+				case "#microsoft.graph.externalTenants":
+					return NewExternalTenants(), nil
 				case "#microsoft.graph.externalUserProfile":
 					return NewExternalUserProfile(), nil
 				case "#microsoft.graph.externalUsersSelfServiceSignUpEventsFlow":
@@ -2590,6 +2604,8 @@ func CreateEntityFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487
 					return NewPasskeyProfile(), nil
 				case "#microsoft.graph.passwordAuthenticationMethod":
 					return NewPasswordAuthenticationMethod(), nil
+				case "#microsoft.graph.passwordAuthenticationMethodConfiguration":
+					return NewPasswordAuthenticationMethodConfiguration(), nil
 				case "#microsoft.graph.passwordlessMicrosoftAuthenticatorAuthenticationMethod":
 					return NewPasswordlessMicrosoftAuthenticatorAuthenticationMethod(), nil
 				case "#microsoft.graph.payload":
@@ -3338,6 +3354,8 @@ func CreateEntityFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487
 					return NewTeam(), nil
 				case "#microsoft.graph.teamInfo":
 					return NewTeamInfo(), nil
+				case "#microsoft.graph.teamJoinRequest":
+					return NewTeamJoinRequest(), nil
 				case "#microsoft.graph.teamsApp":
 					return NewTeamsApp(), nil
 				case "#microsoft.graph.teamsAppDashboardCardDefinition":

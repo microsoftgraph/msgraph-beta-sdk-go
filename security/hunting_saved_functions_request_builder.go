@@ -15,7 +15,7 @@ type HuntingSavedFunctionsRequestBuilder struct {
 	i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.BaseRequestBuilder
 }
 
-// HuntingSavedFunctionsRequestBuilderGetQueryParameters get huntingSavedFunctions from security
+// HuntingSavedFunctionsRequestBuilderGetQueryParameters get the huntingSavedFunction objects accessible to the caller. The collection contains saved-function metadata without body. To retrieve a function's Kusto Query Language (KQL) body before editing, get the function by ID. Delegated calls respect the signed-in user's existing Defender hunting access. Application-only callers can retrieve only shared organizational functions.
 type HuntingSavedFunctionsRequestBuilderGetQueryParameters struct {
 	// Include count of items
 	Count *bool "uriparametername:\"%24count\""
@@ -87,9 +87,12 @@ func (m *HuntingSavedFunctionsRequestBuilder) Count() *HuntingSavedFunctionsCoun
 	return NewHuntingSavedFunctionsCountRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
 }
 
-// Get get huntingSavedFunctions from security
+// Get get the huntingSavedFunction objects accessible to the caller. The collection contains saved-function metadata without body. To retrieve a function's Kusto Query Language (KQL) body before editing, get the function by ID. Delegated calls respect the signed-in user's existing Defender hunting access. Application-only callers can retrieve only shared organizational functions.
 // returns a HuntingSavedFunctionCollectionResponseable when successful
 // returns a ODataError error when the service returns a 4XX or 5XX status code
+// [Find more info here]
+//
+// [Find more info here]: https://learn.microsoft.com/graph/api/security-list-huntingsavedfunctions?view=graph-rest-beta
 func (m *HuntingSavedFunctionsRequestBuilder) Get(ctx context.Context, requestConfiguration *HuntingSavedFunctionsRequestBuilderGetRequestConfiguration) (i084fa7ab3bba802bf5cc3b408e230cc64c167a57976e0d42c37e17154afd5b78.HuntingSavedFunctionCollectionResponseable, error) {
 	requestInfo, err := m.ToGetRequestInformation(ctx, requestConfiguration)
 	if err != nil {
@@ -108,9 +111,12 @@ func (m *HuntingSavedFunctionsRequestBuilder) Get(ctx context.Context, requestCo
 	return res.(i084fa7ab3bba802bf5cc3b408e230cc64c167a57976e0d42c37e17154afd5b78.HuntingSavedFunctionCollectionResponseable), nil
 }
 
-// Post create new navigation property to huntingSavedFunctions for security
+// Post create a huntingSavedFunction with a caller-provided, immutable ID. Delegated calls respect the signed-in user's existing Defender hunting access. Application-only callers can create only shared organizational functions and must set isShared to true.
 // returns a HuntingSavedFunctionable when successful
 // returns a ODataError error when the service returns a 4XX or 5XX status code
+// [Find more info here]
+//
+// [Find more info here]: https://learn.microsoft.com/graph/api/security-post-huntingsavedfunctions?view=graph-rest-beta
 func (m *HuntingSavedFunctionsRequestBuilder) Post(ctx context.Context, body i084fa7ab3bba802bf5cc3b408e230cc64c167a57976e0d42c37e17154afd5b78.HuntingSavedFunctionable, requestConfiguration *HuntingSavedFunctionsRequestBuilderPostRequestConfiguration) (i084fa7ab3bba802bf5cc3b408e230cc64c167a57976e0d42c37e17154afd5b78.HuntingSavedFunctionable, error) {
 	requestInfo, err := m.ToPostRequestInformation(ctx, body, requestConfiguration)
 	if err != nil {
@@ -129,7 +135,7 @@ func (m *HuntingSavedFunctionsRequestBuilder) Post(ctx context.Context, body i08
 	return res.(i084fa7ab3bba802bf5cc3b408e230cc64c167a57976e0d42c37e17154afd5b78.HuntingSavedFunctionable), nil
 }
 
-// ToGetRequestInformation get huntingSavedFunctions from security
+// ToGetRequestInformation get the huntingSavedFunction objects accessible to the caller. The collection contains saved-function metadata without body. To retrieve a function's Kusto Query Language (KQL) body before editing, get the function by ID. Delegated calls respect the signed-in user's existing Defender hunting access. Application-only callers can retrieve only shared organizational functions.
 // returns a *RequestInformation when successful
 func (m *HuntingSavedFunctionsRequestBuilder) ToGetRequestInformation(ctx context.Context, requestConfiguration *HuntingSavedFunctionsRequestBuilderGetRequestConfiguration) (*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
 	requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.GET, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)
@@ -144,7 +150,7 @@ func (m *HuntingSavedFunctionsRequestBuilder) ToGetRequestInformation(ctx contex
 	return requestInfo, nil
 }
 
-// ToPostRequestInformation create new navigation property to huntingSavedFunctions for security
+// ToPostRequestInformation create a huntingSavedFunction with a caller-provided, immutable ID. Delegated calls respect the signed-in user's existing Defender hunting access. Application-only callers can create only shared organizational functions and must set isShared to true.
 // returns a *RequestInformation when successful
 func (m *HuntingSavedFunctionsRequestBuilder) ToPostRequestInformation(ctx context.Context, body i084fa7ab3bba802bf5cc3b408e230cc64c167a57976e0d42c37e17154afd5b78.HuntingSavedFunctionable, requestConfiguration *HuntingSavedFunctionsRequestBuilderPostRequestConfiguration) (*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
 	requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.POST, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)

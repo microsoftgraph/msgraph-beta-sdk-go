@@ -27,6 +27,32 @@ func CreateCloudCertificationAuthorityLeafCertificateFromDiscriminatorValue(pars
 	return NewCloudCertificationAuthorityLeafCertificate(), nil
 }
 
+// GetCertificateAlgorithm gets the certificateAlgorithm property value. The certificateAlgorithm property
+// returns a *CloudCertificationAuthorityCertificateAlgorithm when successful
+func (m *CloudCertificationAuthorityLeafCertificate) GetCertificateAlgorithm() *CloudCertificationAuthorityCertificateAlgorithm {
+	val, err := m.GetBackingStore().Get("certificateAlgorithm")
+	if err != nil {
+		panic(err)
+	}
+	if val != nil {
+		return val.(*CloudCertificationAuthorityCertificateAlgorithm)
+	}
+	return nil
+}
+
+// GetCertificateKeySize gets the certificateKeySize property value. Enum of possible cloud certification authority certificate cryptography and key size combinations.
+// returns a *CloudCertificationAuthorityCertificateKeySize when successful
+func (m *CloudCertificationAuthorityLeafCertificate) GetCertificateKeySize() *CloudCertificationAuthorityCertificateKeySize {
+	val, err := m.GetBackingStore().Get("certificateKeySize")
+	if err != nil {
+		panic(err)
+	}
+	if val != nil {
+		return val.(*CloudCertificationAuthorityCertificateKeySize)
+	}
+	return nil
+}
+
 // GetCertificateStatus gets the certificateStatus property value. Enum type of possible leaf certificate statuses. These statuses indicate whether certificates are active and usable or unusable if they have been revoked or expired.
 // returns a *CloudCertificationAuthorityLeafCertificateStatus when successful
 func (m *CloudCertificationAuthorityLeafCertificate) GetCertificateStatus() *CloudCertificationAuthorityLeafCertificateStatus {
@@ -148,6 +174,26 @@ func (m *CloudCertificationAuthorityLeafCertificate) GetExtendedKeyUsages() []st
 // returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error when successful
 func (m *CloudCertificationAuthorityLeafCertificate) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 	res := m.Entity.GetFieldDeserializers()
+	res["certificateAlgorithm"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetEnumValue(ParseCloudCertificationAuthorityCertificateAlgorithm)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetCertificateAlgorithm(val.(*CloudCertificationAuthorityCertificateAlgorithm))
+		}
+		return nil
+	}
+	res["certificateKeySize"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetEnumValue(ParseCloudCertificationAuthorityCertificateKeySize)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetCertificateKeySize(val.(*CloudCertificationAuthorityCertificateKeySize))
+		}
+		return nil
+	}
 	res["certificateStatus"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetEnumValue(ParseCloudCertificationAuthorityLeafCertificateStatus)
 		if err != nil {
@@ -241,6 +287,16 @@ func (m *CloudCertificationAuthorityLeafCertificate) GetFieldDeserializers() map
 				}
 			}
 			m.SetExtendedKeyUsages(res)
+		}
+		return nil
+	}
+	res["hashingAlgorithm"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetEnumValue(ParseCloudCertificationAuthorityHashingAlgorithm)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetHashingAlgorithm(val.(*CloudCertificationAuthorityHashingAlgorithm))
 		}
 		return nil
 	}
@@ -371,6 +427,19 @@ func (m *CloudCertificationAuthorityLeafCertificate) GetFieldDeserializers() map
 		return nil
 	}
 	return res
+}
+
+// GetHashingAlgorithm gets the hashingAlgorithm property value. Enum type of possible certificate hashing algorithms used by the certification authority to create certificates.
+// returns a *CloudCertificationAuthorityHashingAlgorithm when successful
+func (m *CloudCertificationAuthorityLeafCertificate) GetHashingAlgorithm() *CloudCertificationAuthorityHashingAlgorithm {
+	val, err := m.GetBackingStore().Get("hashingAlgorithm")
+	if err != nil {
+		panic(err)
+	}
+	if val != nil {
+		return val.(*CloudCertificationAuthorityHashingAlgorithm)
+	}
+	return nil
 }
 
 // GetIssuerId gets the issuerId property value. The globally unique identifier of the certification authority that issued the leaf certificate. Read-only.
@@ -535,6 +604,20 @@ func (m *CloudCertificationAuthorityLeafCertificate) Serialize(writer i878a80d23
 	if err != nil {
 		return err
 	}
+	if m.GetCertificateAlgorithm() != nil {
+		cast := (*m.GetCertificateAlgorithm()).String()
+		err = writer.WriteStringValue("certificateAlgorithm", &cast)
+		if err != nil {
+			return err
+		}
+	}
+	if m.GetCertificateKeySize() != nil {
+		cast := (*m.GetCertificateKeySize()).String()
+		err = writer.WriteStringValue("certificateKeySize", &cast)
+		if err != nil {
+			return err
+		}
+	}
 	if m.GetCertificateStatus() != nil {
 		cast := (*m.GetCertificateStatus()).String()
 		err = writer.WriteStringValue("certificateStatus", &cast)
@@ -586,6 +669,13 @@ func (m *CloudCertificationAuthorityLeafCertificate) Serialize(writer i878a80d23
 	}
 	if m.GetExtendedKeyUsages() != nil {
 		err = writer.WriteCollectionOfStringValues("extendedKeyUsages", m.GetExtendedKeyUsages())
+		if err != nil {
+			return err
+		}
+	}
+	if m.GetHashingAlgorithm() != nil {
+		cast := (*m.GetHashingAlgorithm()).String()
+		err = writer.WriteStringValue("hashingAlgorithm", &cast)
 		if err != nil {
 			return err
 		}
@@ -665,6 +755,22 @@ func (m *CloudCertificationAuthorityLeafCertificate) Serialize(writer i878a80d23
 	return nil
 }
 
+// SetCertificateAlgorithm sets the certificateAlgorithm property value. The certificateAlgorithm property
+func (m *CloudCertificationAuthorityLeafCertificate) SetCertificateAlgorithm(value *CloudCertificationAuthorityCertificateAlgorithm) {
+	err := m.GetBackingStore().Set("certificateAlgorithm", value)
+	if err != nil {
+		panic(err)
+	}
+}
+
+// SetCertificateKeySize sets the certificateKeySize property value. Enum of possible cloud certification authority certificate cryptography and key size combinations.
+func (m *CloudCertificationAuthorityLeafCertificate) SetCertificateKeySize(value *CloudCertificationAuthorityCertificateKeySize) {
+	err := m.GetBackingStore().Set("certificateKeySize", value)
+	if err != nil {
+		panic(err)
+	}
+}
+
 // SetCertificateStatus sets the certificateStatus property value. Enum type of possible leaf certificate statuses. These statuses indicate whether certificates are active and usable or unusable if they have been revoked or expired.
 func (m *CloudCertificationAuthorityLeafCertificate) SetCertificateStatus(value *CloudCertificationAuthorityLeafCertificateStatus) {
 	err := m.GetBackingStore().Set("certificateStatus", value)
@@ -732,6 +838,14 @@ func (m *CloudCertificationAuthorityLeafCertificate) SetDevicePlatform(value *st
 // SetExtendedKeyUsages sets the extendedKeyUsages property value. Certificate extensions that further define the purpose of the public key contained in a certificate. Data is formatted as a comma-separated list of object identifiers (OID). For example a possible value is '1.3.6.1.5.5.7.3.2'. Read-only. Nullable.
 func (m *CloudCertificationAuthorityLeafCertificate) SetExtendedKeyUsages(value []string) {
 	err := m.GetBackingStore().Set("extendedKeyUsages", value)
+	if err != nil {
+		panic(err)
+	}
+}
+
+// SetHashingAlgorithm sets the hashingAlgorithm property value. Enum type of possible certificate hashing algorithms used by the certification authority to create certificates.
+func (m *CloudCertificationAuthorityLeafCertificate) SetHashingAlgorithm(value *CloudCertificationAuthorityHashingAlgorithm) {
+	err := m.GetBackingStore().Set("hashingAlgorithm", value)
 	if err != nil {
 		panic(err)
 	}
@@ -836,6 +950,8 @@ func (m *CloudCertificationAuthorityLeafCertificate) SetValidityStartDateTime(va
 type CloudCertificationAuthorityLeafCertificateable interface {
 	Entityable
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
+	GetCertificateAlgorithm() *CloudCertificationAuthorityCertificateAlgorithm
+	GetCertificateKeySize() *CloudCertificationAuthorityCertificateKeySize
 	GetCertificateStatus() *CloudCertificationAuthorityLeafCertificateStatus
 	GetCertificationAuthorityIssuerUri() *string
 	GetCertificationAuthorityVersionNumber() *int32
@@ -845,6 +961,7 @@ type CloudCertificationAuthorityLeafCertificateable interface {
 	GetDeviceName() *string
 	GetDevicePlatform() *string
 	GetExtendedKeyUsages() []string
+	GetHashingAlgorithm() *CloudCertificationAuthorityHashingAlgorithm
 	GetIssuerId() *string
 	GetIssuerName() *string
 	GetKeyUsages() []string
@@ -857,6 +974,8 @@ type CloudCertificationAuthorityLeafCertificateable interface {
 	GetUserPrincipalName() *string
 	GetValidityEndDateTime() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	GetValidityStartDateTime() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
+	SetCertificateAlgorithm(value *CloudCertificationAuthorityCertificateAlgorithm)
+	SetCertificateKeySize(value *CloudCertificationAuthorityCertificateKeySize)
 	SetCertificateStatus(value *CloudCertificationAuthorityLeafCertificateStatus)
 	SetCertificationAuthorityIssuerUri(value *string)
 	SetCertificationAuthorityVersionNumber(value *int32)
@@ -866,6 +985,7 @@ type CloudCertificationAuthorityLeafCertificateable interface {
 	SetDeviceName(value *string)
 	SetDevicePlatform(value *string)
 	SetExtendedKeyUsages(value []string)
+	SetHashingAlgorithm(value *CloudCertificationAuthorityHashingAlgorithm)
 	SetIssuerId(value *string)
 	SetIssuerName(value *string)
 	SetKeyUsages(value []string)

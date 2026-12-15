@@ -223,7 +223,7 @@ func (m *Group) GetDescription() *string {
 	return nil
 }
 
-// GetDisableNesting gets the disableNesting property value. Indicates whether other groups can be added as members of this group. The default value is false. When set to true, other groups can't be added as members. You can set this property only for security groups that have isAssignableToRole set to false. The property is read-only for Microsoft 365 groups and groups that have isAssignableToRole set to true. Not nullable. Requires $select to retrieve. Supports $filter (eq). The least privileged permission to read or write this property is Group-NestingSupport.ReadWrite.All.
+// GetDisableNesting gets the disableNesting property value. Indicates whether other groups can be added as members of this group. The default value is false. When set to true, other groups can't be added as members. You can set this property only when you create a security group that has isAssignableToRole set to false. After the group is created, this property is read-only. Not nullable. Requires $select to retrieve. Supports $filter (eq).
 // returns a *bool when successful
 func (m *Group) GetDisableNesting() *bool {
 	val, err := m.GetBackingStore().Get("disableNesting")
@@ -1233,6 +1233,22 @@ func (m *Group) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388
 		}
 		return nil
 	}
+	res["sponsorOf"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetCollectionOfObjectValues(CreateDirectoryObjectFromDiscriminatorValue)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			res := make([]DirectoryObjectable, len(val))
+			for i, v := range val {
+				if v != nil {
+					res[i] = v.(DirectoryObjectable)
+				}
+			}
+			m.SetSponsorOf(res)
+		}
+		return nil
+	}
 	res["team"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetObjectValue(CreateTeamFromDiscriminatorValue)
 		if err != nil {
@@ -2037,6 +2053,19 @@ func (m *Group) GetSites() []Siteable {
 	return nil
 }
 
+// GetSponsorOf gets the sponsorOf property value. The directory objects that the group directly sponsors. Can include applications, service principals, users, and their derived types. Doesn't include objects sponsored separately by group members. Read-only.
+// returns a []DirectoryObjectable when successful
+func (m *Group) GetSponsorOf() []DirectoryObjectable {
+	val, err := m.GetBackingStore().Get("sponsorOf")
+	if err != nil {
+		panic(err)
+	}
+	if val != nil {
+		return val.([]DirectoryObjectable)
+	}
+	return nil
+}
+
 // GetTeam gets the team property value. The team associated with this group.
 // returns a Teamable when successful
 func (m *Group) GetTeam() Teamable {
@@ -2776,6 +2805,18 @@ func (m *Group) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c4
 			return err
 		}
 	}
+	if m.GetSponsorOf() != nil {
+		cast := make([]i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, len(m.GetSponsorOf()))
+		for i, v := range m.GetSponsorOf() {
+			if v != nil {
+				cast[i] = v.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable)
+			}
+		}
+		err = writer.WriteCollectionOfObjectValues("sponsorOf", cast)
+		if err != nil {
+			return err
+		}
+	}
 	{
 		err = writer.WriteObjectValue("team", m.GetTeam())
 		if err != nil {
@@ -2989,7 +3030,7 @@ func (m *Group) SetDescription(value *string) {
 	}
 }
 
-// SetDisableNesting sets the disableNesting property value. Indicates whether other groups can be added as members of this group. The default value is false. When set to true, other groups can't be added as members. You can set this property only for security groups that have isAssignableToRole set to false. The property is read-only for Microsoft 365 groups and groups that have isAssignableToRole set to true. Not nullable. Requires $select to retrieve. Supports $filter (eq). The least privileged permission to read or write this property is Group-NestingSupport.ReadWrite.All.
+// SetDisableNesting sets the disableNesting property value. Indicates whether other groups can be added as members of this group. The default value is false. When set to true, other groups can't be added as members. You can set this property only when you create a security group that has isAssignableToRole set to false. After the group is created, this property is read-only. Not nullable. Requires $select to retrieve. Supports $filter (eq).
 func (m *Group) SetDisableNesting(value *bool) {
 	err := m.GetBackingStore().Set("disableNesting", value)
 	if err != nil {
@@ -3461,6 +3502,14 @@ func (m *Group) SetSites(value []Siteable) {
 	}
 }
 
+// SetSponsorOf sets the sponsorOf property value. The directory objects that the group directly sponsors. Can include applications, service principals, users, and their derived types. Doesn't include objects sponsored separately by group members. Read-only.
+func (m *Group) SetSponsorOf(value []DirectoryObjectable) {
+	err := m.GetBackingStore().Set("sponsorOf", value)
+	if err != nil {
+		panic(err)
+	}
+}
+
 // SetTeam sets the team property value. The team associated with this group.
 func (m *Group) SetTeam(value Teamable) {
 	err := m.GetBackingStore().Set("team", value)
@@ -3634,6 +3683,7 @@ type Groupable interface {
 	GetServiceProvisioningErrors() []ServiceProvisioningErrorable
 	GetSettings() []DirectorySettingable
 	GetSites() []Siteable
+	GetSponsorOf() []DirectoryObjectable
 	GetTeam() Teamable
 	GetTheme() *string
 	GetThreads() []ConversationThreadable
@@ -3720,6 +3770,7 @@ type Groupable interface {
 	SetServiceProvisioningErrors(value []ServiceProvisioningErrorable)
 	SetSettings(value []DirectorySettingable)
 	SetSites(value []Siteable)
+	SetSponsorOf(value []DirectoryObjectable)
 	SetTeam(value Teamable)
 	SetTheme(value *string)
 	SetThreads(value []ConversationThreadable)

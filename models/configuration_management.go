@@ -103,6 +103,19 @@ func (m *ConfigurationManagement) GetConfigurationTemplates() []ConfigurationTem
 	return nil
 }
 
+// GetExternalTenants gets the externalTenants property value. The externalTenants property
+// returns a ExternalTenantsable when successful
+func (m *ConfigurationManagement) GetExternalTenants() ExternalTenantsable {
+	val, err := m.GetBackingStore().Get("externalTenants")
+	if err != nil {
+		panic(err)
+	}
+	if val != nil {
+		return val.(ExternalTenantsable)
+	}
+	return nil
+}
+
 // GetFieldDeserializers the deserialization information for the current model
 // returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error when successful
 func (m *ConfigurationManagement) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
@@ -203,6 +216,16 @@ func (m *ConfigurationManagement) GetFieldDeserializers() map[string]func(i878a8
 		}
 		return nil
 	}
+	res["externalTenants"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetObjectValue(CreateExternalTenantsFromDiscriminatorValue)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetExternalTenants(val.(ExternalTenantsable))
+		}
+		return nil
+	}
 	return res
 }
 
@@ -284,6 +307,12 @@ func (m *ConfigurationManagement) Serialize(writer i878a80d2330e89d26896388a3f48
 			return err
 		}
 	}
+	{
+		err = writer.WriteObjectValue("externalTenants", m.GetExternalTenants())
+		if err != nil {
+			return err
+		}
+	}
 	return nil
 }
 
@@ -335,6 +364,14 @@ func (m *ConfigurationManagement) SetConfigurationTemplates(value []Configuratio
 	}
 }
 
+// SetExternalTenants sets the externalTenants property value. The externalTenants property
+func (m *ConfigurationManagement) SetExternalTenants(value ExternalTenantsable) {
+	err := m.GetBackingStore().Set("externalTenants", value)
+	if err != nil {
+		panic(err)
+	}
+}
+
 type ConfigurationManagementable interface {
 	Entityable
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
@@ -344,10 +381,12 @@ type ConfigurationManagementable interface {
 	GetConfigurationSnapshotJobs() []ConfigurationSnapshotJobable
 	GetConfigurationSnapshots() []ConfigurationBaselineable
 	GetConfigurationTemplates() []ConfigurationTemplateable
+	GetExternalTenants() ExternalTenantsable
 	SetConfigurationDrifts(value []ConfigurationDriftable)
 	SetConfigurationMonitoringResults(value []ConfigurationMonitoringResultable)
 	SetConfigurationMonitors(value []ConfigurationMonitorable)
 	SetConfigurationSnapshotJobs(value []ConfigurationSnapshotJobable)
 	SetConfigurationSnapshots(value []ConfigurationBaselineable)
 	SetConfigurationTemplates(value []ConfigurationTemplateable)
+	SetExternalTenants(value ExternalTenantsable)
 }

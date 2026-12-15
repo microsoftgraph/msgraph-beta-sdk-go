@@ -323,7 +323,7 @@ func (m *AgentRegistration) GetOwnerIds() []string {
 	return nil
 }
 
-// GetSourceAgentId gets the sourceAgentId property value. Original agent identifier from source system.
+// GetSourceAgentId gets the sourceAgentId property value. Original agent identifier from the source system.For Graph create requests, this property is required and must be a non-null,non-empty string containing a non-whitespace character. Legacy reads may return null.On PATCH, omission or null preserves the stored value; an empty string is applied.
 // returns a *string when successful
 func (m *AgentRegistration) GetSourceAgentId() *string {
 	val, err := m.GetBackingStore().Get("sourceAgentId")
@@ -543,7 +543,7 @@ func (m *AgentRegistration) SetOwnerIds(value []string) {
 	}
 }
 
-// SetSourceAgentId sets the sourceAgentId property value. Original agent identifier from source system.
+// SetSourceAgentId sets the sourceAgentId property value. Original agent identifier from the source system.For Graph create requests, this property is required and must be a non-null,non-empty string containing a non-whitespace character. Legacy reads may return null.On PATCH, omission or null preserves the stored value; an empty string is applied.
 func (m *AgentRegistration) SetSourceAgentId(value *string) {
 	err := m.GetBackingStore().Set("sourceAgentId", value)
 	if err != nil {

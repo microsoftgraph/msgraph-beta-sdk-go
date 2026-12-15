@@ -63,6 +63,12 @@ func (m *ConditionalAccessRequestBuilder) NamedLocations() *ConditionalAccessNam
 	return NewConditionalAccessNamedLocationsRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
 }
 
+// Plans provides operations to manage the plans property of the microsoft.graph.conditionalAccessRoot entity.
+// returns a *ConditionalAccessPlansRequestBuilder when successful
+func (m *ConditionalAccessRequestBuilder) Plans() *ConditionalAccessPlansRequestBuilder {
+	return NewConditionalAccessPlansRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+}
+
 // Policies provides operations to manage the policies property of the microsoft.graph.conditionalAccessRoot entity.
 // returns a *ConditionalAccessPoliciesRequestBuilder when successful
 func (m *ConditionalAccessRequestBuilder) Policies() *ConditionalAccessPoliciesRequestBuilder {

@@ -378,6 +378,12 @@ func (m *GroupItemRequestBuilder) Sites() *ItemSitesRequestBuilder {
 	return NewItemSitesRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
 }
 
+// SponsorOf provides operations to manage the sponsorOf property of the microsoft.graph.group entity.
+// returns a *ItemSponsorOfRequestBuilder when successful
+func (m *GroupItemRequestBuilder) SponsorOf() *ItemSponsorOfRequestBuilder {
+	return NewItemSponsorOfRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+}
+
 // SubscribeByMail provides operations to call the subscribeByMail method.
 // returns a *ItemSubscribeByMailRequestBuilder when successful
 func (m *GroupItemRequestBuilder) SubscribeByMail() *ItemSubscribeByMailRequestBuilder {

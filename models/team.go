@@ -305,6 +305,22 @@ func (m *Team) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a
 		}
 		return nil
 	}
+	res["joinRequests"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetCollectionOfObjectValues(CreateTeamJoinRequestFromDiscriminatorValue)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			res := make([]TeamJoinRequestable, len(val))
+			for i, v := range val {
+				if v != nil {
+					res[i] = v.(TeamJoinRequestable)
+				}
+			}
+			m.SetJoinRequests(res)
+		}
+		return nil
+	}
 	res["members"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetCollectionOfObjectValues(CreateConversationMemberFromDiscriminatorValue)
 		if err != nil {
@@ -621,6 +637,19 @@ func (m *Team) GetIsMembershipLimitedToOwners() *bool {
 	}
 	if val != nil {
 		return val.(*bool)
+	}
+	return nil
+}
+
+// GetJoinRequests gets the joinRequests property value. The joinRequests property
+// returns a []TeamJoinRequestable when successful
+func (m *Team) GetJoinRequests() []TeamJoinRequestable {
+	val, err := m.GetBackingStore().Get("joinRequests")
+	if err != nil {
+		panic(err)
+	}
+	if val != nil {
+		return val.([]TeamJoinRequestable)
 	}
 	return nil
 }
@@ -972,6 +1001,18 @@ func (m *Team) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c49
 			return err
 		}
 	}
+	if m.GetJoinRequests() != nil {
+		cast := make([]i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, len(m.GetJoinRequests()))
+		for i, v := range m.GetJoinRequests() {
+			if v != nil {
+				cast[i] = v.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable)
+			}
+		}
+		err = writer.WriteCollectionOfObjectValues("joinRequests", cast)
+		if err != nil {
+			return err
+		}
+	}
 	if m.GetMembers() != nil {
 		cast := make([]i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, len(m.GetMembers()))
 		for i, v := range m.GetMembers() {
@@ -1237,6 +1278,14 @@ func (m *Team) SetIsMembershipLimitedToOwners(value *bool) {
 	}
 }
 
+// SetJoinRequests sets the joinRequests property value. The joinRequests property
+func (m *Team) SetJoinRequests(value []TeamJoinRequestable) {
+	err := m.GetBackingStore().Set("joinRequests", value)
+	if err != nil {
+		panic(err)
+	}
+}
+
 // SetMembers sets the members property value. Members and owners of the team.
 func (m *Team) SetMembers(value []ConversationMemberable) {
 	err := m.GetBackingStore().Set("members", value)
@@ -1392,6 +1441,7 @@ type Teamable interface {
 	GetInternalId() *string
 	GetIsArchived() *bool
 	GetIsMembershipLimitedToOwners() *bool
+	GetJoinRequests() []TeamJoinRequestable
 	GetMembers() []ConversationMemberable
 	GetMemberSettings() TeamMemberSettingsable
 	GetMessagingSettings() TeamMessagingSettingsable
@@ -1425,6 +1475,7 @@ type Teamable interface {
 	SetInternalId(value *string)
 	SetIsArchived(value *bool)
 	SetIsMembershipLimitedToOwners(value *bool)
+	SetJoinRequests(value []TeamJoinRequestable)
 	SetMembers(value []ConversationMemberable)
 	SetMemberSettings(value TeamMemberSettingsable)
 	SetMessagingSettings(value TeamMessagingSettingsable)

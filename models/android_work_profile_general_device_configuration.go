@@ -84,6 +84,16 @@ func (m *AndroidWorkProfileGeneralDeviceConfiguration) GetFieldDeserializers() m
 		}
 		return nil
 	}
+	res["isAppInventoryCollectionEnabled"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetBoolValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetIsAppInventoryCollectionEnabled(val)
+		}
+		return nil
+	}
 	res["passwordBlockFaceUnlock"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetBoolValue()
 		if err != nil {
@@ -555,6 +565,19 @@ func (m *AndroidWorkProfileGeneralDeviceConfiguration) GetFieldDeserializers() m
 		return nil
 	}
 	return res
+}
+
+// GetIsAppInventoryCollectionEnabled gets the isAppInventoryCollectionEnabled property value. Indicates whether Intune collects and reports inventory for apps installed in the work profile. When true, Intune collects work profile app inventory and system or OEM-preinstalled apps exposed by Android. Apps installed in the personal profile are never collected. The default is false.
+// returns a *bool when successful
+func (m *AndroidWorkProfileGeneralDeviceConfiguration) GetIsAppInventoryCollectionEnabled() *bool {
+	val, err := m.GetBackingStore().Get("isAppInventoryCollectionEnabled")
+	if err != nil {
+		panic(err)
+	}
+	if val != nil {
+		return val.(*bool)
+	}
+	return nil
 }
 
 // GetPasswordBlockFaceUnlock gets the passwordBlockFaceUnlock property value. Indicates whether or not to block face unlock.
@@ -1187,6 +1210,12 @@ func (m *AndroidWorkProfileGeneralDeviceConfiguration) Serialize(writer i878a80d
 		}
 	}
 	{
+		err = writer.WriteBoolValue("isAppInventoryCollectionEnabled", m.GetIsAppInventoryCollectionEnabled())
+		if err != nil {
+			return err
+		}
+	}
+	{
 		err = writer.WriteBoolValue("passwordBlockFaceUnlock", m.GetPasswordBlockFaceUnlock())
 		if err != nil {
 			return err
@@ -1490,6 +1519,14 @@ func (m *AndroidWorkProfileGeneralDeviceConfiguration) SetAllowedGoogleAccountDo
 // SetBlockUnifiedPasswordForWorkProfile sets the blockUnifiedPasswordForWorkProfile property value. Prevent using unified password for unlocking device and work profile.
 func (m *AndroidWorkProfileGeneralDeviceConfiguration) SetBlockUnifiedPasswordForWorkProfile(value *bool) {
 	err := m.GetBackingStore().Set("blockUnifiedPasswordForWorkProfile", value)
+	if err != nil {
+		panic(err)
+	}
+}
+
+// SetIsAppInventoryCollectionEnabled sets the isAppInventoryCollectionEnabled property value. Indicates whether Intune collects and reports inventory for apps installed in the work profile. When true, Intune collects work profile app inventory and system or OEM-preinstalled apps exposed by Android. Apps installed in the personal profile are never collected. The default is false.
+func (m *AndroidWorkProfileGeneralDeviceConfiguration) SetIsAppInventoryCollectionEnabled(value *bool) {
+	err := m.GetBackingStore().Set("isAppInventoryCollectionEnabled", value)
 	if err != nil {
 		panic(err)
 	}
@@ -1876,6 +1913,7 @@ type AndroidWorkProfileGeneralDeviceConfigurationable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
 	GetAllowedGoogleAccountDomains() []string
 	GetBlockUnifiedPasswordForWorkProfile() *bool
+	GetIsAppInventoryCollectionEnabled() *bool
 	GetPasswordBlockFaceUnlock() *bool
 	GetPasswordBlockFingerprintUnlock() *bool
 	GetPasswordBlockIrisUnlock() *bool
@@ -1925,6 +1963,7 @@ type AndroidWorkProfileGeneralDeviceConfigurationable interface {
 	GetWorkProfileRequirePassword() *bool
 	SetAllowedGoogleAccountDomains(value []string)
 	SetBlockUnifiedPasswordForWorkProfile(value *bool)
+	SetIsAppInventoryCollectionEnabled(value *bool)
 	SetPasswordBlockFaceUnlock(value *bool)
 	SetPasswordBlockFingerprintUnlock(value *bool)
 	SetPasswordBlockIrisUnlock(value *bool)

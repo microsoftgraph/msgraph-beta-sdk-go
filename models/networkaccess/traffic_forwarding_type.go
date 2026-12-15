@@ -10,10 +10,11 @@ const (
 	INTERNET_TRAFFICFORWARDINGTYPE
 	PRIVATE_TRAFFICFORWARDINGTYPE
 	UNKNOWNFUTUREVALUE_TRAFFICFORWARDINGTYPE
+	ENTRA_TRAFFICFORWARDINGTYPE
 )
 
 func (i TrafficForwardingType) String() string {
-	return []string{"m365", "internet", "private", "unknownFutureValue"}[i]
+	return []string{"m365", "internet", "private", "unknownFutureValue", "entra"}[i]
 }
 
 func ParseTrafficForwardingType(v string) (any, error) {
@@ -27,6 +28,8 @@ func ParseTrafficForwardingType(v string) (any, error) {
 		result = PRIVATE_TRAFFICFORWARDINGTYPE
 	case "unknownFutureValue":
 		result = UNKNOWNFUTUREVALUE_TRAFFICFORWARDINGTYPE
+	case "entra":
+		result = ENTRA_TRAFFICFORWARDINGTYPE
 	default:
 		return nil, nil
 	}

@@ -95,7 +95,7 @@ func (m *MigrationDetails) GetFieldDeserializers() map[string]func(i878a80d2330e
 	return res
 }
 
-// GetMigratedAtDateTime gets the migratedAtDateTime property value. The migratedAtDateTime property
+// GetMigratedAtDateTime gets the migratedAtDateTime property value. Date and time of the migration, in UTC. The timestamp uses ISO 8601 format. Read-only.
 // returns a *Time when successful
 func (m *MigrationDetails) GetMigratedAtDateTime() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time {
 	val, err := m.GetBackingStore().Get("migratedAtDateTime")
@@ -121,7 +121,7 @@ func (m *MigrationDetails) GetMigrationReason() *ChatMessageMigrationReason {
 	return nil
 }
 
-// GetMigrationSource gets the migrationSource property value. The migrationSource property
+// GetMigrationSource gets the migrationSource property value. The source of the migration. Read-only.
 // returns a MigrationSourceable when successful
 func (m *MigrationDetails) GetMigrationSource() MigrationSourceable {
 	val, err := m.GetBackingStore().Get("migrationSource")
@@ -196,7 +196,7 @@ func (m *MigrationDetails) SetBackingStore(value ie8677ce2c7e1b4c22e9c3827ecd078
 	m.backingStore = value
 }
 
-// SetMigratedAtDateTime sets the migratedAtDateTime property value. The migratedAtDateTime property
+// SetMigratedAtDateTime sets the migratedAtDateTime property value. Date and time of the migration, in UTC. The timestamp uses ISO 8601 format. Read-only.
 func (m *MigrationDetails) SetMigratedAtDateTime(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time) {
 	err := m.GetBackingStore().Set("migratedAtDateTime", value)
 	if err != nil {
@@ -212,7 +212,7 @@ func (m *MigrationDetails) SetMigrationReason(value *ChatMessageMigrationReason)
 	}
 }
 
-// SetMigrationSource sets the migrationSource property value. The migrationSource property
+// SetMigrationSource sets the migrationSource property value. The source of the migration. Read-only.
 func (m *MigrationDetails) SetMigrationSource(value MigrationSourceable) {
 	err := m.GetBackingStore().Set("migrationSource", value)
 	if err != nil {
