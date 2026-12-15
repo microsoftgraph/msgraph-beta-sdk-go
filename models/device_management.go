@@ -729,6 +729,19 @@ func (m *DeviceManagement) GetDeviceEnrollmentConfigurations() []DeviceEnrollmen
 	return nil
 }
 
+// GetDeviceESimStatuses gets the deviceESimStatuses property value. The collection of eSIM statuses for managed devices.
+// returns a []DeviceESimStatusable when successful
+func (m *DeviceManagement) GetDeviceESimStatuses() []DeviceESimStatusable {
+	val, err := m.GetBackingStore().Get("deviceESimStatuses")
+	if err != nil {
+		panic(err)
+	}
+	if val != nil {
+		return val.([]DeviceESimStatusable)
+	}
+	return nil
+}
+
 // GetDeviceHealthScripts gets the deviceHealthScripts property value. The list of device health scripts associated with the tenant.
 // returns a []DeviceHealthScriptable when successful
 func (m *DeviceManagement) GetDeviceHealthScripts() []DeviceHealthScriptable {
@@ -1672,6 +1685,22 @@ func (m *DeviceManagement) GetFieldDeserializers() map[string]func(i878a80d2330e
 				}
 			}
 			m.SetDeviceEnrollmentConfigurations(res)
+		}
+		return nil
+	}
+	res["deviceESimStatuses"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetCollectionOfObjectValues(CreateDeviceESimStatusFromDiscriminatorValue)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			res := make([]DeviceESimStatusable, len(val))
+			for i, v := range val {
+				if v != nil {
+					res[i] = v.(DeviceESimStatusable)
+				}
+			}
+			m.SetDeviceESimStatuses(res)
 		}
 		return nil
 	}
@@ -5914,6 +5943,18 @@ func (m *DeviceManagement) Serialize(writer i878a80d2330e89d26896388a3f487eef27b
 			return err
 		}
 	}
+	if m.GetDeviceESimStatuses() != nil {
+		cast := make([]i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, len(m.GetDeviceESimStatuses()))
+		for i, v := range m.GetDeviceESimStatuses() {
+			if v != nil {
+				cast[i] = v.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable)
+			}
+		}
+		err = writer.WriteCollectionOfObjectValues("deviceESimStatuses", cast)
+		if err != nil {
+			return err
+		}
+	}
 	if m.GetDeviceHealthScripts() != nil {
 		cast := make([]i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, len(m.GetDeviceHealthScripts()))
 		for i, v := range m.GetDeviceHealthScripts() {
@@ -7809,6 +7850,14 @@ func (m *DeviceManagement) SetDeviceEnrollmentConfigurations(value []DeviceEnrol
 	}
 }
 
+// SetDeviceESimStatuses sets the deviceESimStatuses property value. The collection of eSIM statuses for managed devices.
+func (m *DeviceManagement) SetDeviceESimStatuses(value []DeviceESimStatusable) {
+	err := m.GetBackingStore().Set("deviceESimStatuses", value)
+	if err != nil {
+		panic(err)
+	}
+}
+
 // SetDeviceHealthScripts sets the deviceHealthScripts property value. The list of device health scripts associated with the tenant.
 func (m *DeviceManagement) SetDeviceHealthScripts(value []DeviceHealthScriptable) {
 	err := m.GetBackingStore().Set("deviceHealthScripts", value)
@@ -8970,6 +9019,7 @@ type DeviceManagementable interface {
 	GetDeviceConfigurationUserStateSummaries() DeviceConfigurationUserStateSummaryable
 	GetDeviceCustomAttributeShellScripts() []DeviceCustomAttributeShellScriptable
 	GetDeviceEnrollmentConfigurations() []DeviceEnrollmentConfigurationable
+	GetDeviceESimStatuses() []DeviceESimStatusable
 	GetDeviceHealthScripts() []DeviceHealthScriptable
 	GetDeviceManagementPartners() []DeviceManagementPartnerable
 	GetDeviceManagementScripts() []DeviceManagementScriptable
@@ -9162,6 +9212,7 @@ type DeviceManagementable interface {
 	SetDeviceConfigurationUserStateSummaries(value DeviceConfigurationUserStateSummaryable)
 	SetDeviceCustomAttributeShellScripts(value []DeviceCustomAttributeShellScriptable)
 	SetDeviceEnrollmentConfigurations(value []DeviceEnrollmentConfigurationable)
+	SetDeviceESimStatuses(value []DeviceESimStatusable)
 	SetDeviceHealthScripts(value []DeviceHealthScriptable)
 	SetDeviceManagementPartners(value []DeviceManagementPartnerable)
 	SetDeviceManagementScripts(value []DeviceManagementScriptable)

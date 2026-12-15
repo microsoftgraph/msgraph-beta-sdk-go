@@ -52,6 +52,19 @@ func (m *GovernanceRelationship) GetCreationDateTime() *i336074805fc853987abe6f7
 	return nil
 }
 
+// GetExpirationDateTime gets the expirationDateTime property value. The date and time when the relationship expires, in ISO 8601 format and UTC. When the governed tenant accepts an initial or renewal request with a policy lifetime, the expiration is the acceptance time plus that lifetime. An early renewal replaces the prior expiration; it doesn't add time to it. This value is separate from the governance request's expiration. Nullable; older relationships might not have an expiration date. Read-only.
+// returns a *Time when successful
+func (m *GovernanceRelationship) GetExpirationDateTime() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time {
+	val, err := m.GetBackingStore().Get("expirationDateTime")
+	if err != nil {
+		panic(err)
+	}
+	if val != nil {
+		return val.(*i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
+	}
+	return nil
+}
+
 // GetFieldDeserializers the deserialization information for the current model
 // returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error when successful
 func (m *GovernanceRelationship) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
@@ -73,6 +86,16 @@ func (m *GovernanceRelationship) GetFieldDeserializers() map[string]func(i878a80
 		}
 		if val != nil {
 			m.SetCreationDateTime(val)
+		}
+		return nil
+	}
+	res["expirationDateTime"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetTimeValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetExpirationDateTime(val)
 		}
 		return nil
 	}
@@ -292,6 +315,14 @@ func (m *GovernanceRelationship) SetCreationDateTime(value *i336074805fc853987ab
 	}
 }
 
+// SetExpirationDateTime sets the expirationDateTime property value. The date and time when the relationship expires, in ISO 8601 format and UTC. When the governed tenant accepts an initial or renewal request with a policy lifetime, the expiration is the acceptance time plus that lifetime. An early renewal replaces the prior expiration; it doesn't add time to it. This value is separate from the governance request's expiration. Nullable; older relationships might not have an expiration date. Read-only.
+func (m *GovernanceRelationship) SetExpirationDateTime(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time) {
+	err := m.GetBackingStore().Set("expirationDateTime", value)
+	if err != nil {
+		panic(err)
+	}
+}
+
 // SetGovernedTenantId sets the governedTenantId property value. The Microsoft Entra tenant ID of the governed tenant. Supports $filter (eq, ne) and $orderBy.
 func (m *GovernanceRelationship) SetGovernedTenantId(value *string) {
 	err := m.GetBackingStore().Set("governedTenantId", value)
@@ -345,6 +376,7 @@ type GovernanceRelationshipable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
 	GetCreatedType() *RelationshipCreationType
 	GetCreationDateTime() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
+	GetExpirationDateTime() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	GetGovernedTenantId() *string
 	GetGovernedTenantName() *string
 	GetGoverningTenantId() *string
@@ -353,6 +385,7 @@ type GovernanceRelationshipable interface {
 	GetStatus() *RelationshipStatus
 	SetCreatedType(value *RelationshipCreationType)
 	SetCreationDateTime(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
+	SetExpirationDateTime(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
 	SetGovernedTenantId(value *string)
 	SetGovernedTenantName(value *string)
 	SetGoverningTenantId(value *string)

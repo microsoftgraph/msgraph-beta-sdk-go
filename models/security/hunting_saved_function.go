@@ -27,7 +27,7 @@ func CreateHuntingSavedFunctionFromDiscriminatorValue(parseNode i878a80d2330e89d
 	return NewHuntingSavedFunction(), nil
 }
 
-// GetBody gets the body property value. The body property
+// GetBody gets the body property value. KQL definition of the function. Omitted from collection responses; use Get to retrieve it.
 // returns a *string when successful
 func (m *HuntingSavedFunction) GetBody() *string {
 	val, err := m.GetBackingStore().Get("body")
@@ -40,7 +40,7 @@ func (m *HuntingSavedFunction) GetBody() *string {
 	return nil
 }
 
-// GetCreatedBy gets the createdBy property value. The createdBy property
+// GetCreatedBy gets the createdBy property value. Identity of the function's creator. Read-only.
 // returns a *string when successful
 func (m *HuntingSavedFunction) GetCreatedBy() *string {
 	val, err := m.GetBackingStore().Get("createdBy")
@@ -53,7 +53,7 @@ func (m *HuntingSavedFunction) GetCreatedBy() *string {
 	return nil
 }
 
-// GetDescription gets the description property value. The description property
+// GetDescription gets the description property value. Description of the function.
 // returns a *string when successful
 func (m *HuntingSavedFunction) GetDescription() *string {
 	val, err := m.GetBackingStore().Get("description")
@@ -228,7 +228,7 @@ func (m *HuntingSavedFunction) GetFunctionType() *HuntingFunctionType {
 	return nil
 }
 
-// GetInputParameters gets the inputParameters property value. The inputParameters property
+// GetInputParameters gets the inputParameters property value. Input parameter definitions owned by the function. Updated as a collection with the parent function; parameters aren't independently addressable resources.
 // returns a []HuntingSchemaFunctionParameterable when successful
 func (m *HuntingSavedFunction) GetInputParameters() []HuntingSchemaFunctionParameterable {
 	val, err := m.GetBackingStore().Get("inputParameters")
@@ -241,7 +241,7 @@ func (m *HuntingSavedFunction) GetInputParameters() []HuntingSchemaFunctionParam
 	return nil
 }
 
-// GetIsReadOnly gets the isReadOnly property value. The isReadOnly property
+// GetIsReadOnly gets the isReadOnly property value. Indicates whether the function is read-only for the caller. Read-only.
 // returns a *bool when successful
 func (m *HuntingSavedFunction) GetIsReadOnly() *bool {
 	val, err := m.GetBackingStore().Get("isReadOnly")
@@ -254,7 +254,7 @@ func (m *HuntingSavedFunction) GetIsReadOnly() *bool {
 	return nil
 }
 
-// GetIsShared gets the isShared property value. The isShared property
+// GetIsShared gets the isShared property value. Indicates whether the function is shared with the organization. Set on creation and can't be changed. Application-only callers must set this property to true when creating a function.
 // returns a *bool when successful
 func (m *HuntingSavedFunction) GetIsShared() *bool {
 	val, err := m.GetBackingStore().Get("isShared")
@@ -267,7 +267,7 @@ func (m *HuntingSavedFunction) GetIsShared() *bool {
 	return nil
 }
 
-// GetLastModifiedBy gets the lastModifiedBy property value. The lastModifiedBy property
+// GetLastModifiedBy gets the lastModifiedBy property value. Identity of the last caller to modify the function. Read-only.
 // returns a *string when successful
 func (m *HuntingSavedFunction) GetLastModifiedBy() *string {
 	val, err := m.GetBackingStore().Get("lastModifiedBy")
@@ -280,7 +280,7 @@ func (m *HuntingSavedFunction) GetLastModifiedBy() *string {
 	return nil
 }
 
-// GetLastModifiedDateTime gets the lastModifiedDateTime property value. The lastModifiedDateTime property
+// GetLastModifiedDateTime gets the lastModifiedDateTime property value. Date and time the function was last modified, in ISO 8601 format and UTC. Informational only; not a concurrency token. Read-only.
 // returns a *Time when successful
 func (m *HuntingSavedFunction) GetLastModifiedDateTime() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time {
 	val, err := m.GetBackingStore().Get("lastModifiedDateTime")
@@ -293,7 +293,7 @@ func (m *HuntingSavedFunction) GetLastModifiedDateTime() *i336074805fc853987abe6
 	return nil
 }
 
-// GetName gets the name property value. The name property
+// GetName gets the name property value. Name of the function.
 // returns a *string when successful
 func (m *HuntingSavedFunction) GetName() *string {
 	val, err := m.GetBackingStore().Get("name")
@@ -306,7 +306,7 @@ func (m *HuntingSavedFunction) GetName() *string {
 	return nil
 }
 
-// GetOutputColumns gets the outputColumns property value. The outputColumns property
+// GetOutputColumns gets the outputColumns property value. Output column definitions computed from the KQL body. Columns aren't independently addressable resources. Read-only.
 // returns a []HuntingSchemaTableColumnable when successful
 func (m *HuntingSavedFunction) GetOutputColumns() []HuntingSchemaTableColumnable {
 	val, err := m.GetBackingStore().Get("outputColumns")
@@ -319,7 +319,7 @@ func (m *HuntingSavedFunction) GetOutputColumns() []HuntingSchemaTableColumnable
 	return nil
 }
 
-// GetPath gets the path property value. The path property
+// GetPath gets the path property value. Folder path used to organize the function.
 // returns a *string when successful
 func (m *HuntingSavedFunction) GetPath() *string {
 	val, err := m.GetBackingStore().Get("path")
@@ -332,7 +332,7 @@ func (m *HuntingSavedFunction) GetPath() *string {
 	return nil
 }
 
-// GetResourceId gets the resourceId property value. The resourceId property
+// GetResourceId gets the resourceId property value. Service-generated resource identifier. This value is distinct from the caller-provided id. Read-only.
 // returns a *string when successful
 func (m *HuntingSavedFunction) GetResourceId() *string {
 	val, err := m.GetBackingStore().Get("resourceId")
@@ -403,7 +403,7 @@ func (m *HuntingSavedFunction) Serialize(writer i878a80d2330e89d26896388a3f487ee
 	return nil
 }
 
-// SetBody sets the body property value. The body property
+// SetBody sets the body property value. KQL definition of the function. Omitted from collection responses; use Get to retrieve it.
 func (m *HuntingSavedFunction) SetBody(value *string) {
 	err := m.GetBackingStore().Set("body", value)
 	if err != nil {
@@ -411,7 +411,7 @@ func (m *HuntingSavedFunction) SetBody(value *string) {
 	}
 }
 
-// SetCreatedBy sets the createdBy property value. The createdBy property
+// SetCreatedBy sets the createdBy property value. Identity of the function's creator. Read-only.
 func (m *HuntingSavedFunction) SetCreatedBy(value *string) {
 	err := m.GetBackingStore().Set("createdBy", value)
 	if err != nil {
@@ -419,7 +419,7 @@ func (m *HuntingSavedFunction) SetCreatedBy(value *string) {
 	}
 }
 
-// SetDescription sets the description property value. The description property
+// SetDescription sets the description property value. Description of the function.
 func (m *HuntingSavedFunction) SetDescription(value *string) {
 	err := m.GetBackingStore().Set("description", value)
 	if err != nil {
@@ -435,7 +435,7 @@ func (m *HuntingSavedFunction) SetFunctionType(value *HuntingFunctionType) {
 	}
 }
 
-// SetInputParameters sets the inputParameters property value. The inputParameters property
+// SetInputParameters sets the inputParameters property value. Input parameter definitions owned by the function. Updated as a collection with the parent function; parameters aren't independently addressable resources.
 func (m *HuntingSavedFunction) SetInputParameters(value []HuntingSchemaFunctionParameterable) {
 	err := m.GetBackingStore().Set("inputParameters", value)
 	if err != nil {
@@ -443,7 +443,7 @@ func (m *HuntingSavedFunction) SetInputParameters(value []HuntingSchemaFunctionP
 	}
 }
 
-// SetIsReadOnly sets the isReadOnly property value. The isReadOnly property
+// SetIsReadOnly sets the isReadOnly property value. Indicates whether the function is read-only for the caller. Read-only.
 func (m *HuntingSavedFunction) SetIsReadOnly(value *bool) {
 	err := m.GetBackingStore().Set("isReadOnly", value)
 	if err != nil {
@@ -451,7 +451,7 @@ func (m *HuntingSavedFunction) SetIsReadOnly(value *bool) {
 	}
 }
 
-// SetIsShared sets the isShared property value. The isShared property
+// SetIsShared sets the isShared property value. Indicates whether the function is shared with the organization. Set on creation and can't be changed. Application-only callers must set this property to true when creating a function.
 func (m *HuntingSavedFunction) SetIsShared(value *bool) {
 	err := m.GetBackingStore().Set("isShared", value)
 	if err != nil {
@@ -459,7 +459,7 @@ func (m *HuntingSavedFunction) SetIsShared(value *bool) {
 	}
 }
 
-// SetLastModifiedBy sets the lastModifiedBy property value. The lastModifiedBy property
+// SetLastModifiedBy sets the lastModifiedBy property value. Identity of the last caller to modify the function. Read-only.
 func (m *HuntingSavedFunction) SetLastModifiedBy(value *string) {
 	err := m.GetBackingStore().Set("lastModifiedBy", value)
 	if err != nil {
@@ -467,7 +467,7 @@ func (m *HuntingSavedFunction) SetLastModifiedBy(value *string) {
 	}
 }
 
-// SetLastModifiedDateTime sets the lastModifiedDateTime property value. The lastModifiedDateTime property
+// SetLastModifiedDateTime sets the lastModifiedDateTime property value. Date and time the function was last modified, in ISO 8601 format and UTC. Informational only; not a concurrency token. Read-only.
 func (m *HuntingSavedFunction) SetLastModifiedDateTime(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time) {
 	err := m.GetBackingStore().Set("lastModifiedDateTime", value)
 	if err != nil {
@@ -475,7 +475,7 @@ func (m *HuntingSavedFunction) SetLastModifiedDateTime(value *i336074805fc853987
 	}
 }
 
-// SetName sets the name property value. The name property
+// SetName sets the name property value. Name of the function.
 func (m *HuntingSavedFunction) SetName(value *string) {
 	err := m.GetBackingStore().Set("name", value)
 	if err != nil {
@@ -483,7 +483,7 @@ func (m *HuntingSavedFunction) SetName(value *string) {
 	}
 }
 
-// SetOutputColumns sets the outputColumns property value. The outputColumns property
+// SetOutputColumns sets the outputColumns property value. Output column definitions computed from the KQL body. Columns aren't independently addressable resources. Read-only.
 func (m *HuntingSavedFunction) SetOutputColumns(value []HuntingSchemaTableColumnable) {
 	err := m.GetBackingStore().Set("outputColumns", value)
 	if err != nil {
@@ -491,7 +491,7 @@ func (m *HuntingSavedFunction) SetOutputColumns(value []HuntingSchemaTableColumn
 	}
 }
 
-// SetPath sets the path property value. The path property
+// SetPath sets the path property value. Folder path used to organize the function.
 func (m *HuntingSavedFunction) SetPath(value *string) {
 	err := m.GetBackingStore().Set("path", value)
 	if err != nil {
@@ -499,7 +499,7 @@ func (m *HuntingSavedFunction) SetPath(value *string) {
 	}
 }
 
-// SetResourceId sets the resourceId property value. The resourceId property
+// SetResourceId sets the resourceId property value. Service-generated resource identifier. This value is distinct from the caller-provided id. Read-only.
 func (m *HuntingSavedFunction) SetResourceId(value *string) {
 	err := m.GetBackingStore().Set("resourceId", value)
 	if err != nil {

@@ -87,6 +87,12 @@ func (m *DelegatedAdminCustomersRequestBuilder) Count() *DelegatedAdminCustomers
 	return NewDelegatedAdminCustomersCountRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
 }
 
+// FilterByCurrentUser provides operations to call the filterByCurrentUser method.
+// returns a *DelegatedAdminCustomersFilterByCurrentUserRequestBuilder when successful
+func (m *DelegatedAdminCustomersRequestBuilder) FilterByCurrentUser() *DelegatedAdminCustomersFilterByCurrentUserRequestBuilder {
+	return NewDelegatedAdminCustomersFilterByCurrentUserRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+}
+
 // Get get a list of the delegatedAdminCustomer objects and their properties.
 // returns a DelegatedAdminCustomerCollectionResponseable when successful
 // returns a ODataError error when the service returns a 4XX or 5XX status code

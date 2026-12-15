@@ -150,6 +150,12 @@ func (m *ItemTeamRequestBuilder) InstalledApps() *ItemTeamInstalledAppsRequestBu
 	return NewItemTeamInstalledAppsRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
 }
 
+// JoinRequests provides operations to manage the joinRequests property of the microsoft.graph.team entity.
+// returns a *ItemTeamJoinRequestsRequestBuilder when successful
+func (m *ItemTeamRequestBuilder) JoinRequests() *ItemTeamJoinRequestsRequestBuilder {
+	return NewItemTeamJoinRequestsRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+}
+
 // Members provides operations to manage the members property of the microsoft.graph.team entity.
 // returns a *ItemTeamMembersRequestBuilder when successful
 func (m *ItemTeamRequestBuilder) Members() *ItemTeamMembersRequestBuilder {

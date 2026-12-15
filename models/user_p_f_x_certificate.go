@@ -133,6 +133,16 @@ func (m *UserPFXCertificate) GetFieldDeserializers() map[string]func(i878a80d233
 		}
 		return nil
 	}
+	res["keyAlgorithm"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetEnumValue(ParseUserPfxCertificateKeyAlgorithm)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetKeyAlgorithm(val.(*UserPfxCertificateKeyAlgorithm))
+		}
+		return nil
+	}
 	res["keyName"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetStringValue()
 		if err != nil {
@@ -215,6 +225,19 @@ func (m *UserPFXCertificate) GetIntendedPurpose() *UserPfxIntendedPurpose {
 	}
 	if val != nil {
 		return val.(*UserPfxIntendedPurpose)
+	}
+	return nil
+}
+
+// GetKeyAlgorithm gets the keyAlgorithm property value. Public key algorithm inferred from the imported PFX certificate. Existing records default to unknown until evaluated by the service.
+// returns a *UserPfxCertificateKeyAlgorithm when successful
+func (m *UserPFXCertificate) GetKeyAlgorithm() *UserPfxCertificateKeyAlgorithm {
+	val, err := m.GetBackingStore().Get("keyAlgorithm")
+	if err != nil {
+		panic(err)
+	}
+	if val != nil {
+		return val.(*UserPfxCertificateKeyAlgorithm)
 	}
 	return nil
 }
@@ -433,6 +456,14 @@ func (m *UserPFXCertificate) SetIntendedPurpose(value *UserPfxIntendedPurpose) {
 	}
 }
 
+// SetKeyAlgorithm sets the keyAlgorithm property value. Public key algorithm inferred from the imported PFX certificate. Existing records default to unknown until evaluated by the service.
+func (m *UserPFXCertificate) SetKeyAlgorithm(value *UserPfxCertificateKeyAlgorithm) {
+	err := m.GetBackingStore().Set("keyAlgorithm", value)
+	if err != nil {
+		panic(err)
+	}
+}
+
 // SetKeyName sets the keyName property value. Name of the key (within the provider) used to encrypt the blob.
 func (m *UserPFXCertificate) SetKeyName(value *string) {
 	err := m.GetBackingStore().Set("keyName", value)
@@ -497,6 +528,7 @@ type UserPFXCertificateable interface {
 	GetEncryptedPfxPassword() *string
 	GetExpirationDateTime() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	GetIntendedPurpose() *UserPfxIntendedPurpose
+	GetKeyAlgorithm() *UserPfxCertificateKeyAlgorithm
 	GetKeyName() *string
 	GetLastModifiedDateTime() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	GetPaddingScheme() *UserPfxPaddingScheme
@@ -509,6 +541,7 @@ type UserPFXCertificateable interface {
 	SetEncryptedPfxPassword(value *string)
 	SetExpirationDateTime(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
 	SetIntendedPurpose(value *UserPfxIntendedPurpose)
+	SetKeyAlgorithm(value *UserPfxCertificateKeyAlgorithm)
 	SetKeyName(value *string)
 	SetLastModifiedDateTime(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
 	SetPaddingScheme(value *UserPfxPaddingScheme)

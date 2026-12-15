@@ -26,7 +26,7 @@ func CreateChatFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487ee
 	return NewChat(), nil
 }
 
-// GetChannelMigrationDetails gets the channelMigrationDetails property value. The channelMigrationDetails property
+// GetChannelMigrationDetails gets the channelMigrationDetails property value. Details about the migration of the chat to a channel, including the destination channel and team, when the migration occurred, and who initiated it. null if the chat wasn't migrated. Read-only. Returned by the Get chat and List chats operations. Supports $select. Doesn't support $filter.
 // returns a ChatToChannelMigrationDetailsable when successful
 func (m *Chat) GetChannelMigrationDetails() ChatToChannelMigrationDetailsable {
 	val, err := m.GetBackingStore().Get("channelMigrationDetails")
@@ -778,7 +778,7 @@ func (m *Chat) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c49
 	return nil
 }
 
-// SetChannelMigrationDetails sets the channelMigrationDetails property value. The channelMigrationDetails property
+// SetChannelMigrationDetails sets the channelMigrationDetails property value. Details about the migration of the chat to a channel, including the destination channel and team, when the migration occurred, and who initiated it. null if the chat wasn't migrated. Read-only. Returned by the Get chat and List chats operations. Supports $select. Doesn't support $filter.
 func (m *Chat) SetChannelMigrationDetails(value ChatToChannelMigrationDetailsable) {
 	err := m.GetBackingStore().Set("channelMigrationDetails", value)
 	if err != nil {

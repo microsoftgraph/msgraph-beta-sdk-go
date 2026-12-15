@@ -126,6 +126,16 @@ func (m *RelationshipPolicy) GetFieldDeserializers() map[string]func(i878a80d233
 		}
 		return nil
 	}
+	res["relationshipLifetimeInDays"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetInt32Value()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetRelationshipLifetimeInDays(val)
+		}
+		return nil
+	}
 	res["version"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetInt32Value()
 		if err != nil {
@@ -187,6 +197,19 @@ func (m *RelationshipPolicy) GetPolicyId() *string {
 	}
 	if val != nil {
 		return val.(*string)
+	}
+	return nil
+}
+
+// GetRelationshipLifetimeInDays gets the relationshipLifetimeInDays property value. The relationship lifetime in whole days captured from the policy template when the snapshot was taken. Nullable. Read-only.
+// returns a *int32 when successful
+func (m *RelationshipPolicy) GetRelationshipLifetimeInDays() *int32 {
+	val, err := m.GetBackingStore().Get("relationshipLifetimeInDays")
+	if err != nil {
+		panic(err)
+	}
+	if val != nil {
+		return val.(*int32)
 	}
 	return nil
 }
@@ -310,6 +333,14 @@ func (m *RelationshipPolicy) SetPolicyId(value *string) {
 	}
 }
 
+// SetRelationshipLifetimeInDays sets the relationshipLifetimeInDays property value. The relationship lifetime in whole days captured from the policy template when the snapshot was taken. Nullable. Read-only.
+func (m *RelationshipPolicy) SetRelationshipLifetimeInDays(value *int32) {
+	err := m.GetBackingStore().Set("relationshipLifetimeInDays", value)
+	if err != nil {
+		panic(err)
+	}
+}
+
 // SetVersion sets the version property value. The version property
 func (m *RelationshipPolicy) SetVersion(value *int32) {
 	err := m.GetBackingStore().Set("version", value)
@@ -328,6 +359,7 @@ type RelationshipPolicyable interface {
 	GetMultiTenantApplicationsToProvision() []MultiTenantApplicationsToProvisionSnapshotable
 	GetOdataType() *string
 	GetPolicyId() *string
+	GetRelationshipLifetimeInDays() *int32
 	GetVersion() *int32
 	SetBackingStore(value ie8677ce2c7e1b4c22e9c3827ecd078d41185424dd9eeb92b7d971ed2d49a392e.BackingStore)
 	SetDelegatedAdministrationRoleAssignments(value []DelegatedAdministrationRoleAssignmentSnapshotable)
@@ -335,5 +367,6 @@ type RelationshipPolicyable interface {
 	SetMultiTenantApplicationsToProvision(value []MultiTenantApplicationsToProvisionSnapshotable)
 	SetOdataType(value *string)
 	SetPolicyId(value *string)
+	SetRelationshipLifetimeInDays(value *int32)
 	SetVersion(value *int32)
 }

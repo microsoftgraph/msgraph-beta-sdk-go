@@ -90,7 +90,7 @@ func (m *HuntingSchemaResult) GetFieldDeserializers() map[string]func(i878a80d23
 	return res
 }
 
-// GetFunctions gets the functions property value. Object containing the built-in functions and saved functions available to the user.
+// GetFunctions gets the functions property value. Object containing the built-in functions and saved functions available to the caller.
 // returns a HuntingSchemaFunctionsable when successful
 func (m *HuntingSchemaResult) GetFunctions() HuntingSchemaFunctionsable {
 	val, err := m.GetBackingStore().Get("functions")
@@ -116,7 +116,7 @@ func (m *HuntingSchemaResult) GetOdataType() *string {
 	return nil
 }
 
-// GetTables gets the tables property value. Collection of advanced hunting tables the user is authorized to query.
+// GetTables gets the tables property value. Collection of advanced hunting tables the caller is authorized to query.
 // returns a []HuntingSchemaTableable when successful
 func (m *HuntingSchemaResult) GetTables() []HuntingSchemaTableable {
 	val, err := m.GetBackingStore().Get("tables")
@@ -177,7 +177,7 @@ func (m *HuntingSchemaResult) SetBackingStore(value ie8677ce2c7e1b4c22e9c3827ecd
 	m.backingStore = value
 }
 
-// SetFunctions sets the functions property value. Object containing the built-in functions and saved functions available to the user.
+// SetFunctions sets the functions property value. Object containing the built-in functions and saved functions available to the caller.
 func (m *HuntingSchemaResult) SetFunctions(value HuntingSchemaFunctionsable) {
 	err := m.GetBackingStore().Set("functions", value)
 	if err != nil {
@@ -193,7 +193,7 @@ func (m *HuntingSchemaResult) SetOdataType(value *string) {
 	}
 }
 
-// SetTables sets the tables property value. Collection of advanced hunting tables the user is authorized to query.
+// SetTables sets the tables property value. Collection of advanced hunting tables the caller is authorized to query.
 func (m *HuntingSchemaResult) SetTables(value []HuntingSchemaTableable) {
 	err := m.GetBackingStore().Set("tables", value)
 	if err != nil {

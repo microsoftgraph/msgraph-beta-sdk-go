@@ -144,6 +144,12 @@ func (m *ItemTeamDefinitionChannelsChannelItemRequestBuilder) JoinedUsers() *Ite
 	return NewItemTeamDefinitionChannelsItemJoinedUsersRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
 }
 
+// JoinRequests provides operations to manage the joinRequests property of the microsoft.graph.channel entity.
+// returns a *ItemTeamDefinitionChannelsItemJoinRequestsRequestBuilder when successful
+func (m *ItemTeamDefinitionChannelsChannelItemRequestBuilder) JoinRequests() *ItemTeamDefinitionChannelsItemJoinRequestsRequestBuilder {
+	return NewItemTeamDefinitionChannelsItemJoinRequestsRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+}
+
 // Members provides operations to manage the members property of the microsoft.graph.channel entity.
 // returns a *ItemTeamDefinitionChannelsItemMembersRequestBuilder when successful
 func (m *ItemTeamDefinitionChannelsChannelItemRequestBuilder) Members() *ItemTeamDefinitionChannelsItemMembersRequestBuilder {

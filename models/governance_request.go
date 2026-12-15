@@ -123,6 +123,16 @@ func (m *GovernanceRequest) GetFieldDeserializers() map[string]func(i878a80d2330
 		}
 		return nil
 	}
+	res["requestType"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetEnumValue(ParseGovernanceRequestType)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetRequestType(val.(*GovernanceRequestType))
+		}
+		return nil
+	}
 	res["status"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetEnumValue(ParseRequestStatus)
 		if err != nil {
@@ -227,6 +237,19 @@ func (m *GovernanceRequest) GetRequestDateTime() *i336074805fc853987abe6f7fe3ad9
 	return nil
 }
 
+// GetRequestType gets the requestType property value. The requestType property
+// returns a *GovernanceRequestType when successful
+func (m *GovernanceRequest) GetRequestType() *GovernanceRequestType {
+	val, err := m.GetBackingStore().Get("requestType")
+	if err != nil {
+		panic(err)
+	}
+	if val != nil {
+		return val.(*GovernanceRequestType)
+	}
+	return nil
+}
+
 // GetStatus gets the status property value. The status property
 // returns a *RequestStatus when successful
 func (m *GovernanceRequest) GetStatus() *RequestStatus {
@@ -290,6 +313,13 @@ func (m *GovernanceRequest) Serialize(writer i878a80d2330e89d26896388a3f487eef27
 	}
 	{
 		err = writer.WriteTimeValue("requestDateTime", m.GetRequestDateTime())
+		if err != nil {
+			return err
+		}
+	}
+	if m.GetRequestType() != nil {
+		cast := (*m.GetRequestType()).String()
+		err = writer.WriteStringValue("requestType", &cast)
 		if err != nil {
 			return err
 		}
@@ -368,6 +398,14 @@ func (m *GovernanceRequest) SetRequestDateTime(value *i336074805fc853987abe6f7fe
 	}
 }
 
+// SetRequestType sets the requestType property value. The requestType property
+func (m *GovernanceRequest) SetRequestType(value *GovernanceRequestType) {
+	err := m.GetBackingStore().Set("requestType", value)
+	if err != nil {
+		panic(err)
+	}
+}
+
 // SetStatus sets the status property value. The status property
 func (m *GovernanceRequest) SetStatus(value *RequestStatus) {
 	err := m.GetBackingStore().Set("status", value)
@@ -387,6 +425,7 @@ type GovernanceRequestable interface {
 	GetGoverningTenantName() *string
 	GetPolicySnapshot() RelationshipPolicyable
 	GetRequestDateTime() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
+	GetRequestType() *GovernanceRequestType
 	GetStatus() *RequestStatus
 	SetExpirationDateTime(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
 	SetGovernancePolicyTemplate(value TenantGovernancePolicyTemplateable)
@@ -396,5 +435,6 @@ type GovernanceRequestable interface {
 	SetGoverningTenantName(value *string)
 	SetPolicySnapshot(value RelationshipPolicyable)
 	SetRequestDateTime(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
+	SetRequestType(value *GovernanceRequestType)
 	SetStatus(value *RequestStatus)
 }

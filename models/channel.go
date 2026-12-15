@@ -249,6 +249,22 @@ func (m *Channel) GetFieldDeserializers() map[string]func(i878a80d2330e89d268963
 		}
 		return nil
 	}
+	res["joinRequests"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetCollectionOfObjectValues(CreateChannelJoinRequestFromDiscriminatorValue)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			res := make([]ChannelJoinRequestable, len(val))
+			for i, v := range val {
+				if v != nil {
+					res[i] = v.(ChannelJoinRequestable)
+				}
+			}
+			m.SetJoinRequests(res)
+		}
+		return nil
+	}
 	res["layoutType"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetEnumValue(ParseChannelLayoutType)
 		if err != nil {
@@ -470,6 +486,19 @@ func (m *Channel) GetJoinedUsers() []ConversationMemberable {
 	}
 	if val != nil {
 		return val.([]ConversationMemberable)
+	}
+	return nil
+}
+
+// GetJoinRequests gets the joinRequests property value. The joinRequests property
+// returns a []ChannelJoinRequestable when successful
+func (m *Channel) GetJoinRequests() []ChannelJoinRequestable {
+	val, err := m.GetBackingStore().Get("joinRequests")
+	if err != nil {
+		panic(err)
+	}
+	if val != nil {
+		return val.([]ChannelJoinRequestable)
 	}
 	return nil
 }
@@ -746,6 +775,18 @@ func (m *Channel) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010
 			return err
 		}
 	}
+	if m.GetJoinRequests() != nil {
+		cast := make([]i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, len(m.GetJoinRequests()))
+		for i, v := range m.GetJoinRequests() {
+			if v != nil {
+				cast[i] = v.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable)
+			}
+		}
+		err = writer.WriteCollectionOfObjectValues("joinRequests", cast)
+		if err != nil {
+			return err
+		}
+	}
 	if m.GetLayoutType() != nil {
 		cast := (*m.GetLayoutType()).String()
 		err = writer.WriteStringValue("layoutType", &cast)
@@ -954,6 +995,14 @@ func (m *Channel) SetJoinedUsers(value []ConversationMemberable) {
 	}
 }
 
+// SetJoinRequests sets the joinRequests property value. The joinRequests property
+func (m *Channel) SetJoinRequests(value []ChannelJoinRequestable) {
+	err := m.GetBackingStore().Set("joinRequests", value)
+	if err != nil {
+		panic(err)
+	}
+}
+
 // SetLayoutType sets the layoutType property value. The layout type of the channel. It can be set during creation and updated later. The possible values are: post, chat, unknownFutureValue. The default value is post. Channels with the post layout use a traditional post‑reply conversation format, and channels with the chat layout provide a chat‑like threading experience similar to group chats.
 func (m *Channel) SetLayoutType(value *ChannelLayoutType) {
 	err := m.GetBackingStore().Set("layoutType", value)
@@ -1080,6 +1129,7 @@ type Channelable interface {
 	GetIsArchived() *bool
 	GetIsFavoriteByDefault() *bool
 	GetJoinedUsers() []ConversationMemberable
+	GetJoinRequests() []ChannelJoinRequestable
 	GetLayoutType() *ChannelLayoutType
 	GetMembers() []ConversationMemberable
 	GetMembershipType() *ChannelMembershipType
@@ -1105,6 +1155,7 @@ type Channelable interface {
 	SetIsArchived(value *bool)
 	SetIsFavoriteByDefault(value *bool)
 	SetJoinedUsers(value []ConversationMemberable)
+	SetJoinRequests(value []ChannelJoinRequestable)
 	SetLayoutType(value *ChannelLayoutType)
 	SetMembers(value []ConversationMemberable)
 	SetMembershipType(value *ChannelMembershipType)

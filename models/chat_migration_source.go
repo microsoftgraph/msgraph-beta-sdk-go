@@ -27,7 +27,7 @@ func CreateChatMigrationSourceFromDiscriminatorValue(parseNode i878a80d2330e89d2
 	return NewChatMigrationSource(), nil
 }
 
-// GetChatId gets the chatId property value. The chatId property
+// GetChatId gets the chatId property value. ID of the source chat. Read-only.
 // returns a *string when successful
 func (m *ChatMigrationSource) GetChatId() *string {
 	val, err := m.GetBackingStore().Get("chatId")
@@ -72,7 +72,7 @@ func (m *ChatMigrationSource) Serialize(writer i878a80d2330e89d26896388a3f487eef
 	return nil
 }
 
-// SetChatId sets the chatId property value. The chatId property
+// SetChatId sets the chatId property value. ID of the source chat. Read-only.
 func (m *ChatMigrationSource) SetChatId(value *string) {
 	err := m.GetBackingStore().Set("chatId", value)
 	if err != nil {

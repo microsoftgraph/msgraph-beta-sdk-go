@@ -45,6 +45,8 @@ func CreatePolicyDeletableItemFromDiscriminatorValue(parseNode i878a80d2330e89d2
 					return NewCompliantNetworkNamedLocation(), nil
 				case "#microsoft.graph.conditionalAccessPolicy":
 					return NewConditionalAccessPolicy(), nil
+				case "#microsoft.graph.conditionalAccessPolicyPlan":
+					return NewConditionalAccessPolicyPlan(), nil
 				case "#microsoft.graph.countryNamedLocation":
 					return NewCountryNamedLocation(), nil
 				case "#microsoft.graph.crossTenantAccessPolicyConfigurationPartner":

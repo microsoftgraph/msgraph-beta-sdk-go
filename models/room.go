@@ -199,6 +199,16 @@ func (m *Room) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a
 		}
 		return nil
 	}
+	res["mode"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetObjectValue(CreatePlaceModeFromDiscriminatorValue)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetMode(val.(PlaceModeable))
+		}
+		return nil
+	}
 	res["nickname"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetStringValue()
 		if err != nil {
@@ -267,6 +277,19 @@ func (m *Room) GetIsTeamsEnabled() *bool {
 	}
 	if val != nil {
 		return val.(*bool)
+	}
+	return nil
+}
+
+// GetMode gets the mode property value. The mode property
+// returns a PlaceModeable when successful
+func (m *Room) GetMode() PlaceModeable {
+	val, err := m.GetBackingStore().Get("mode")
+	if err != nil {
+		panic(err)
+	}
+	if val != nil {
+		return val.(PlaceModeable)
 	}
 	return nil
 }
@@ -372,6 +395,12 @@ func (m *Room) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c49
 		}
 	}
 	{
+		err = writer.WriteObjectValue("mode", m.GetMode())
+		if err != nil {
+			return err
+		}
+	}
+	{
 		err = writer.WriteStringValue("nickname", m.GetNickname())
 		if err != nil {
 			return err
@@ -465,6 +494,14 @@ func (m *Room) SetIsTeamsEnabled(value *bool) {
 	}
 }
 
+// SetMode sets the mode property value. The mode property
+func (m *Room) SetMode(value PlaceModeable) {
+	err := m.GetBackingStore().Set("mode", value)
+	if err != nil {
+		panic(err)
+	}
+}
+
 // SetNickname sets the nickname property value. A short, friendly name for the room, often used for easier identification or display in UI.
 func (m *Room) SetNickname(value *string) {
 	err := m.GetBackingStore().Set("nickname", value)
@@ -501,6 +538,7 @@ type Roomable interface {
 	GetFloorLabel() *string
 	GetFloorNumber() *int32
 	GetIsTeamsEnabled() *bool
+	GetMode() PlaceModeable
 	GetNickname() *string
 	GetTeamsEnabledState() *PlaceFeatureEnablement
 	GetVideoDeviceName() *string
@@ -513,6 +551,7 @@ type Roomable interface {
 	SetFloorLabel(value *string)
 	SetFloorNumber(value *int32)
 	SetIsTeamsEnabled(value *bool)
+	SetMode(value PlaceModeable)
 	SetNickname(value *string)
 	SetTeamsEnabledState(value *PlaceFeatureEnablement)
 	SetVideoDeviceName(value *string)

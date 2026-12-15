@@ -75,7 +75,7 @@ func (m *ChatToChannelMigrationEventMessageDetail) GetFieldDeserializers() map[s
 	return res
 }
 
-// GetInitiator gets the initiator property value. The initiator property
+// GetInitiator gets the initiator property value. Identity of the user who initiated the migration. Read-only.
 // returns a IdentitySetable when successful
 func (m *ChatToChannelMigrationEventMessageDetail) GetInitiator() IdentitySetable {
 	val, err := m.GetBackingStore().Get("initiator")
@@ -88,7 +88,7 @@ func (m *ChatToChannelMigrationEventMessageDetail) GetInitiator() IdentitySetabl
 	return nil
 }
 
-// GetMigratedAtDateTime gets the migratedAtDateTime property value. The migratedAtDateTime property
+// GetMigratedAtDateTime gets the migratedAtDateTime property value. Date and time when the chat was migrated, in UTC. The timestamp uses ISO 8601 format. Read-only.
 // returns a *Time when successful
 func (m *ChatToChannelMigrationEventMessageDetail) GetMigratedAtDateTime() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time {
 	val, err := m.GetBackingStore().Get("migratedAtDateTime")
@@ -101,7 +101,7 @@ func (m *ChatToChannelMigrationEventMessageDetail) GetMigratedAtDateTime() *i336
 	return nil
 }
 
-// GetSourceChatId gets the sourceChatId property value. The sourceChatId property
+// GetSourceChatId gets the sourceChatId property value. ID of the chat that was migrated. Read-only.
 // returns a *string when successful
 func (m *ChatToChannelMigrationEventMessageDetail) GetSourceChatId() *string {
 	val, err := m.GetBackingStore().Get("sourceChatId")
@@ -114,7 +114,7 @@ func (m *ChatToChannelMigrationEventMessageDetail) GetSourceChatId() *string {
 	return nil
 }
 
-// GetTargetChannel gets the targetChannel property value. The targetChannel property
+// GetTargetChannel gets the targetChannel property value. Identity of the channel that the chat was migrated to, and the team that contains it. Read-only.
 // returns a ChannelIdentityable when successful
 func (m *ChatToChannelMigrationEventMessageDetail) GetTargetChannel() ChannelIdentityable {
 	val, err := m.GetBackingStore().Get("targetChannel")
@@ -160,7 +160,7 @@ func (m *ChatToChannelMigrationEventMessageDetail) Serialize(writer i878a80d2330
 	return nil
 }
 
-// SetInitiator sets the initiator property value. The initiator property
+// SetInitiator sets the initiator property value. Identity of the user who initiated the migration. Read-only.
 func (m *ChatToChannelMigrationEventMessageDetail) SetInitiator(value IdentitySetable) {
 	err := m.GetBackingStore().Set("initiator", value)
 	if err != nil {
@@ -168,7 +168,7 @@ func (m *ChatToChannelMigrationEventMessageDetail) SetInitiator(value IdentitySe
 	}
 }
 
-// SetMigratedAtDateTime sets the migratedAtDateTime property value. The migratedAtDateTime property
+// SetMigratedAtDateTime sets the migratedAtDateTime property value. Date and time when the chat was migrated, in UTC. The timestamp uses ISO 8601 format. Read-only.
 func (m *ChatToChannelMigrationEventMessageDetail) SetMigratedAtDateTime(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time) {
 	err := m.GetBackingStore().Set("migratedAtDateTime", value)
 	if err != nil {
@@ -176,7 +176,7 @@ func (m *ChatToChannelMigrationEventMessageDetail) SetMigratedAtDateTime(value *
 	}
 }
 
-// SetSourceChatId sets the sourceChatId property value. The sourceChatId property
+// SetSourceChatId sets the sourceChatId property value. ID of the chat that was migrated. Read-only.
 func (m *ChatToChannelMigrationEventMessageDetail) SetSourceChatId(value *string) {
 	err := m.GetBackingStore().Set("sourceChatId", value)
 	if err != nil {
@@ -184,7 +184,7 @@ func (m *ChatToChannelMigrationEventMessageDetail) SetSourceChatId(value *string
 	}
 }
 
-// SetTargetChannel sets the targetChannel property value. The targetChannel property
+// SetTargetChannel sets the targetChannel property value. Identity of the channel that the chat was migrated to, and the team that contains it. Read-only.
 func (m *ChatToChannelMigrationEventMessageDetail) SetTargetChannel(value ChannelIdentityable) {
 	err := m.GetBackingStore().Set("targetChannel", value)
 	if err != nil {

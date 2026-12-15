@@ -31,10 +31,16 @@ const (
 	WIN32APP_ASSOCIATEDASSIGNMENTPAYLOADTYPE
 	// Indicates that this filter is associated with a configuration or compliance policy on Device Configuration v2 Infrastructure payload type
 	DEVICEMANAGMENTCONFIGURATIONANDCOMPLIANCEPOLICY_ASSOCIATEDASSIGNMENTPAYLOADTYPE
+	// Indicates that this filter is associated with a deployment plan payload type
+	DEPLOYMENTPLAN_ASSOCIATEDASSIGNMENTPAYLOADTYPE
+	// Indicates that this filter is associated with a deployment payload type
+	DEPLOYMENT_ASSOCIATEDASSIGNMENTPAYLOADTYPE
+	// Evolvable enumeration sentinel value. Do not use.
+	UNKNOWNFUTUREVALUE_ASSOCIATEDASSIGNMENTPAYLOADTYPE
 )
 
 func (i AssociatedAssignmentPayloadType) String() string {
-	return []string{"unknown", "deviceConfigurationAndCompliance", "application", "androidEnterpriseApp", "enrollmentConfiguration", "groupPolicyConfiguration", "zeroTouchDeploymentDeviceConfigProfile", "androidEnterpriseConfiguration", "deviceFirmwareConfigurationInterfacePolicy", "resourceAccessPolicy", "win32app", "deviceManagmentConfigurationAndCompliancePolicy"}[i]
+	return []string{"unknown", "deviceConfigurationAndCompliance", "application", "androidEnterpriseApp", "enrollmentConfiguration", "groupPolicyConfiguration", "zeroTouchDeploymentDeviceConfigProfile", "androidEnterpriseConfiguration", "deviceFirmwareConfigurationInterfacePolicy", "resourceAccessPolicy", "win32app", "deviceManagmentConfigurationAndCompliancePolicy", "deploymentPlan", "deployment", "unknownFutureValue"}[i]
 }
 
 func ParseAssociatedAssignmentPayloadType(v string) (any, error) {
@@ -64,6 +70,12 @@ func ParseAssociatedAssignmentPayloadType(v string) (any, error) {
 		result = WIN32APP_ASSOCIATEDASSIGNMENTPAYLOADTYPE
 	case "deviceManagmentConfigurationAndCompliancePolicy":
 		result = DEVICEMANAGMENTCONFIGURATIONANDCOMPLIANCEPOLICY_ASSOCIATEDASSIGNMENTPAYLOADTYPE
+	case "deploymentPlan":
+		result = DEPLOYMENTPLAN_ASSOCIATEDASSIGNMENTPAYLOADTYPE
+	case "deployment":
+		result = DEPLOYMENT_ASSOCIATEDASSIGNMENTPAYLOADTYPE
+	case "unknownFutureValue":
+		result = UNKNOWNFUTUREVALUE_ASSOCIATEDASSIGNMENTPAYLOADTYPE
 	default:
 		return nil, nil
 	}

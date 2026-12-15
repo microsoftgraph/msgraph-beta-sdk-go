@@ -62,6 +62,26 @@ func (m *WinGetApp) GetFieldDeserializers() map[string]func(i878a80d2330e89d2689
 		}
 		return nil
 	}
+	res["repositoryDetail"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetStringValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetRepositoryDetail(val)
+		}
+		return nil
+	}
+	res["repositoryType"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetEnumValue(ParseWinGetRepositoryType)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetRepositoryType(val.(*WinGetRepositoryType))
+		}
+		return nil
+	}
 	return res
 }
 
@@ -104,6 +124,32 @@ func (m *WinGetApp) GetPackageIdentifier() *string {
 	return nil
 }
 
+// GetRepositoryDetail gets the repositoryDetail property value. Additional repository-specific information interpreted according to repositoryType. For microsoftStore, this is a two-character market code, such as US. For windowsPackageManagerCommunity, this property is not used and is null.
+// returns a *string when successful
+func (m *WinGetApp) GetRepositoryDetail() *string {
+	val, err := m.GetBackingStore().Get("repositoryDetail")
+	if err != nil {
+		panic(err)
+	}
+	if val != nil {
+		return val.(*string)
+	}
+	return nil
+}
+
+// GetRepositoryType gets the repositoryType property value. The source repository type for a WinGet app.
+// returns a *WinGetRepositoryType when successful
+func (m *WinGetApp) GetRepositoryType() *WinGetRepositoryType {
+	val, err := m.GetBackingStore().Get("repositoryType")
+	if err != nil {
+		panic(err)
+	}
+	if val != nil {
+		return val.(*WinGetRepositoryType)
+	}
+	return nil
+}
+
 // Serialize serializes information the current object
 func (m *WinGetApp) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
 	err := m.MobileApp.Serialize(writer)
@@ -124,6 +170,19 @@ func (m *WinGetApp) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c0
 	}
 	{
 		err = writer.WriteStringValue("packageIdentifier", m.GetPackageIdentifier())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err = writer.WriteStringValue("repositoryDetail", m.GetRepositoryDetail())
+		if err != nil {
+			return err
+		}
+	}
+	if m.GetRepositoryType() != nil {
+		cast := (*m.GetRepositoryType()).String()
+		err = writer.WriteStringValue("repositoryType", &cast)
 		if err != nil {
 			return err
 		}
@@ -155,13 +214,33 @@ func (m *WinGetApp) SetPackageIdentifier(value *string) {
 	}
 }
 
+// SetRepositoryDetail sets the repositoryDetail property value. Additional repository-specific information interpreted according to repositoryType. For microsoftStore, this is a two-character market code, such as US. For windowsPackageManagerCommunity, this property is not used and is null.
+func (m *WinGetApp) SetRepositoryDetail(value *string) {
+	err := m.GetBackingStore().Set("repositoryDetail", value)
+	if err != nil {
+		panic(err)
+	}
+}
+
+// SetRepositoryType sets the repositoryType property value. The source repository type for a WinGet app.
+func (m *WinGetApp) SetRepositoryType(value *WinGetRepositoryType) {
+	err := m.GetBackingStore().Set("repositoryType", value)
+	if err != nil {
+		panic(err)
+	}
+}
+
 type WinGetAppable interface {
 	MobileAppable
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
 	GetInstallExperience() WinGetAppInstallExperienceable
 	GetManifestHash() *string
 	GetPackageIdentifier() *string
+	GetRepositoryDetail() *string
+	GetRepositoryType() *WinGetRepositoryType
 	SetInstallExperience(value WinGetAppInstallExperienceable)
 	SetManifestHash(value *string)
 	SetPackageIdentifier(value *string)
+	SetRepositoryDetail(value *string)
+	SetRepositoryType(value *WinGetRepositoryType)
 }

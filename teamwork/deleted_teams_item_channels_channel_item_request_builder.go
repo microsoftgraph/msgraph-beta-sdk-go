@@ -144,6 +144,12 @@ func (m *DeletedTeamsItemChannelsChannelItemRequestBuilder) JoinedUsers() *Delet
 	return NewDeletedTeamsItemChannelsItemJoinedUsersRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
 }
 
+// JoinRequests provides operations to manage the joinRequests property of the microsoft.graph.channel entity.
+// returns a *DeletedTeamsItemChannelsItemJoinRequestsRequestBuilder when successful
+func (m *DeletedTeamsItemChannelsChannelItemRequestBuilder) JoinRequests() *DeletedTeamsItemChannelsItemJoinRequestsRequestBuilder {
+	return NewDeletedTeamsItemChannelsItemJoinRequestsRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+}
+
 // Members provides operations to manage the members property of the microsoft.graph.channel entity.
 // returns a *DeletedTeamsItemChannelsItemMembersRequestBuilder when successful
 func (m *DeletedTeamsItemChannelsChannelItemRequestBuilder) Members() *DeletedTeamsItemChannelsItemMembersRequestBuilder {

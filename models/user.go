@@ -59,6 +59,19 @@ func (m *User) GetAboutMe() *string {
 	return nil
 }
 
+// GetAccessibleTenants gets the accessibleTenants property value. The accessibleTenants property
+// returns a []AccessibleTenantable when successful
+func (m *User) GetAccessibleTenants() []AccessibleTenantable {
+	val, err := m.GetBackingStore().Get("accessibleTenants")
+	if err != nil {
+		panic(err)
+	}
+	if val != nil {
+		return val.([]AccessibleTenantable)
+	}
+	return nil
+}
+
 // GetAccountEnabled gets the accountEnabled property value. true if the account is enabled; otherwise, false. This property is required when creating the object. Supports $filter (eq, ne, not, and in). This property is subject to sensitive action restrictions; only specific privileged administrator roles can update it.
 // returns a *bool when successful
 func (m *User) GetAccountEnabled() *bool {
@@ -397,7 +410,7 @@ func (m *User) GetCloudRealtimeCommunicationInfo() CloudRealtimeCommunicationInf
 	return nil
 }
 
-// GetCommunications gets the communications property value. The user's communications settings on Teams.
+// GetCommunications gets the communications property value. The user's communications settings on Teams. The userCloudCommunication resource is deprecated and will stop returning data on December 31, 2026. For administrative scenarios, use Get-CsUserCallingSettings to view delegates and delegators instead.
 // returns a UserCloudCommunicationable when successful
 func (m *User) GetCommunications() UserCloudCommunicationable {
 	val, err := m.GetBackingStore().Get("communications")
@@ -837,6 +850,22 @@ func (m *User) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a
 		}
 		if val != nil {
 			m.SetAboutMe(val)
+		}
+		return nil
+	}
+	res["accessibleTenants"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetCollectionOfObjectValues(CreateAccessibleTenantFromDiscriminatorValue)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			res := make([]AccessibleTenantable, len(val))
+			for i, v := range val {
+				if v != nil {
+					res[i] = v.(AccessibleTenantable)
+				}
+			}
+			m.SetAccessibleTenants(res)
 		}
 		return nil
 	}
@@ -4102,7 +4131,7 @@ func (m *User) GetSolutions() UserSolutionRootable {
 	return nil
 }
 
-// GetSponsorOf gets the sponsorOf property value. Directory objects that this user sponsors, such as guest users, agent users, agent blueprints, agent blueprint principals, and agent identities. If the user is a member of a group that's a sponsor, the objects sponsored by that group are also included. Read-only. Nullable. Supports $filter, $count, $select, $expand, $top, and $skip.
+// GetSponsorOf gets the sponsorOf property value. Directory objects that this user sponsors, such as guest users, agent users, agent blueprints, agent blueprint principals, and agent identities. If the user is a member of a group that's a sponsor, the objects sponsored by that group are also included. Read-only. Nullable. Supports $filter, $count, $select, $expand, and $top.
 // returns a []DirectoryObjectable when successful
 func (m *User) GetSponsorOf() []DirectoryObjectable {
 	val, err := m.GetBackingStore().Get("sponsorOf")
@@ -4305,6 +4334,18 @@ func (m *User) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c49
 	}
 	{
 		err = writer.WriteStringValue("aboutMe", m.GetAboutMe())
+		if err != nil {
+			return err
+		}
+	}
+	if m.GetAccessibleTenants() != nil {
+		cast := make([]i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, len(m.GetAccessibleTenants()))
+		for i, v := range m.GetAccessibleTenants() {
+			if v != nil {
+				cast[i] = v.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable)
+			}
+		}
+		err = writer.WriteCollectionOfObjectValues("accessibleTenants", cast)
 		if err != nil {
 			return err
 		}
@@ -5676,6 +5717,14 @@ func (m *User) SetAboutMe(value *string) {
 	}
 }
 
+// SetAccessibleTenants sets the accessibleTenants property value. The accessibleTenants property
+func (m *User) SetAccessibleTenants(value []AccessibleTenantable) {
+	err := m.GetBackingStore().Set("accessibleTenants", value)
+	if err != nil {
+		panic(err)
+	}
+}
+
 // SetAccountEnabled sets the accountEnabled property value. true if the account is enabled; otherwise, false. This property is required when creating the object. Supports $filter (eq, ne, not, and in). This property is subject to sensitive action restrictions; only specific privileged administrator roles can update it.
 func (m *User) SetAccountEnabled(value *bool) {
 	err := m.GetBackingStore().Set("accountEnabled", value)
@@ -5884,7 +5933,7 @@ func (m *User) SetCloudRealtimeCommunicationInfo(value CloudRealtimeCommunicatio
 	}
 }
 
-// SetCommunications sets the communications property value. The user's communications settings on Teams.
+// SetCommunications sets the communications property value. The user's communications settings on Teams. The userCloudCommunication resource is deprecated and will stop returning data on December 31, 2026. For administrative scenarios, use Get-CsUserCallingSettings to view delegates and delegators instead.
 func (m *User) SetCommunications(value UserCloudCommunicationable) {
 	err := m.GetBackingStore().Set("communications", value)
 	if err != nil {
@@ -6876,7 +6925,7 @@ func (m *User) SetSolutions(value UserSolutionRootable) {
 	}
 }
 
-// SetSponsorOf sets the sponsorOf property value. Directory objects that this user sponsors, such as guest users, agent users, agent blueprints, agent blueprint principals, and agent identities. If the user is a member of a group that's a sponsor, the objects sponsored by that group are also included. Read-only. Nullable. Supports $filter, $count, $select, $expand, $top, and $skip.
+// SetSponsorOf sets the sponsorOf property value. Directory objects that this user sponsors, such as guest users, agent users, agent blueprints, agent blueprint principals, and agent identities. If the user is a member of a group that's a sponsor, the objects sponsored by that group are also included. Read-only. Nullable. Supports $filter, $count, $select, $expand, and $top.
 func (m *User) SetSponsorOf(value []DirectoryObjectable) {
 	err := m.GetBackingStore().Set("sponsorOf", value)
 	if err != nil {
@@ -7000,6 +7049,7 @@ type Userable interface {
 	DirectoryObjectable
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
 	GetAboutMe() *string
+	GetAccessibleTenants() []AccessibleTenantable
 	GetAccountEnabled() *bool
 	GetActivities() []UserActivityable
 	GetAdhocCalls() []AdhocCallable
@@ -7166,6 +7216,7 @@ type Userable interface {
 	GetVirtualEvents() UserVirtualEventsRootable
 	GetWindowsInformationProtectionDeviceRegistrations() []WindowsInformationProtectionDeviceRegistrationable
 	SetAboutMe(value *string)
+	SetAccessibleTenants(value []AccessibleTenantable)
 	SetAccountEnabled(value *bool)
 	SetActivities(value []UserActivityable)
 	SetAdhocCalls(value []AdhocCallable)

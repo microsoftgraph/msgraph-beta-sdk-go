@@ -95,7 +95,7 @@ func (m *ChatToChannelMigrationDetails) GetFieldDeserializers() map[string]func(
 	return res
 }
 
-// GetInitiator gets the initiator property value. The initiator property
+// GetInitiator gets the initiator property value. Identity of the user who initiated the migration. Read-only.
 // returns a IdentitySetable when successful
 func (m *ChatToChannelMigrationDetails) GetInitiator() IdentitySetable {
 	val, err := m.GetBackingStore().Get("initiator")
@@ -108,7 +108,7 @@ func (m *ChatToChannelMigrationDetails) GetInitiator() IdentitySetable {
 	return nil
 }
 
-// GetMigratedAtDateTime gets the migratedAtDateTime property value. The migratedAtDateTime property
+// GetMigratedAtDateTime gets the migratedAtDateTime property value. Date and time when the chat was migrated, in UTC. The timestamp uses ISO 8601 format. Read-only.
 // returns a *Time when successful
 func (m *ChatToChannelMigrationDetails) GetMigratedAtDateTime() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time {
 	val, err := m.GetBackingStore().Get("migratedAtDateTime")
@@ -134,7 +134,7 @@ func (m *ChatToChannelMigrationDetails) GetOdataType() *string {
 	return nil
 }
 
-// GetTargetChannel gets the targetChannel property value. The targetChannel property
+// GetTargetChannel gets the targetChannel property value. Identity of the channel that the chat was migrated to, and the team that contains it. Read-only.
 // returns a ChannelIdentityable when successful
 func (m *ChatToChannelMigrationDetails) GetTargetChannel() ChannelIdentityable {
 	val, err := m.GetBackingStore().Get("targetChannel")
@@ -195,7 +195,7 @@ func (m *ChatToChannelMigrationDetails) SetBackingStore(value ie8677ce2c7e1b4c22
 	m.backingStore = value
 }
 
-// SetInitiator sets the initiator property value. The initiator property
+// SetInitiator sets the initiator property value. Identity of the user who initiated the migration. Read-only.
 func (m *ChatToChannelMigrationDetails) SetInitiator(value IdentitySetable) {
 	err := m.GetBackingStore().Set("initiator", value)
 	if err != nil {
@@ -203,7 +203,7 @@ func (m *ChatToChannelMigrationDetails) SetInitiator(value IdentitySetable) {
 	}
 }
 
-// SetMigratedAtDateTime sets the migratedAtDateTime property value. The migratedAtDateTime property
+// SetMigratedAtDateTime sets the migratedAtDateTime property value. Date and time when the chat was migrated, in UTC. The timestamp uses ISO 8601 format. Read-only.
 func (m *ChatToChannelMigrationDetails) SetMigratedAtDateTime(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time) {
 	err := m.GetBackingStore().Set("migratedAtDateTime", value)
 	if err != nil {
@@ -219,7 +219,7 @@ func (m *ChatToChannelMigrationDetails) SetOdataType(value *string) {
 	}
 }
 
-// SetTargetChannel sets the targetChannel property value. The targetChannel property
+// SetTargetChannel sets the targetChannel property value. Identity of the channel that the chat was migrated to, and the team that contains it. Read-only.
 func (m *ChatToChannelMigrationDetails) SetTargetChannel(value ChannelIdentityable) {
 	err := m.GetBackingStore().Set("targetChannel", value)
 	if err != nil {

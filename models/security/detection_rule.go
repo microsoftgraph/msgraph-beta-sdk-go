@@ -27,6 +27,19 @@ func CreateDetectionRuleFromDiscriminatorValue(parseNode i878a80d2330e89d2689638
 	return NewDetectionRule(), nil
 }
 
+// GetContentProvenance gets the contentProvenance property value. The contentProvenance property
+// returns a ContentProvenanceable when successful
+func (m *DetectionRule) GetContentProvenance() ContentProvenanceable {
+	val, err := m.GetBackingStore().Get("contentProvenance")
+	if err != nil {
+		panic(err)
+	}
+	if val != nil {
+		return val.(ContentProvenanceable)
+	}
+	return nil
+}
+
 // GetCreatedBy gets the createdBy property value. Name of the user or application that created the rule. Read-only. Supports $filter (eq, ne, not, in, startsWith, endsWith, contains).
 // returns a *string when successful
 func (m *DetectionRule) GetCreatedBy() *string {
@@ -109,6 +122,16 @@ func (m *DetectionRule) GetDisplayName() *string {
 // returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error when successful
 func (m *DetectionRule) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 	res := m.Entity.GetFieldDeserializers()
+	res["contentProvenance"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetObjectValue(CreateContentProvenanceFromDiscriminatorValue)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetContentProvenance(val.(ContentProvenanceable))
+		}
+		return nil
+	}
 	res["createdBy"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetStringValue()
 		if err != nil {
@@ -340,6 +363,12 @@ func (m *DetectionRule) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0
 		return err
 	}
 	{
+		err = writer.WriteObjectValue("contentProvenance", m.GetContentProvenance())
+		if err != nil {
+			return err
+		}
+	}
+	{
 		err = writer.WriteStringValue("createdBy", m.GetCreatedBy())
 		if err != nil {
 			return err
@@ -419,6 +448,14 @@ func (m *DetectionRule) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0
 		}
 	}
 	return nil
+}
+
+// SetContentProvenance sets the contentProvenance property value. The contentProvenance property
+func (m *DetectionRule) SetContentProvenance(value ContentProvenanceable) {
+	err := m.GetBackingStore().Set("contentProvenance", value)
+	if err != nil {
+		panic(err)
+	}
 }
 
 // SetCreatedBy sets the createdBy property value. Name of the user or application that created the rule. Read-only. Supports $filter (eq, ne, not, in, startsWith, endsWith, contains).
@@ -528,6 +565,7 @@ func (m *DetectionRule) SetStatus(value *DetectionRuleStatus) {
 type DetectionRuleable interface {
 	ie233ee762e29b4ba6970aa2a2efce4b7fde11697ca9ea81099d0f8269309c1be.Entityable
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
+	GetContentProvenance() ContentProvenanceable
 	GetCreatedBy() *string
 	GetCreatedDateTime() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	GetDescription() *string
@@ -541,6 +579,7 @@ type DetectionRuleable interface {
 	GetQueryCondition() QueryConditionable
 	GetSchedule() RuleScheduleable
 	GetStatus() *DetectionRuleStatus
+	SetContentProvenance(value ContentProvenanceable)
 	SetCreatedBy(value *string)
 	SetCreatedDateTime(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
 	SetDescription(value *string)

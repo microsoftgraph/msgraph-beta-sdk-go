@@ -78,6 +78,16 @@ func (m *DelegatedAdminCustomer) GetFieldDeserializers() map[string]func(i878a80
 		}
 		return nil
 	}
+	res["viewpoint"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetObjectValue(CreateDelegatedAdminCustomerViewpointFromDiscriminatorValue)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetViewpoint(val.(DelegatedAdminCustomerViewpointable))
+		}
+		return nil
+	}
 	return res
 }
 
@@ -103,6 +113,19 @@ func (m *DelegatedAdminCustomer) GetTenantId() *string {
 	}
 	if val != nil {
 		return val.(*string)
+	}
+	return nil
+}
+
+// GetViewpoint gets the viewpoint property value. The signed-in user's assigned GDAP roles for this customer. Read-only. Nullable. Returned only when explicitly selected with $select. Populated by filterByCurrentUser; null when selected on ordinary customer list or get requests. Supports $filter (any with eq on unifiedRoles/roleDefinitionId) only through filterByCurrentUser.
+// returns a DelegatedAdminCustomerViewpointable when successful
+func (m *DelegatedAdminCustomer) GetViewpoint() DelegatedAdminCustomerViewpointable {
+	val, err := m.GetBackingStore().Get("viewpoint")
+	if err != nil {
+		panic(err)
+	}
+	if val != nil {
+		return val.(DelegatedAdminCustomerViewpointable)
 	}
 	return nil
 }
@@ -164,13 +187,23 @@ func (m *DelegatedAdminCustomer) SetTenantId(value *string) {
 	}
 }
 
+// SetViewpoint sets the viewpoint property value. The signed-in user's assigned GDAP roles for this customer. Read-only. Nullable. Returned only when explicitly selected with $select. Populated by filterByCurrentUser; null when selected on ordinary customer list or get requests. Supports $filter (any with eq on unifiedRoles/roleDefinitionId) only through filterByCurrentUser.
+func (m *DelegatedAdminCustomer) SetViewpoint(value DelegatedAdminCustomerViewpointable) {
+	err := m.GetBackingStore().Set("viewpoint", value)
+	if err != nil {
+		panic(err)
+	}
+}
+
 type DelegatedAdminCustomerable interface {
 	Entityable
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
 	GetDisplayName() *string
 	GetServiceManagementDetails() []DelegatedAdminServiceManagementDetailable
 	GetTenantId() *string
+	GetViewpoint() DelegatedAdminCustomerViewpointable
 	SetDisplayName(value *string)
 	SetServiceManagementDetails(value []DelegatedAdminServiceManagementDetailable)
 	SetTenantId(value *string)
+	SetViewpoint(value DelegatedAdminCustomerViewpointable)
 }

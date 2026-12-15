@@ -122,7 +122,7 @@ func (m *HuntingSchemaFunctions) GetOdataType() *string {
 	return nil
 }
 
-// GetSavedFunctions gets the savedFunctions property value. Custom functions created by users, including shared functions accessible to all tenant users and personal functions visible only to their creator.
+// GetSavedFunctions gets the savedFunctions property value. Custom functions available to the caller. Delegated access includes tenant-shared functions and the signed-in user's personal functions. Application-only access includes tenant-shared functions, not private user functions.
 // returns a []HuntingSchemaSavedFunctionable when successful
 func (m *HuntingSchemaFunctions) GetSavedFunctions() []HuntingSchemaSavedFunctionable {
 	val, err := m.GetBackingStore().Get("savedFunctions")
@@ -205,7 +205,7 @@ func (m *HuntingSchemaFunctions) SetOdataType(value *string) {
 	}
 }
 
-// SetSavedFunctions sets the savedFunctions property value. Custom functions created by users, including shared functions accessible to all tenant users and personal functions visible only to their creator.
+// SetSavedFunctions sets the savedFunctions property value. Custom functions available to the caller. Delegated access includes tenant-shared functions and the signed-in user's personal functions. Application-only access includes tenant-shared functions, not private user functions.
 func (m *HuntingSchemaFunctions) SetSavedFunctions(value []HuntingSchemaSavedFunctionable) {
 	err := m.GetBackingStore().Set("savedFunctions", value)
 	if err != nil {

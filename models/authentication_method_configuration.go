@@ -44,6 +44,8 @@ func CreateAuthenticationMethodConfigurationFromDiscriminatorValue(parseNode i87
 					return NewHardwareOathAuthenticationMethodConfiguration(), nil
 				case "#microsoft.graph.microsoftAuthenticatorAuthenticationMethodConfiguration":
 					return NewMicrosoftAuthenticatorAuthenticationMethodConfiguration(), nil
+				case "#microsoft.graph.passwordAuthenticationMethodConfiguration":
+					return NewPasswordAuthenticationMethodConfiguration(), nil
 				case "#microsoft.graph.qrCodePinAuthenticationMethodConfiguration":
 					return NewQrCodePinAuthenticationMethodConfiguration(), nil
 				case "#microsoft.graph.smsAuthenticationMethodConfiguration":

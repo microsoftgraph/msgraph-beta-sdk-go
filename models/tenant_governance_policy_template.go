@@ -164,6 +164,16 @@ func (m *TenantGovernancePolicyTemplate) GetFieldDeserializers() map[string]func
 		}
 		return nil
 	}
+	res["relationshipLifetimeInDays"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetInt32Value()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetRelationshipLifetimeInDays(val)
+		}
+		return nil
+	}
 	res["version"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetStringValue()
 		if err != nil {
@@ -212,6 +222,19 @@ func (m *TenantGovernancePolicyTemplate) GetMultiTenantApplicationsToProvision()
 	}
 	if val != nil {
 		return val.([]MultiTenantApplicationsToProvisionable)
+	}
+	return nil
+}
+
+// GetRelationshipLifetimeInDays gets the relationshipLifetimeInDays property value. The relationship lifetime in whole days, from 1 through 730, inclusive. Nullable.
+// returns a *int32 when successful
+func (m *TenantGovernancePolicyTemplate) GetRelationshipLifetimeInDays() *int32 {
+	val, err := m.GetBackingStore().Get("relationshipLifetimeInDays")
+	if err != nil {
+		panic(err)
+	}
+	if val != nil {
+		return val.(*int32)
 	}
 	return nil
 }
@@ -290,6 +313,12 @@ func (m *TenantGovernancePolicyTemplate) Serialize(writer i878a80d2330e89d268963
 		}
 	}
 	{
+		err = writer.WriteInt32Value("relationshipLifetimeInDays", m.GetRelationshipLifetimeInDays())
+		if err != nil {
+			return err
+		}
+	}
+	{
 		err = writer.WriteStringValue("version", m.GetVersion())
 		if err != nil {
 			return err
@@ -354,6 +383,14 @@ func (m *TenantGovernancePolicyTemplate) SetMultiTenantApplicationsToProvision(v
 	}
 }
 
+// SetRelationshipLifetimeInDays sets the relationshipLifetimeInDays property value. The relationship lifetime in whole days, from 1 through 730, inclusive. Nullable.
+func (m *TenantGovernancePolicyTemplate) SetRelationshipLifetimeInDays(value *int32) {
+	err := m.GetBackingStore().Set("relationshipLifetimeInDays", value)
+	if err != nil {
+		panic(err)
+	}
+}
+
 // SetVersion sets the version property value. The version of the policy template. Version count increased by 1 when updated. Supports $filter (lt, le, gt, ge, eq, ne) and $orderBy.
 func (m *TenantGovernancePolicyTemplate) SetVersion(value *string) {
 	err := m.GetBackingStore().Set("version", value)
@@ -372,6 +409,7 @@ type TenantGovernancePolicyTemplateable interface {
 	GetGovernedTenantCanTerminate() *bool
 	GetLastModifiedDateTime() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	GetMultiTenantApplicationsToProvision() []MultiTenantApplicationsToProvisionable
+	GetRelationshipLifetimeInDays() *int32
 	GetVersion() *string
 	SetCreatedDateTime(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
 	SetDelegatedAdministrationRoleAssignments(value []DelegatedAdministrationRoleAssignmentable)
@@ -380,5 +418,6 @@ type TenantGovernancePolicyTemplateable interface {
 	SetGovernedTenantCanTerminate(value *bool)
 	SetLastModifiedDateTime(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
 	SetMultiTenantApplicationsToProvision(value []MultiTenantApplicationsToProvisionable)
+	SetRelationshipLifetimeInDays(value *int32)
 	SetVersion(value *string)
 }
