@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.171.0](https://github.com/microsoftgraph/msgraph-beta-sdk-go/compare/v0.170.0...v0.171.0) (2026-12-15)
+
+
+### Features
+
+* update beta generated models and request builders ([#712](https://github.com/microsoftgraph/msgraph-beta-sdk-go/issues/712)) ([fdafa75](https://github.com/microsoftgraph/msgraph-beta-sdk-go/commit/fdafa75576d76258c9f134a047787d00180f5f54))
+
 ## [0.170.0](https://github.com/microsoftgraph/msgraph-beta-sdk-go/compare/v0.169.0...v0.170.0) (2026-12-03)
 
 
